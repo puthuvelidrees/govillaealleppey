@@ -2,14 +2,14 @@ import { Layout } from "@/components/layout/Layout";
 import { useState } from "react";
 import { X } from "lucide-react";
 
-// Import actual tour images
-import tourEaglePoint from "@/assets/tour-eagle-point.jpg";
-import tourShikara from "@/assets/tour-shikara.jpg";
-import tourBackwaters from "@/assets/tour-backwaters.jpg";
-import tourHappyGuest from "@/assets/tour-happy-guest.jpg";
-import tourHappyGroup from "@/assets/tour-happy-group.jpg";
-import tourSunset from "@/assets/tour-sunset.jpg";
-import tourSunset2 from "@/assets/tour-sunset-2.jpg";
+// Use public folder images for better reliability
+const tourEaglePoint = "/images/tour-eagle-point.jpg";
+const tourShikara = "/images/tour-shikara.jpg";
+const tourBackwaters = "/images/tour-backwaters.jpg";
+const tourHappyGuest = "/images/tour-happy-guest.jpg";
+const tourHappyGroup = "/images/tour-happy-group.jpg";
+const tourSunset = "/images/tour-sunset.jpg";
+const tourSunset2 = "/images/tour-sunset-2.jpg";
 
 const galleryImages = [
   {
