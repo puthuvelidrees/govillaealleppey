@@ -8,6 +8,9 @@ import { Link } from "react-router-dom";
 import tourFamilyBoat from "@/assets/tour-family-boat.jpg";
 import tourSunsetBaby from "@/assets/tour-sunset-baby.jpg";
 import tourFamilySunset from "@/assets/tour-family-sunset.jpg";
+import tourEaglePoint from "@/assets/tour-eagle-point.jpg";
+import tourSunset from "@/assets/tour-sunset.jpg";
+import tourBackwaters from "@/assets/tour-backwaters.jpg";
 
 const packages = [
   {
@@ -257,7 +260,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
-            {[tourFamilyBoat, tourSunsetBaby, tourFamilySunset].map((img, index) => (
+            {[tourEaglePoint, tourSunset, tourBackwaters].map((img, index) => (
               <div
                 key={index}
                 className="group relative overflow-hidden rounded-2xl aspect-[4/3]"
