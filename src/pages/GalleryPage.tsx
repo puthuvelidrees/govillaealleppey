@@ -2,60 +2,54 @@ import { Layout } from "@/components/layout/Layout";
 import { useState } from "react";
 import { X } from "lucide-react";
 
+// Import actual tour images
+import tourEaglePoint from "@/assets/tour-eagle-point.jpg";
+import tourShikara from "@/assets/tour-shikara.jpg";
+import tourBackwaters from "@/assets/tour-backwaters.jpg";
+import tourHappyGuest from "@/assets/tour-happy-guest.jpg";
+import tourHappyGroup from "@/assets/tour-happy-group.jpg";
+import tourSunset from "@/assets/tour-sunset.jpg";
+import tourSunset2 from "@/assets/tour-sunset-2.jpg";
+
 const galleryImages = [
   {
-    src: "https://images.unsplash.com/photo-1593693411515-c20261f58892?w=800&q=80",
+    src: tourShikara,
     alt: "Traditional Shikara boat on Alleppey backwaters",
     category: "Boats",
   },
   {
-    src: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=800&q=80",
+    src: tourEaglePoint,
+    alt: "Eagle Point scenic view",
+    category: "Scenery",
+  },
+  {
+    src: tourBackwaters,
     alt: "Serene backwater view with palm trees",
     category: "Scenery",
   },
   {
-    src: "https://images.unsplash.com/photo-1609920658906-8223bd289001?w=800&q=80",
-    alt: "Sunset over Kerala backwaters",
+    src: tourHappyGroup,
+    alt: "Happy guests enjoying the Shikara ride",
+    category: "Guests",
+  },
+  {
+    src: tourHappyGuest,
+    alt: "Delighted tourists on boat tour",
+    category: "Guests",
+  },
+  {
+    src: tourSunset,
+    alt: "Beautiful sunset over Kerala backwaters",
     category: "Sunset",
   },
   {
-    src: "https://images.unsplash.com/photo-1584812918540-6d32b56a2426?w=800&q=80",
-    alt: "Coconut palms lining the waterway",
-    category: "Scenery",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1590767596442-7e6c6e20c7fd?w=800&q=80",
-    alt: "Traditional Kerala houseboat",
-    category: "Boats",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=800&q=80",
-    alt: "Morning mist on backwaters",
-    category: "Scenery",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-    alt: "Villagers fishing in backwaters",
-    category: "Culture",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1506461883276-594a12b11cf3?w=800&q=80",
-    alt: "Golden sunset reflections",
+    src: tourSunset2,
+    alt: "Golden hour on the backwaters",
     category: "Sunset",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800&q=80",
-    alt: "Traditional Kerala landscape",
-    category: "Scenery",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&q=80",
-    alt: "Bird watching in backwaters",
-    category: "Wildlife",
   },
 ];
 
-const categories = ["All", "Boats", "Scenery", "Sunset", "Culture", "Wildlife"];
+const categories = ["All", "Boats", "Scenery", "Sunset", "Guests"];
 
 export default function GalleryPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -72,7 +66,7 @@ export default function GalleryPage() {
       <section className="relative py-32 bg-emerald-dark">
         <div className="absolute inset-0 opacity-20">
           <img
-            src="https://images.unsplash.com/photo-1593693411515-c20261f58892?w=1920&q=80"
+            src={tourShikara}
             alt=""
             className="w-full h-full object-cover"
           />
@@ -153,7 +147,7 @@ export default function GalleryPage() {
             <X size={32} />
           </button>
           <img
-            src={lightboxImage.replace("w=800", "w=1600")}
+            src={lightboxImage}
             alt="Full size view"
             className="max-w-full max-h-[90vh] object-contain rounded-lg"
             onClick={(e) => e.stopPropagation()}

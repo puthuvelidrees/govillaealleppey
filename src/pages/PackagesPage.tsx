@@ -3,6 +3,13 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Clock, Users, Check, Star, Utensils, Camera, Anchor } from "lucide-react";
 
+// Import actual tour images
+import tourShikara from "@/assets/tour-shikara.jpg";
+import tourBackwaters from "@/assets/tour-backwaters.jpg";
+import tourSunset from "@/assets/tour-sunset.jpg";
+import tourEaglePoint from "@/assets/tour-eagle-point.jpg";
+import tourHappyGroup from "@/assets/tour-happy-group.jpg";
+
 const packages = [
   {
     id: 1,
@@ -17,7 +24,7 @@ const packages = [
       "Photo opportunities",
       "Knowledgeable local guide",
     ],
-    image: "https://images.unsplash.com/photo-1593693411515-c20261f58892?w=600&q=80",
+    image: tourShikara,
     popular: false,
   },
   {
@@ -34,7 +41,7 @@ const packages = [
       "Refreshments included",
       "Experienced local guide",
     ],
-    image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=600&q=80",
+    image: tourBackwaters,
     popular: true,
   },
   {
@@ -50,7 +57,7 @@ const packages = [
       "Stunning sunset views",
       "Light snacks included",
     ],
-    image: "https://images.unsplash.com/photo-1609920658906-8223bd289001?w=600&q=80",
+    image: tourSunset,
     popular: false,
   },
   {
@@ -68,7 +75,7 @@ const packages = [
       "Flexible itinerary",
       "Karimeen (Pearl Spot) fish lunch option",
     ],
-    image: "https://images.unsplash.com/photo-1584812918540-6d32b56a2426?w=600&q=80",
+    image: tourEaglePoint,
     popular: true,
   },
   {
@@ -85,7 +92,7 @@ const packages = [
       "Tea/coffee included",
       "Photography tips from guide",
     ],
-    image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=600&q=80",
+    image: tourHappyGroup,
     popular: false,
   },
 ];
@@ -97,7 +104,7 @@ export default function PackagesPage() {
       <section className="relative py-32 bg-emerald-dark">
         <div className="absolute inset-0 opacity-20">
           <img
-            src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=1920&q=80"
+            src={tourBackwaters}
             alt=""
             className="w-full h-full object-cover"
           />
