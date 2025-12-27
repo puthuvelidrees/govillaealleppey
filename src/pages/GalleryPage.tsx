@@ -1,8 +1,7 @@
 import { Layout } from "@/components/layout/Layout";
 import { LazyImage } from "@/components/ui/lazy-image";
-import { useState } from "react";
-import { X } from "lucide-react";
-
+import { useState, useEffect, useCallback } from "react";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
 // Tour images
 const tourFamilyBoat = "/images/tour-family-boat.jpg";
 const tourSunsetBaby = "/images/tour-sunset-baby.jpg";
@@ -72,12 +71,48 @@ const categories = ["All", "Sunset", "Guests", "Scenery", "Eagle Point"];
 
 export default function GalleryPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const filteredImages =
     selectedCategory === "All"
       ? galleryImages
       : galleryImages.filter((img) => img.category === selectedCategory);
+
+  const goToPrevious = useCallback(() => {
+    if (lightboxIndex !== null && lightboxIndex > 0) {
+      setLightboxIndex(lightboxIndex - 1);
+    }
+  }, [lightboxIndex]);
+
+  const goToNext = useCallback(() => {
+    if (lightboxIndex !== null && lightboxIndex < filteredImages.length - 1) {
+      setLightboxIndex(lightboxIndex + 1);
+    }
+  }, [lightboxIndex, filteredImages.length]);
+
+  const closeLightbox = useCallback(() => {
+    setLightboxIndex(null);
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (lightboxIndex === null) return;
+
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        goToPrevious();
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        goToNext();
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        closeLightbox();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [lightboxIndex, goToPrevious, goToNext, closeLightbox]);
 
   return (
     <Layout>
@@ -132,7 +167,7 @@ export default function GalleryPage() {
               <div
                 key={index}
                 className="group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer"
-                onClick={() => setLightboxImage(image.src)}
+                onClick={() => setLightboxIndex(index)}
               >
                 <LazyImage
                   src={image.src}
@@ -155,23 +190,57 @@ export default function GalleryPage() {
       </section>
 
       {/* Lightbox */}
-      {lightboxImage && (
+      {lightboxIndex !== null && (
         <div
           className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4"
-          onClick={() => setLightboxImage(null)}
+          onClick={closeLightbox}
         >
+          {/* Close button */}
           <button
-            className="absolute top-6 right-6 text-white hover:text-gold transition-colors"
-            onClick={() => setLightboxImage(null)}
+            className="absolute top-6 right-6 text-white hover:text-gold transition-colors z-10"
+            onClick={closeLightbox}
           >
             <X size={32} />
           </button>
+
+          {/* Left arrow */}
+          {lightboxIndex > 0 && (
+            <button
+              className="absolute left-4 md:left-8 p-2 text-white/70 hover:text-white transition-colors z-10"
+              onClick={(e) => {
+                e.stopPropagation();
+                goToPrevious();
+              }}
+            >
+              <ChevronLeft size={48} />
+            </button>
+          )}
+
+          {/* Image */}
           <img
-            src={lightboxImage}
-            alt="Full size view"
-            className="max-w-full max-h-[90vh] object-contain rounded-lg"
+            src={filteredImages[lightboxIndex].src}
+            alt={filteredImages[lightboxIndex].alt}
+            className="max-w-full max-h-[85vh] object-contain rounded-lg"
             onClick={(e) => e.stopPropagation()}
           />
+
+          {/* Right arrow */}
+          {lightboxIndex < filteredImages.length - 1 && (
+            <button
+              className="absolute right-4 md:right-8 p-2 text-white/70 hover:text-white transition-colors z-10"
+              onClick={(e) => {
+                e.stopPropagation();
+                goToNext();
+              }}
+            >
+              <ChevronRight size={48} />
+            </button>
+          )}
+
+          {/* Image counter */}
+          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/70 text-sm font-medium">
+            {lightboxIndex + 1} / {filteredImages.length}
+          </div>
         </div>
       )}
 
