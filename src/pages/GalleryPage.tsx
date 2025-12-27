@@ -2,10 +2,17 @@ import { Layout } from "@/components/layout/Layout";
 import { useState } from "react";
 import { X } from "lucide-react";
 
-// Use new converted tour images
+// Tour images
 const tourFamilyBoat = "/images/tour-family-boat.jpg";
 const tourSunsetBaby = "/images/tour-sunset-baby.jpg";
 const tourFamilySunset = "/images/tour-family-sunset.jpg";
+const tourBackwaters = "/images/tour-backwaters.jpg";
+const tourShikara = "/images/tour-shikara.jpg";
+const tourHappyGuest = "/images/tour-happy-guest.jpg";
+const tourSunset2 = "/images/tour-sunset-2.jpg";
+const tourEaglePoint = "/images/tour-eagle-point.jpg";
+const tourHappyGroup = "/images/tour-happy-group.jpg";
+const tourSunset = "/images/tour-sunset.jpg";
 
 const galleryImages = [
   {
@@ -23,9 +30,44 @@ const galleryImages = [
     alt: "Family watching sunset over Kerala backwaters",
     category: "Guests",
   },
+  {
+    src: tourBackwaters,
+    alt: "Traditional houseboats on Alleppey backwaters at dusk",
+    category: "Scenery",
+  },
+  {
+    src: tourShikara,
+    alt: "Scenic panorama of Kerala backwaters with blue sky",
+    category: "Scenery",
+  },
+  {
+    src: tourHappyGuest,
+    alt: "Guest enjoying birds flying over the backwaters",
+    category: "Guests",
+  },
+  {
+    src: tourSunset2,
+    alt: "Romantic couple sunset cruise on Shikara boat",
+    category: "Sunset",
+  },
+  {
+    src: tourEaglePoint,
+    alt: "Eagle feeding experience at Eagle Point",
+    category: "Eagle Point",
+  },
+  {
+    src: tourHappyGroup,
+    alt: "Happy group of guests on Shikara tour",
+    category: "Guests",
+  },
+  {
+    src: tourSunset,
+    alt: "Golden sunset with palm silhouettes over backwaters",
+    category: "Sunset",
+  },
 ];
 
-const categories = ["All", "Sunset", "Guests"];
+const categories = ["All", "Sunset", "Guests", "Scenery", "Eagle Point"];
 
 export default function GalleryPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
