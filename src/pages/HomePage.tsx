@@ -1,0 +1,420 @@
+import { Layout } from "@/components/layout/Layout";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Star, Clock, Users, Anchor, MapPin, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
+
+const tourImages = [
+  "https://images.unsplash.com/photo-1593693411515-c20261f58892?w=800&q=80",
+  "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=800&q=80",
+  "https://images.unsplash.com/photo-1609920658906-8223bd289001?w=800&q=80",
+];
+
+const packages = [
+  {
+    name: "2-Hour Shikara Experience",
+    duration: "2 Hours",
+    price: "₹1,500",
+    description: "Perfect introduction to Alleppey's backwaters",
+  },
+  {
+    name: "Half Day Village Tour",
+    duration: "4 Hours",
+    price: "₹2,500",
+    description: "Explore local villages and witness rural Kerala life",
+  },
+  {
+    name: "Sunset Cruise",
+    duration: "3 Hours",
+    price: "₹2,000",
+    description: "Magical golden hour experience on the waters",
+  },
+];
+
+const testimonials = [
+  {
+    name: "Asif Khan",
+    text: "Fabulous experience. Must recommend.",
+    rating: 5,
+  },
+  {
+    name: "Akram Valapattanam",
+    text: "We realized that a Shikara is much more comfortable and convenient than a houseboat for truly enjoying the beauty of the backwaters. They took us to an excellent hotel for lunch where we had delicious Pearl Spot (Karimeen) fry. Highly recommend!",
+    rating: 5,
+  },
+];
+
+export default function HomePage() {
+  return (
+    <Layout>
+      {/* Hero Section */}
+      <section className="relative min-h-[90vh] flex items-center">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage: `url('https://images.unsplash.com/photo-1593693411515-c20261f58892?w=1920&q=80')`,
+          }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-r from-emerald-dark/90 via-emerald-dark/70 to-transparent" />
+        </div>
+
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-2xl text-white">
+            <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4 animate-fade-in">
+              Experience Kerala's Backwaters
+            </p>
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-bold leading-tight mb-6 animate-fade-in" style={{ animationDelay: "0.1s" }}>
+              Discover the Magic of{" "}
+              <span className="text-gold">Alleppey</span>
+            </h1>
+            <p className="text-lg md:text-xl text-white/80 mb-8 leading-relaxed animate-fade-in" style={{ animationDelay: "0.2s" }}>
+              Glide through serene backwaters on our traditional Shikara boats. 
+              Experience the authentic charm of Kerala's village life.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 animate-fade-in" style={{ animationDelay: "0.3s" }}>
+              <Button
+                asChild
+                size="lg"
+                className="bg-gold hover:bg-gold-light text-emerald-dark font-semibold text-lg px-8"
+              >
+                <a
+                  href="https://wa.me/919995519860?text=Hello! I'm interested in booking a Shikara boat tour."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Book Your Journey
+                </a>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="border-white text-white hover:bg-white hover:text-emerald-dark font-semibold text-lg px-8"
+              >
+                <Link to="/packages">View Packages</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        {/* Floating Stats */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:flex gap-8 bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20">
+          {[
+            { icon: Star, label: "5.0 Rating", sublabel: "Google Reviews" },
+            { icon: Users, label: "500+", sublabel: "Happy Guests" },
+            { icon: Clock, label: "5+ Years", sublabel: "Experience" },
+          ].map((stat, index) => (
+            <div key={index} className="flex items-center gap-3 text-white">
+              <stat.icon className="w-8 h-8 text-gold" />
+              <div>
+                <p className="font-semibold">{stat.label}</p>
+                <p className="text-xs text-white/70">{stat.sublabel}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* About Preview */}
+      <section className="py-24 bg-secondary">
+        <div className="container mx-auto px-4">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div className="relative">
+              <div className="grid grid-cols-2 gap-4">
+                <img
+                  src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=600&q=80"
+                  alt="Backwaters"
+                  className="rounded-2xl shadow-luxury w-full h-64 object-cover"
+                />
+                <img
+                  src="https://images.unsplash.com/photo-1609920658906-8223bd289001?w=600&q=80"
+                  alt="Shikara Boat"
+                  className="rounded-2xl shadow-luxury w-full h-64 object-cover mt-8"
+                />
+              </div>
+              <div className="absolute -bottom-6 -right-6 bg-gold text-emerald-dark p-6 rounded-2xl shadow-luxury">
+                <p className="text-3xl font-display font-bold">5+</p>
+                <p className="text-sm font-medium">Years of Service</p>
+              </div>
+            </div>
+
+            <div>
+              <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
+                About GoVillage
+              </p>
+              <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-6">
+                Your Gateway to Kerala's{" "}
+                <span className="text-primary">Authentic Backwaters</span>
+              </h2>
+              <p className="text-muted-foreground leading-relaxed mb-6">
+                GoVillage Alleppey offers an intimate and authentic experience of Kerala's 
+                famous backwaters. Our traditional Shikara boats provide a peaceful journey 
+                through picturesque canals, coconut groves, and charming villages.
+              </p>
+              <ul className="space-y-3 mb-8">
+                {[
+                  "Traditional Shikara boats with modern comfort",
+                  "Experienced local guides",
+                  "Customized tour experiences",
+                  "Authentic Kerala cuisine options",
+                ].map((item, index) => (
+                  <li key={index} className="flex items-center gap-3">
+                    <div className="w-2 h-2 bg-gold rounded-full" />
+                    <span className="text-foreground">{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <Button asChild className="bg-primary hover:bg-primary/90">
+                <Link to="/about" className="flex items-center gap-2">
+                  Learn More <ArrowRight size={18} />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Packages */}
+      <section className="py-24">
+        <div className="container mx-auto px-4">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
+              Our Packages
+            </p>
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
+              Choose Your Perfect{" "}
+              <span className="text-primary">Backwater Journey</span>
+            </h2>
+            <p className="text-muted-foreground">
+              From short cruises to full-day adventures, we have the perfect package for you.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {packages.map((pkg, index) => (
+              <Card
+                key={index}
+                className="group relative overflow-hidden border-0 shadow-luxury hover:shadow-2xl transition-all duration-500 hover:-translate-y-2"
+              >
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-gold" />
+                <div className="p-8">
+                  <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+                    <Anchor className="text-primary" size={24} />
+                  </div>
+                  <h3 className="text-xl font-display font-semibold text-foreground mb-2">
+                    {pkg.name}
+                  </h3>
+                  <div className="flex items-center gap-2 text-muted-foreground text-sm mb-4">
+                    <Clock size={16} />
+                    <span>{pkg.duration}</span>
+                  </div>
+                  <p className="text-muted-foreground mb-6">{pkg.description}</p>
+                  <div className="flex items-center justify-between">
+                    <p className="text-2xl font-display font-bold text-primary">
+                      {pkg.price}
+                    </p>
+                    <Button
+                      asChild
+                      variant="outline"
+                      className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
+                    >
+                      <a
+                        href={`https://wa.me/919995519860?text=Hello! I'm interested in the ${pkg.name} package.`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Book Now
+                      </a>
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+
+          <div className="text-center mt-12">
+            <Button asChild size="lg" className="bg-primary hover:bg-primary/90">
+              <Link to="/packages" className="flex items-center gap-2">
+                View All Packages <ArrowRight size={18} />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery Preview */}
+      <section className="py-24 bg-emerald-dark">
+        <div className="container mx-auto px-4">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
+              Gallery
+            </p>
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-4">
+              Glimpses of <span className="text-gold">Paradise</span>
+            </h2>
+            <p className="text-white/70">
+              Explore the beauty that awaits you on our Shikara boat tours.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {tourImages.map((img, index) => (
+              <div
+                key={index}
+                className="group relative overflow-hidden rounded-2xl aspect-[4/3]"
+              >
+                <img
+                  src={img}
+                  alt={`Tour ${index + 1}`}
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center mt-12">
+            <Button
+              asChild
+              size="lg"
+              className="bg-gold hover:bg-gold-light text-emerald-dark font-semibold"
+            >
+              <Link to="/gallery" className="flex items-center gap-2">
+                View Full Gallery <ArrowRight size={18} />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-24">
+        <div className="container mx-auto px-4">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
+              Testimonials
+            </p>
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
+              What Our <span className="text-primary">Guests Say</span>
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            {testimonials.map((review, index) => (
+              <Card
+                key={index}
+                className="p-8 border-0 shadow-luxury bg-card"
+              >
+                <div className="flex gap-1 mb-4">
+                  {[...Array(review.rating)].map((_, i) => (
+                    <Star
+                      key={i}
+                      size={20}
+                      className="text-gold fill-gold"
+                    />
+                  ))}
+                </div>
+                <p className="text-foreground leading-relaxed mb-6 italic">
+                  "{review.text}"
+                </p>
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                    <span className="text-primary font-semibold text-lg">
+                      {review.name.charAt(0)}
+                    </span>
+                  </div>
+                  <div>
+                    <p className="font-semibold text-foreground">{review.name}</p>
+                    <p className="text-sm text-muted-foreground">Google Review</p>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-24 bg-gradient-to-r from-primary to-emerald-light">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-6">
+            Ready to Explore Alleppey's Backwaters?
+          </h2>
+          <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
+            Book your Shikara boat experience today and create unforgettable memories 
+            on the serene waters of Kerala.
+          </p>
+          <Button
+            asChild
+            size="lg"
+            className="bg-gold hover:bg-gold-light text-emerald-dark font-semibold text-lg px-10"
+          >
+            <a
+              href="https://wa.me/919995519860?text=Hello! I'm interested in booking a Shikara boat tour."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Book via WhatsApp
+            </a>
+          </Button>
+        </div>
+      </section>
+
+      {/* Location */}
+      <section className="py-24 bg-secondary">
+        <div className="container mx-auto px-4">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
+                Location
+              </p>
+              <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-6">
+                Find Us in <span className="text-primary">Pallathuruthy</span>
+              </h2>
+              <p className="text-muted-foreground leading-relaxed mb-6">
+                Located in the heart of Alappuzha's backwater region, we're easily 
+                accessible from the main town. Our starting point is near the iconic 
+                Raja Tea Shop in Pallathuruthy.
+              </p>
+              <div className="flex items-start gap-3 mb-6">
+                <MapPin className="text-primary mt-1" size={20} />
+                <div>
+                  <p className="font-semibold text-foreground">GoVillage Alleppey Shikara Boat</p>
+                  <p className="text-muted-foreground">
+                    Near Raja Tea Shop, Pallathuruthy,<br />
+                    Alappuzha, Kerala 688003
+                  </p>
+                </div>
+              </div>
+              <Button
+                asChild
+                className="bg-primary hover:bg-primary/90"
+              >
+                <a
+                  href="https://maps.google.com/?q=GoVillage+Alleppey+Shikara+Boat+Pallathuruthy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2"
+                >
+                  Get Directions <ArrowRight size={18} />
+                </a>
+              </Button>
+            </div>
+            <div className="rounded-2xl overflow-hidden shadow-luxury h-[400px]">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3936.857!2d76.3385!3d9.4897!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOcKwMjknMjIuOSJOIDc2wrAyMCcxOC42IkU!5e0!3m2!1sen!2sin!4v1234567890"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="GoVillage Location"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </Layout>
+  );
+}
