@@ -53,7 +53,7 @@ export default function HomePage() {
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: `url('${heroImage}')`,
+            backgroundImage: `url('${tourShikara}')`,
           }}
         >
           <div className="absolute inset-0 bg-gradient-to-r from-emerald-dark/90 via-emerald-dark/70 to-transparent" />
