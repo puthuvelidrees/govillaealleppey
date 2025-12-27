@@ -2,54 +2,30 @@ import { Layout } from "@/components/layout/Layout";
 import { useState } from "react";
 import { X } from "lucide-react";
 
-// Use public folder images for better reliability
-const tourEaglePoint = "/images/tour-eagle-point.jpg";
-const tourShikara = "/images/tour-shikara.jpg";
-const tourBackwaters = "/images/tour-backwaters.jpg";
-const tourHappyGuest = "/images/tour-happy-guest.jpg";
-const tourHappyGroup = "/images/tour-happy-group.jpg";
-const tourSunset = "/images/tour-sunset.jpg";
-const tourSunset2 = "/images/tour-sunset-2.jpg";
+// Use new converted tour images
+const tourFamilyBoat = "/images/tour-family-boat.jpg";
+const tourSunsetBaby = "/images/tour-sunset-baby.jpg";
+const tourFamilySunset = "/images/tour-family-sunset.jpg";
 
 const galleryImages = [
   {
-    src: tourShikara,
-    alt: "Traditional Shikara boat on Alleppey backwaters",
-    category: "Boats",
-  },
-  {
-    src: tourEaglePoint,
-    alt: "Eagle Point scenic view",
-    category: "Scenery",
-  },
-  {
-    src: tourBackwaters,
-    alt: "Serene backwater view with palm trees",
-    category: "Scenery",
-  },
-  {
-    src: tourHappyGroup,
-    alt: "Happy guests enjoying the Shikara ride",
+    src: tourFamilyBoat,
+    alt: "Happy family enjoying Shikara boat ride",
     category: "Guests",
   },
   {
-    src: tourHappyGuest,
-    alt: "Delighted tourists on boat tour",
+    src: tourSunsetBaby,
+    alt: "Beautiful sunset moment with baby on the backwaters",
+    category: "Sunset",
+  },
+  {
+    src: tourFamilySunset,
+    alt: "Family watching sunset over Kerala backwaters",
     category: "Guests",
-  },
-  {
-    src: tourSunset,
-    alt: "Beautiful sunset over Kerala backwaters",
-    category: "Sunset",
-  },
-  {
-    src: tourSunset2,
-    alt: "Golden hour on the backwaters",
-    category: "Sunset",
   },
 ];
 
-const categories = ["All", "Boats", "Scenery", "Sunset", "Guests"];
+const categories = ["All", "Sunset", "Guests"];
 
 export default function GalleryPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -66,7 +42,7 @@ export default function GalleryPage() {
       <section className="relative py-32 bg-emerald-dark">
         <div className="absolute inset-0 opacity-20">
           <img
-            src={tourShikara}
+            src={tourFamilyBoat}
             alt=""
             className="w-full h-full object-cover"
           />

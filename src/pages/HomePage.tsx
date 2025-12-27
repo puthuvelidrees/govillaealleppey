@@ -4,12 +4,10 @@ import { Card } from "@/components/ui/card";
 import { Star, Clock, Users, Anchor, MapPin, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
-// Import actual tour images
-import tourShikara from "@/assets/tour-shikara.jpg";
-import tourBackwaters from "@/assets/tour-backwaters.jpg";
-import tourSunset from "@/assets/tour-sunset.jpg";
-import tourHappyGroup from "@/assets/tour-happy-group.jpg";
-import tourEaglePoint from "@/assets/tour-eagle-point.jpg";
+// Import tour images
+import tourFamilyBoat from "@/assets/tour-family-boat.jpg";
+import tourSunsetBaby from "@/assets/tour-sunset-baby.jpg";
+import tourFamilySunset from "@/assets/tour-family-sunset.jpg";
 
 const packages = [
   {
@@ -53,7 +51,7 @@ export default function HomePage() {
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: `url('${tourShikara}')`,
+            backgroundImage: `url('${tourFamilySunset}')`,
           }}
         >
           <div className="absolute inset-0 bg-gradient-to-r from-emerald-dark/90 via-emerald-dark/70 to-transparent" />
@@ -123,13 +121,13 @@ export default function HomePage() {
             <div className="relative">
               <div className="grid grid-cols-2 gap-4">
                 <img
-                  src={tourBackwaters}
-                  alt="Backwaters"
+                  src={tourFamilyBoat}
+                  alt="Happy family on Shikara Boat"
                   className="rounded-2xl shadow-luxury w-full h-64 object-cover"
                 />
                 <img
-                  src={tourHappyGroup}
-                  alt="Happy guests on Shikara Boat"
+                  src={tourSunsetBaby}
+                  alt="Sunset on backwaters"
                   className="rounded-2xl shadow-luxury w-full h-64 object-cover mt-8"
                 />
               </div>
@@ -259,7 +257,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
-            {[tourShikara, tourEaglePoint, tourSunset].map((img, index) => (
+            {[tourFamilyBoat, tourSunsetBaby, tourFamilySunset].map((img, index) => (
               <div
                 key={index}
                 className="group relative overflow-hidden rounded-2xl aspect-[4/3]"
