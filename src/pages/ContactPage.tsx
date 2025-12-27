@@ -7,6 +7,9 @@ import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 
+// Import actual tour image
+import tourSunset from "@/assets/tour-sunset.jpg";
+
 export default function ContactPage() {
   const { toast } = useToast();
   const [formData, setFormData] = useState({
@@ -48,7 +51,7 @@ Message: ${formData.message}`;
       <section className="relative py-32 bg-emerald-dark">
         <div className="absolute inset-0 opacity-20">
           <img
-            src="https://images.unsplash.com/photo-1609920658906-8223bd289001?w=1920&q=80"
+            src={tourSunset}
             alt=""
             className="w-full h-full object-cover"
           />

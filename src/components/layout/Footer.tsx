@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { MapPin, Phone, Mail, Instagram, Facebook } from "lucide-react";
+import logo from "@/assets/logo.jpeg";
 
 export function Footer() {
   return (
@@ -9,9 +10,9 @@ export function Footer() {
           {/* Brand */}
           <div className="space-y-4">
             <img
-              src="/logo.png"
+              src={logo}
               alt="GoVillage Alleppey"
-              className="h-16 w-auto brightness-0 invert"
+              className="h-16 w-auto rounded-lg"
             />
             <p className="text-white/70 text-sm leading-relaxed">
               Experience the serene beauty of Alleppey's backwaters aboard our traditional Shikara boats. A journey through Kerala's enchanting waterways.

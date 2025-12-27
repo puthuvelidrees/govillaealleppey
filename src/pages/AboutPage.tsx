@@ -4,6 +4,11 @@ import { Card } from "@/components/ui/card";
 import { Heart, Users, Leaf, Award, Star } from "lucide-react";
 import { Link } from "react-router-dom";
 
+// Import actual tour images
+import tourShikara from "@/assets/tour-shikara.jpg";
+import tourBackwaters from "@/assets/tour-backwaters.jpg";
+import tourEaglePoint from "@/assets/tour-eagle-point.jpg";
+
 const values = [
   {
     icon: Heart,
@@ -47,7 +52,7 @@ export default function AboutPage() {
       <section className="relative py-32 bg-emerald-dark">
         <div className="absolute inset-0 opacity-20">
           <img
-            src="https://images.unsplash.com/photo-1584812918540-6d32b56a2426?w=1920&q=80"
+            src={tourEaglePoint}
             alt=""
             className="w-full h-full object-cover"
           />
@@ -71,7 +76,7 @@ export default function AboutPage() {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="relative">
               <img
-                src="https://images.unsplash.com/photo-1593693411515-c20261f58892?w=800&q=80"
+                src={tourShikara}
                 alt="GoVillage Shikara Boat"
                 className="rounded-2xl shadow-luxury w-full"
               />
@@ -101,8 +106,8 @@ export default function AboutPage() {
                 <p>
                   We started GoVillage to share this paradise with travelers seeking authentic 
                   experiences. Unlike crowded houseboats, our traditional Shikara boats offer 
-                  an intimate journey through narrow canals, past swaying palms, and into the 
-                  heart of village life.
+                  an intimate journey through narrow canals, giving you access to hidden gems 
+                  and authentic village experiences that larger boats simply cannot reach.
                 </p>
                 <p>
                   Today, we're proud to have hosted hundreds of happy guests, earning a perfect 
@@ -149,7 +154,7 @@ export default function AboutPage() {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="lg:order-2">
               <img
-                src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=800&q=80"
+                src={tourBackwaters}
                 alt="Shikara boat experience"
                 className="rounded-2xl shadow-luxury w-full"
               />
