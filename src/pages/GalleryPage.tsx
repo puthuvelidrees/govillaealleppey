@@ -1,4 +1,5 @@
 import { Layout } from "@/components/layout/Layout";
+import { LazyImage } from "@/components/ui/lazy-image";
 import { useState } from "react";
 import { X } from "lucide-react";
 
@@ -133,10 +134,11 @@ export default function GalleryPage() {
                 className="group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer"
                 onClick={() => setLightboxImage(image.src)}
               >
-                <img
+                <LazyImage
                   src={image.src}
                   alt={image.alt}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  containerClassName="w-full h-full"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <div className="absolute bottom-4 left-4 right-4">
