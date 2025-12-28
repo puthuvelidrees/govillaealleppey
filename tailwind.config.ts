@@ -125,6 +125,24 @@ export default {
           "33%": { transform: "translateX(8px) translateY(-5px) rotate(2deg)" },
           "66%": { transform: "translateX(-5px) translateY(3px) rotate(-1deg)" },
         },
+        "pulse-highlight": {
+          "0%": { boxShadow: "0 0 0 0 hsl(var(--gold) / 0.5)" },
+          "50%": { boxShadow: "0 0 0 6px hsl(var(--gold) / 0.2)" },
+          "100%": { boxShadow: "0 0 0 0 hsl(var(--gold) / 0)" },
+        },
+        "pop-in": {
+          "0%": { transform: "scale(0)", opacity: "0" },
+          "60%": { transform: "scale(1.1)" },
+          "100%": { transform: "scale(1)", opacity: "1" },
+        },
+        "slide-in-up": {
+          "0%": { transform: "translateY(10px)", opacity: "0" },
+          "100%": { transform: "translateY(0)", opacity: "1" },
+        },
+        "fade-out": {
+          "0%": { opacity: "1" },
+          "100%": { opacity: "0" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -138,6 +156,10 @@ export default {
         "bob": "bob 4s ease-in-out infinite",
         "ripple": "ripple 1.5s ease-out infinite",
         "drift": "drift 6s ease-in-out infinite",
+        "pulse-highlight": "pulse-highlight 0.6s ease-out",
+        "pop-in": "pop-in 0.3s ease-out forwards",
+        "slide-in-up": "slide-in-up 0.3s ease-out forwards",
+        "fade-out": "fade-out 0.5s ease-out forwards",
       },
     },
   },
