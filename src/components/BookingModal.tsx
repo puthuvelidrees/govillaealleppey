@@ -65,6 +65,24 @@ export function BookingModal({ trigger, preSelectedPackage }: BookingModalProps)
   const packageDetails = packages.find((pkg) => pkg.name === selectedPackage);
   const minGuests = packageDetails?.minGuests || 1;
   const maxGuests = packageDetails?.maxGuests || 7;
+  const isPerPerson = selectedPackage === "Sunset Cruise";
+
+  // Calculate total price
+  const calculateTotalPrice = () => {
+    if (!packageDetails || !guests) return null;
+    const numGuests = parseInt(guests) || minGuests;
+    
+    if (isPerPerson) {
+      return { unitPrice: 600, total: 600 * numGuests, type: "per person" };
+    } else {
+      // Extract numeric price from string like "₹1,500"
+      const priceMatch = packageDetails.price.match(/[\d,]+/);
+      const price = priceMatch ? parseInt(priceMatch[0].replace(/,/g, "")) : 0;
+      return { unitPrice: price, total: price, type: "per boat" };
+    }
+  };
+
+  const priceInfo = calculateTotalPrice();
 
   // Reset guests when package changes and current selection is invalid
   useEffect(() => {
@@ -315,18 +333,41 @@ Please confirm availability!`;
               </SelectTrigger>
               <SelectContent>{generateGuestOptions()}</SelectContent>
             </Select>
-            {selectedPackage === "Sunset Cruise" && (
-              <div className="p-3 bg-gold/10 border border-gold/30 rounded-md">
-                <p className="text-sm font-medium text-gold">💰 Sunset Cruise Pricing</p>
-                <p className="text-xs text-foreground mt-1">
-                  ₹600/person × {guests || 2} guests = <strong>₹{600 * (parseInt(guests) || 2)}</strong>
-                </p>
-                <p className="text-xs text-muted-foreground mt-1">
-                  Minimum 2 guests required
-                </p>
-              </div>
-            )}
           </div>
+
+          {/* Dynamic Price Calculator */}
+          {priceInfo && selectedPackage && (
+            <div className="p-4 bg-primary/5 border border-primary/20 rounded-lg">
+              <div className="flex items-center justify-between mb-2">
+                <p className="text-sm font-medium text-primary">💰 Price Summary</p>
+                <span className="text-xs px-2 py-0.5 bg-primary/10 text-primary rounded-full">
+                  {priceInfo.type}
+                </span>
+              </div>
+              <div className="space-y-1">
+                {isPerPerson ? (
+                  <p className="text-sm text-foreground">
+                    ₹{priceInfo.unitPrice.toLocaleString()}/person × {guests} guests
+                  </p>
+                ) : (
+                  <p className="text-sm text-foreground">
+                    ₹{priceInfo.unitPrice.toLocaleString()} per boat (up to {maxGuests} guests)
+                  </p>
+                )}
+                <div className="flex items-center justify-between pt-2 border-t border-primary/10">
+                  <span className="text-sm font-medium">Total:</span>
+                  <span className="text-lg font-bold text-primary">
+                    ₹{priceInfo.total.toLocaleString()}
+                  </span>
+                </div>
+              </div>
+              {isPerPerson && (
+                <p className="text-xs text-muted-foreground mt-2">
+                  ⚠️ Minimum 2 guests required
+                </p>
+              )}
+            </div>
+          )}
 
           {/* Customer Name */}
           <div className="space-y-2">
