@@ -195,7 +195,8 @@ export function BookingModal({ trigger, preSelectedPackage }: BookingModalProps)
 📅 Date: ${formattedDate}
 ⏰ Time: ${timeLabel}
 👥 Guests: ${guests}
-👤 Name: ${name}${phone ? `\n📞 Phone: ${phone}` : ""}
+👤 Name: ${name}
+📞 Phone: ${phone}
 ━━━━━━━━━━━━━━━━━
 Please confirm availability!`;
 
@@ -210,6 +211,7 @@ Please confirm availability!`;
     selectedPackage &&
     guests &&
     name.trim() &&
+    phone.trim() &&
     (timeSlot !== "custom" || customTime.trim());
 
   return (
@@ -426,7 +428,7 @@ Please confirm availability!`;
           <div className="space-y-2">
             <Label htmlFor="phone" className="flex items-center gap-2">
               <Phone size={16} className="text-primary" />
-              Phone Number (Optional)
+              Phone Number *
             </Label>
             <Input
               id="phone"
