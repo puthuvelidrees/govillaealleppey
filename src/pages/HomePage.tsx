@@ -1,7 +1,13 @@
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Star, Clock, Users, Anchor, MapPin, ArrowRight, Shield, Heart, Route, MapPinned } from "lucide-react";
+import { Star, Clock, Users, Anchor, MapPin, ArrowRight, Shield, Heart, Route, MapPinned, HelpCircle, Sun, Utensils, CloudRain, Baby, Calendar } from "lucide-react";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Link } from "react-router-dom";
 
 // Import tour images
@@ -382,6 +388,111 @@ export default function HomePage() {
                 </div>
               </Card>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-24 bg-secondary">
+        <div className="container mx-auto px-4">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
+              FAQ
+            </p>
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
+              Frequently Asked <span className="text-primary">Questions</span>
+            </h2>
+            <p className="text-muted-foreground">
+              Everything you need to know before your journey.
+            </p>
+          </div>
+
+          <div className="max-w-3xl mx-auto">
+            <Accordion type="single" collapsible className="space-y-4">
+              <AccordionItem value="item-1" className="bg-card border-0 shadow-luxury rounded-xl px-6">
+                <AccordionTrigger className="hover:no-underline py-6">
+                  <div className="flex items-center gap-3 text-left">
+                    <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                      <HelpCircle className="text-primary" size={20} />
+                    </div>
+                    <span className="font-display font-semibold text-foreground">What should I bring on the tour?</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground pb-6 pl-14">
+                  Light and comfortable clothes, sunglasses, camera, and sunscreen. We provide lifejackets for all guests. You can also bring snacks and drinking water.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-2" className="bg-card border-0 shadow-luxury rounded-xl px-6">
+                <AccordionTrigger className="hover:no-underline py-6">
+                  <div className="flex items-center gap-3 text-left">
+                    <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                      <Calendar className="text-primary" size={20} />
+                    </div>
+                    <span className="font-display font-semibold text-foreground">Can we customize the timing?</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground pb-6 pl-14">
+                  Yes! We offer flexible departure times based on your preference. Early morning tours (6-8 AM) are perfect for bird watching, while evening tours (4-6 PM) offer beautiful sunsets.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-3" className="bg-card border-0 shadow-luxury rounded-xl px-6">
+                <AccordionTrigger className="hover:no-underline py-6">
+                  <div className="flex items-center gap-3 text-left">
+                    <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                      <Baby className="text-primary" size={20} />
+                    </div>
+                    <span className="font-display font-semibold text-foreground">Is it safe for children and elderly?</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground pb-6 pl-14">
+                  Absolutely! Our shikara boats are stable and comfortable. Lifejackets are provided for all ages, and our experienced guides ensure everyone's safety throughout the journey.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-4" className="bg-card border-0 shadow-luxury rounded-xl px-6">
+                <AccordionTrigger className="hover:no-underline py-6">
+                  <div className="flex items-center gap-3 text-left">
+                    <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                      <Sun className="text-primary" size={20} />
+                    </div>
+                    <span className="font-display font-semibold text-foreground">What's the best time for the tour?</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground pb-6 pl-14">
+                  Early morning (6-8 AM) is ideal for bird watching and cooler weather. Evening (4-6 PM) offers stunning golden sunsets over the backwaters. Both times are equally magical!
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-5" className="bg-card border-0 shadow-luxury rounded-xl px-6">
+                <AccordionTrigger className="hover:no-underline py-6">
+                  <div className="flex items-center gap-3 text-left">
+                    <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                      <Utensils className="text-primary" size={20} />
+                    </div>
+                    <span className="font-display font-semibold text-foreground">Is food included in the tour?</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground pb-6 pl-14">
+                  We can arrange authentic Kerala meals at excellent local restaurants. We highly recommend trying Pearl Spot (Karimeen) fry – a local delicacy! Food cost is separate from the tour package.
+                </AccordionContent>
+              </AccordionItem>
+
+              <AccordionItem value="item-6" className="bg-card border-0 shadow-luxury rounded-xl px-6">
+                <AccordionTrigger className="hover:no-underline py-6">
+                  <div className="flex items-center gap-3 text-left">
+                    <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                      <CloudRain className="text-primary" size={20} />
+                    </div>
+                    <span className="font-display font-semibold text-foreground">What if it rains?</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground pb-6 pl-14">
+                  Our unique foldable roof shikara protects you from light rain, making your journey comfortable. For heavy rain, we can reschedule your tour at no extra cost.
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
           </div>
         </div>
       </section>

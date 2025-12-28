@@ -77,22 +77,43 @@ export function Footer() {
           {/* Social & Hours */}
           <div>
             <h4 className="text-gold font-display text-lg mb-6">Follow Us</h4>
-            <div className="flex gap-4 mb-8">
+            <div className="flex flex-wrap gap-3 mb-8">
               <a
-                href="#"
+                href="https://www.instagram.com/govillagealleppey"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold transition-colors"
                 aria-label="Instagram"
               >
                 <Instagram size={18} />
               </a>
               <a
-                href="#"
+                href="https://www.facebook.com/govillagealleppey"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold transition-colors"
                 aria-label="Facebook"
               >
                 <Facebook size={18} />
               </a>
+              <a
+                href="https://maps.app.goo.gl/YourGoogleMapsLink"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold transition-colors"
+                aria-label="Google Maps"
+              >
+                <MapPin size={18} />
+              </a>
             </div>
+            <a
+              href="https://g.page/r/YourGoogleReviewLink/review"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-gold hover:text-gold-light transition-colors text-sm mb-6"
+            >
+              ⭐ Review us on Google
+            </a>
             <h4 className="text-gold font-display text-lg mb-4">Operating Hours</h4>
             <p className="text-white/70 text-sm">
               Daily: 6:00 AM - 6:00 PM<br />
