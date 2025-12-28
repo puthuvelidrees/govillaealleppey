@@ -8,104 +8,110 @@
 
 @layer base {
   :root {
-    --background: 40 33% 98%;
-    --foreground: 180 30% 10%;
+    /* 60% Base - Off-White/Cream */
+    --background: 40 30% 97%;
+    --foreground: 170 50% 10%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 180 30% 10%;
+    --card: 40 25% 99%;
+    --card-foreground: 170 50% 10%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 180 30% 10%;
+    --popover: 40 25% 99%;
+    --popover-foreground: 170 50% 10%;
 
-    --primary: 180 82% 26%;
+    /* 30% Primary - Deep Teal Green #004d40 */
+    --primary: 170 100% 15%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 160 35% 26%;
+    --secondary: 170 60% 20%;
     --secondary-foreground: 0 0% 100%;
 
     --muted: 40 20% 92%;
-    --muted-foreground: 180 15% 40%;
+    --muted-foreground: 170 30% 35%;
 
-    --accent: 42 45% 56%;
-    --accent-foreground: 0 0% 100%;
+    /* 10% Accent - Muted Gold/Brass #c5a059 */
+    --accent: 39 48% 56%;
+    --accent-foreground: 170 100% 10%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 40 20% 85%;
     --input: 40 20% 85%;
-    --ring: 180 82% 26%;
+    --ring: 170 100% 15%;
 
     --radius: 0.5rem;
 
     /* Custom nature-inspired tokens */
-    --teal: 180 82% 26%;
-    --teal-light: 180 60% 40%;
-    --teal-dark: 180 85% 18%;
-    --earthy-green: 160 35% 26%;
-    --earthy-green-light: 160 30% 40%;
-    --warm-gold: 42 45% 56%;
-    --warm-gold-light: 42 40% 70%;
-    --warm-cream: 40 33% 96%;
+    --teal: 170 100% 15%;
+    --teal-light: 170 80% 25%;
+    --teal-dark: 170 100% 10%;
+    --earthy-green: 160 40% 25%;
+    --earthy-green-light: 160 35% 35%;
+    --warm-gold: 39 48% 56%;
+    --warm-gold-light: 39 45% 70%;
+    --warm-cream: 40 30% 96%;
     --water-blue: 195 70% 50%;
 
-    --sidebar-background: 180 30% 10%;
+    --sidebar-background: 170 100% 10%;
     --sidebar-foreground: 0 0% 100%;
-    --sidebar-primary: 180 82% 26%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 180 60% 20%;
+    --sidebar-primary: 39 48% 56%;
+    --sidebar-primary-foreground: 170 100% 10%;
+    --sidebar-accent: 170 80% 18%;
     --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 180 30% 20%;
-    --sidebar-ring: 42 45% 56%;
+    --sidebar-border: 170 60% 20%;
+    --sidebar-ring: 39 48% 56%;
   }
 
   .dark {
-    --background: 180 30% 5%;
+    /* 60% Base - Dark mode cream variant */
+    --background: 170 30% 6%;
     --foreground: 40 20% 95%;
 
-    --card: 180 25% 10%;
+    --card: 170 25% 10%;
     --card-foreground: 40 20% 95%;
 
-    --popover: 180 25% 10%;
+    --popover: 170 25% 10%;
     --popover-foreground: 40 20% 95%;
 
-    --primary: 180 70% 45%;
-    --primary-foreground: 180 30% 5%;
+    /* 30% Primary - Lighter teal for dark mode */
+    --primary: 170 70% 35%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 160 30% 20%;
+    --secondary: 170 50% 22%;
     --secondary-foreground: 40 20% 95%;
 
-    --muted: 180 25% 15%;
+    --muted: 170 25% 15%;
     --muted-foreground: 40 15% 60%;
 
-    --accent: 42 50% 50%;
-    --accent-foreground: 180 30% 5%;
+    /* 10% Accent - Muted Gold for dark mode */
+    --accent: 39 50% 52%;
+    --accent-foreground: 170 30% 8%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 180 25% 20%;
-    --input: 180 25% 20%;
-    --ring: 180 70% 45%;
+    --border: 170 25% 20%;
+    --input: 170 25% 20%;
+    --ring: 170 70% 35%;
 
-    --teal: 180 70% 45%;
-    --teal-light: 180 60% 55%;
-    --teal-dark: 180 80% 25%;
-    --earthy-green: 160 30% 35%;
-    --earthy-green-light: 160 25% 45%;
-    --warm-gold: 42 50% 50%;
-    --warm-gold-light: 42 45% 60%;
+    --teal: 170 70% 35%;
+    --teal-light: 170 60% 45%;
+    --teal-dark: 170 80% 25%;
+    --earthy-green: 160 35% 30%;
+    --earthy-green-light: 160 30% 40%;
+    --warm-gold: 39 50% 52%;
+    --warm-gold-light: 39 45% 62%;
     --warm-cream: 40 20% 15%;
     --water-blue: 195 60% 45%;
 
-    --sidebar-background: 180 30% 8%;
+    --sidebar-background: 170 30% 8%;
     --sidebar-foreground: 40 20% 95%;
-    --sidebar-primary: 180 70% 45%;
-    --sidebar-primary-foreground: 180 30% 5%;
-    --sidebar-accent: 180 40% 15%;
+    --sidebar-primary: 39 50% 52%;
+    --sidebar-primary-foreground: 170 30% 8%;
+    --sidebar-accent: 170 40% 15%;
     --sidebar-accent-foreground: 40 20% 95%;
-    --sidebar-border: 180 25% 15%;
-    --sidebar-ring: 42 50% 50%;
+    --sidebar-border: 170 25% 15%;
+    --sidebar-ring: 39 50% 52%;
   }
 }
 
