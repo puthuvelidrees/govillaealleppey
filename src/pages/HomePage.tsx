@@ -10,6 +10,8 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Link } from "react-router-dom";
+import { BookingModal } from "@/components/BookingModal";
+import { homePackages } from "@/data/packages";
 
 // Import tour images
 import tourFamilyBoat from "@/assets/tour-family-boat.jpg";
@@ -19,26 +21,7 @@ import tourEaglePoint from "@/assets/tour-eagle-point.jpg";
 import tourSunset from "@/assets/tour-sunset.jpg";
 import tourBackwaters from "@/assets/tour-backwaters.jpg";
 
-const packages = [
-  {
-    name: "2-Hour Shikara Experience",
-    duration: "2 Hours",
-    price: "₹1,500",
-    description: "Explore Kuttanadu's canals with our foldable roof shikara",
-  },
-  {
-    name: "Half Day Village Tour",
-    duration: "4 Hours",
-    price: "₹2,500",
-    description: "Access hidden villages and narrow waterways of Kuttanadu",
-  },
-  {
-    name: "Sunset Cruise",
-    duration: "3 Hours",
-    price: "₹2,000",
-    description: "Watch golden sunsets over Kuttanadu's untouched backwaters",
-  },
-];
+const packages = homePackages;
 
 const testimonials = [
   {
@@ -94,19 +77,16 @@ export default function HomePage() {
               Discover Kuttanadu's natural beauty with our foldable roof shikara, accessing narrow canals and unseen villages. Satisfaction guaranteed for an unforgettable journey.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 animate-fade-in" style={{ animationDelay: "0.3s" }}>
-              <Button
-                asChild
-                size="lg"
-                className="bg-gold hover:bg-gold-light text-emerald-dark font-semibold text-lg px-8"
-              >
-                <a
-                  href="https://wa.me/919995519860?text=Hello! I'm interested in booking a Shikara boat tour."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Book Your Journey
-                </a>
-              </Button>
+              <BookingModal
+                trigger={
+                  <Button
+                    size="lg"
+                    className="bg-gold hover:bg-gold-light text-emerald-dark font-semibold text-lg px-8"
+                  >
+                    Book Your Journey
+                  </Button>
+                }
+              />
               <Button
                 asChild
                 size="lg"
@@ -287,19 +267,17 @@ export default function HomePage() {
                     <p className="text-2xl font-display font-bold text-primary">
                       {pkg.price}
                     </p>
-                    <Button
-                      asChild
-                      variant="outline"
-                      className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
-                    >
-                      <a
-                        href={`https://wa.me/919995519860?text=Hello! I'm interested in the ${pkg.name} package.`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Book Now
-                      </a>
-                    </Button>
+                    <BookingModal
+                      trigger={
+                        <Button
+                          variant="outline"
+                          className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
+                        >
+                          Book Now
+                        </Button>
+                      }
+                      preSelectedPackage={pkg.name}
+                    />
                   </div>
                 </div>
               </Card>
@@ -523,19 +501,16 @@ export default function HomePage() {
             Book your Shikara boat experience today and create unforgettable memories 
             on the serene waters of Kerala.
           </p>
-          <Button
-            asChild
-            size="lg"
-            className="bg-gold hover:bg-gold-light text-emerald-dark font-semibold text-lg px-10"
-          >
-            <a
-              href="https://wa.me/919995519860?text=Hello! I'm interested in booking a Shikara boat tour."
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Book via WhatsApp
-            </a>
-          </Button>
+          <BookingModal
+            trigger={
+              <Button
+                size="lg"
+                className="bg-gold hover:bg-gold-light text-emerald-dark font-semibold text-lg px-10"
+              >
+                Book via WhatsApp
+              </Button>
+            }
+          />
         </div>
       </section>
 

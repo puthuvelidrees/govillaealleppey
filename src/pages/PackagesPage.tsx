@@ -2,105 +2,12 @@ import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Clock, Users, Check, Star, Utensils, Camera, Anchor } from "lucide-react";
+import { BookingModal } from "@/components/BookingModal";
+import { packages } from "@/data/packages";
 
 // Import actual tour images
-import tourShikara from "@/assets/tour-shikara.jpg";
 import tourBackwaters from "@/assets/tour-backwaters.jpg";
-import tourSunset from "@/assets/tour-sunset.jpg";
-import tourEaglePoint from "@/assets/tour-eagle-point.jpg";
-import tourHappyGroup from "@/assets/tour-happy-group.jpg";
 
-const packages = [
-  {
-    id: 1,
-    name: "2-Hour Shikara Experience",
-    duration: "2 Hours",
-    price: "₹1,500",
-    priceNote: "per boat (up to 4 guests)",
-    description: "A perfect introduction to the serene backwaters of Alleppey. Glide through narrow canals and witness local village life.",
-    highlights: [
-      "Traditional Shikara boat ride",
-      "Scenic canal views",
-      "Photo opportunities",
-      "Knowledgeable local guide",
-      "Safety equipment & lifejackets",
-    ],
-    image: tourShikara,
-    popular: false,
-  },
-  {
-    id: 2,
-    name: "Half Day Village Tour",
-    duration: "4 Hours",
-    price: "₹2,500",
-    priceNote: "per boat (up to 4 guests)",
-    description: "Explore the authentic rural life of Kerala. Visit local villages, see coir-making, and interact with friendly villagers.",
-    highlights: [
-      "Extended backwater cruise",
-      "Village visits & cultural immersion",
-      "Coir-making demonstration",
-      "Refreshments included",
-      "Experienced local guide",
-      "Safety equipment & lifejackets",
-    ],
-    image: tourBackwaters,
-    popular: true,
-  },
-  {
-    id: 3,
-    name: "Sunset Cruise",
-    duration: "3 Hours",
-    price: "₹2,000",
-    priceNote: "per boat (up to 4 guests)",
-    description: "Experience the magical golden hour on the backwaters. Watch the sky transform as the sun sets over the palm-fringed waterways.",
-    highlights: [
-      "Golden hour photography",
-      "Peaceful evening cruise",
-      "Stunning sunset views",
-      "Light snacks included",
-      "Safety equipment & lifejackets",
-    ],
-    image: tourSunset,
-    popular: false,
-  },
-  {
-    id: 4,
-    name: "Full Day Backwater Adventure",
-    duration: "8 Hours",
-    price: "₹4,500",
-    priceNote: "per boat (up to 4 guests)",
-    description: "The ultimate backwater experience. A full day of exploration including lunch at a local restaurant with authentic Kerala cuisine.",
-    highlights: [
-      "Comprehensive backwater exploration",
-      "Traditional Kerala lunch",
-      "Multiple village visits",
-      "Bird watching opportunities",
-      "Flexible itinerary",
-      "Karimeen (Pearl Spot) fish lunch option",
-      "Safety equipment & lifejackets",
-    ],
-    image: tourEaglePoint,
-    popular: true,
-  },
-  {
-    id: 5,
-    name: "Sunrise Photography Tour",
-    duration: "3 Hours",
-    price: "₹2,200",
-    priceNote: "per boat (up to 4 guests)",
-    description: "For early birds and photography enthusiasts. Capture the misty mornings and serene waters as the sun rises over Alleppey.",
-    highlights: [
-      "Early morning departure",
-      "Best light for photography",
-      "Peaceful morning ambiance",
-      "Tea/coffee included",
-      "Photography tips from guide",
-      "Safety equipment & lifejackets",
-    ],
-    image: tourHappyGroup,
-    popular: false,
-  },
-];
 
 export default function PackagesPage() {
   return (
@@ -159,7 +66,9 @@ export default function PackagesPage() {
                       </span>
                       <span className="inline-flex items-center gap-1 text-muted-foreground text-sm">
                         <Users size={16} />
-                        Up to 4 guests
+                        {pkg.minGuests === pkg.maxGuests 
+                          ? `${pkg.maxGuests} guests` 
+                          : `${pkg.minGuests}-${pkg.maxGuests} guests`}
                       </span>
                     </div>
                     <h2 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-4">
@@ -188,19 +97,17 @@ export default function PackagesPage() {
                         </p>
                         <p className="text-sm text-muted-foreground">{pkg.priceNote}</p>
                       </div>
-                      <Button
-                        asChild
-                        size="lg"
-                        className="bg-primary hover:bg-primary/90"
-                      >
-                        <a
-                          href={`https://wa.me/919995519860?text=Hello! I'm interested in the ${pkg.name} package (${pkg.price}).`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Book via WhatsApp
-                        </a>
-                      </Button>
+                      <BookingModal
+                        trigger={
+                          <Button
+                            size="lg"
+                            className="bg-primary hover:bg-primary/90"
+                          >
+                            Book Now
+                          </Button>
+                        }
+                        preSelectedPackage={pkg.name}
+                      />
                     </div>
                   </div>
                 </div>
@@ -269,14 +176,13 @@ export default function PackagesPage() {
           <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
             We can create personalized tours based on your preferences, group size, and schedule.
           </p>
-          <a
-            href="https://wa.me/919995519860?text=Hello! I'd like to inquire about a custom tour package."
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-gold hover:bg-gold-light text-emerald-dark font-semibold px-8 py-4 rounded-lg transition-colors"
-          >
-            Contact Us on WhatsApp
-          </a>
+          <BookingModal
+            trigger={
+              <button className="inline-flex items-center gap-2 bg-gold hover:bg-gold-light text-emerald-dark font-semibold px-8 py-4 rounded-lg transition-colors">
+                Contact Us on WhatsApp
+              </button>
+            }
+          />
         </div>
       </section>
     </Layout>
