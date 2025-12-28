@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import logo from "@/assets/logo.jpeg";
+import { BookingModal } from "@/components/BookingModal";
 
 const navLinks = [
   { name: "Home", path: "/" },
@@ -50,18 +51,13 @@ export function Navbar() {
                 {link.name}
               </Link>
             ))}
-            <Button
-              asChild
-              className="bg-primary hover:bg-primary/90 text-primary-foreground font-medium"
-            >
-              <a
-                href="https://wa.me/919995519860?text=Hello! I'm interested in booking a Shikara boat tour."
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Book Now
-              </a>
-            </Button>
+            <BookingModal
+              trigger={
+                <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-medium">
+                  Book Now
+                </Button>
+              }
+            />
           </div>
 
           {/* Mobile Menu Button */}
@@ -93,18 +89,13 @@ export function Navbar() {
                   {link.name}
                 </Link>
               ))}
-              <Button
-                asChild
-                className="bg-primary hover:bg-primary/90 text-primary-foreground font-medium mt-2"
-              >
-                <a
-                  href="https://wa.me/919995519860?text=Hello! I'm interested in booking a Shikara boat tour."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Book Now
-                </a>
-              </Button>
+              <BookingModal
+                trigger={
+                  <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-medium mt-2 w-full">
+                    Book Now
+                  </Button>
+                }
+              />
             </div>
           </div>
         )}
