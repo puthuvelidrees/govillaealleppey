@@ -1,7 +1,7 @@
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Star, Clock, Users, Anchor, MapPin, ArrowRight } from "lucide-react";
+import { Star, Clock, Users, Anchor, MapPin, ArrowRight, Shield, Heart, Route, MapPinned } from "lucide-react";
 import { Link } from "react-router-dom";
 
 // Import tour images
@@ -173,8 +173,62 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Featured Packages */}
+      {/* Why Choose Us */}
       <section className="py-24">
+        <div className="container mx-auto px-4">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
+              Why Choose Us
+            </p>
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
+              Experience <span className="text-primary">Kuttanadu</span> with Confidence
+            </h2>
+            <p className="text-muted-foreground">
+              Trust your journey to the experts who know these waters best.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              {
+                icon: MapPinned,
+                title: "Local Expertise",
+                description: "Guides born and raised in Kuttanadu with deep knowledge of hidden waterways and village stories",
+              },
+              {
+                icon: Shield,
+                title: "Safety First",
+                description: "Lifejackets for all guests and trained safety guides. Alcohol is not allowed; your safe return is our priority",
+              },
+              {
+                icon: Heart,
+                title: "Private & Family-Friendly",
+                description: "Your own private boat, peaceful and perfect for families with children of all ages",
+              },
+              {
+                icon: Route,
+                title: "Custom Timings & Routes",
+                description: "Flexible schedules and personalized routes based on your preferences and interests",
+              },
+            ].map((item, index) => (
+              <Card key={index} className="p-6 text-center border-0 shadow-luxury hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+                <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <item.icon className="text-primary" size={28} />
+                </div>
+                <h3 className="font-display font-semibold text-foreground mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  {item.description}
+                </p>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Packages */}
+      <section className="py-24 bg-secondary">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
