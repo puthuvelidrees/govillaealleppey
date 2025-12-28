@@ -12,6 +12,7 @@ import {
 import { Link } from "react-router-dom";
 import { BookingModal } from "@/components/BookingModal";
 import { homePackages } from "@/data/packages";
+import WaveDivider from "@/components/ui/WaveDivider";
 
 // Import tour images
 import tourFamilyBoat from "@/assets/tour-family-boat.jpg";
@@ -65,6 +66,9 @@ export default function HomePage() {
         {/* Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-emerald-dark/85 via-emerald-dark/60 to-emerald-dark/30" />
 
+        {/* Water Shimmer Effect */}
+        <div className="absolute inset-0 water-shimmer pointer-events-none" />
+
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-2xl text-white">
             <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4 animate-fade-in">
@@ -100,7 +104,7 @@ export default function HomePage() {
         </div>
 
         {/* Floating Stats */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:flex gap-8 bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20">
+        <div className="absolute bottom-20 left-1/2 -translate-x-1/2 hidden lg:flex gap-8 bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20">
           {[
             { icon: Star, label: "5.0 Rating", sublabel: "Google Reviews" },
             { icon: Users, label: "500+", sublabel: "Happy Guests" },
@@ -115,10 +119,13 @@ export default function HomePage() {
             </div>
           ))}
         </div>
+
+        {/* Wave Divider at Bottom */}
+        <WaveDivider color="secondary" height="lg" />
       </section>
 
       {/* About Preview */}
-      <section className="py-24 bg-secondary">
+      <section className="relative py-24 bg-secondary">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="relative">
@@ -173,6 +180,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+        <WaveDivider color="background" height="md" />
       </section>
 
       {/* Why Choose Us */}
@@ -213,7 +221,7 @@ export default function HomePage() {
                 description: "Flexible schedules and personalized routes based on your preferences and interests",
               },
             ].map((item, index) => (
-              <Card key={index} className="p-6 text-center border-0 shadow-luxury hover:shadow-2xl transition-all duration-300 hover:-translate-y-1">
+              <Card key={index} className="p-6 text-center border-0 shadow-luxury hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 hover-bob">
                 <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
                   <item.icon className="text-primary" size={28} />
                 </div>
@@ -230,7 +238,8 @@ export default function HomePage() {
       </section>
 
       {/* Featured Packages */}
-      <section className="py-24 bg-secondary">
+      <section className="relative py-24 bg-secondary">
+        <WaveDivider color="secondary" flip height="sm" />
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
@@ -248,7 +257,7 @@ export default function HomePage() {
             {packages.map((pkg, index) => (
               <Card
                 key={index}
-                className="group relative overflow-hidden border-0 shadow-luxury hover:shadow-2xl transition-all duration-500 hover:-translate-y-2"
+                className="group relative overflow-hidden border-0 shadow-luxury hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 hover-bob"
               >
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-gold" />
                 <div className="p-8">
@@ -295,7 +304,8 @@ export default function HomePage() {
       </section>
 
       {/* Gallery Preview */}
-      <section className="py-24 bg-emerald-dark">
+      <section className="relative py-24 bg-emerald-dark">
+        <WaveDivider color="card" flip height="md" className="opacity-20" />
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
@@ -337,10 +347,11 @@ export default function HomePage() {
             </Button>
           </div>
         </div>
+        <WaveDivider color="background" height="md" />
       </section>
 
       {/* Testimonials */}
-      <section className="py-24">
+      <section className="relative py-24">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
@@ -492,7 +503,9 @@ export default function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 bg-gradient-to-r from-primary to-emerald-light">
+      <section className="relative py-24 bg-gradient-to-r from-primary to-emerald-light overflow-hidden">
+        {/* Water shimmer overlay */}
+        <div className="absolute inset-0 water-shimmer pointer-events-none opacity-30" />
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-6">
             Ready to Explore Alleppey's Backwaters?
