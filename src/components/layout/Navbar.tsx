@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -16,10 +16,26 @@ const navLinks = [
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
 
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 glass-effect border-b border-border/50">
+    <nav
+      className={cn(
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+        scrolled
+          ? "bg-background/95 backdrop-blur-md shadow-lg border-b border-border/50"
+          : "bg-transparent"
+      )}
+    >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
@@ -27,7 +43,7 @@ export function Navbar() {
             <img
               src={logo}
               alt="GoVillage Alleppey"
-              className="h-14 w-auto"
+              className="h-14 w-auto rounded-lg"
             />
           </Link>
 
@@ -38,10 +54,11 @@ export function Navbar() {
                 key={link.path}
                 to={link.path}
                 className={cn(
-                  "text-sm font-medium tracking-wide transition-colors hover:text-primary relative",
+                  "text-sm font-medium tracking-wide transition-colors relative",
+                  scrolled ? "text-foreground/80 hover:text-primary" : "text-white/90 hover:text-white",
                   location.pathname === link.path
-                    ? "text-primary"
-                    : "text-foreground/80",
+                    ? scrolled ? "text-primary" : "text-white"
+                    : "",
                   "after:absolute after:bottom-[-4px] after:left-0 after:h-0.5 after:bg-gold after:transition-all after:duration-300",
                   location.pathname === link.path
                     ? "after:w-full"
@@ -53,7 +70,7 @@ export function Navbar() {
             ))}
             <BookingModal
               trigger={
-                <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-medium">
+                <Button className="bg-gold hover:bg-gold-light text-emerald-dark font-semibold shadow-lg">
                   Book Now
                 </Button>
               }
@@ -62,7 +79,10 @@ export function Navbar() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2 text-foreground"
+            className={cn(
+              "md:hidden p-2 transition-colors",
+              scrolled ? "text-foreground" : "text-white"
+            )}
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
           >
@@ -72,7 +92,10 @@ export function Navbar() {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="md:hidden py-4 border-t border-border/50 animate-fade-in">
+          <div className={cn(
+            "md:hidden py-4 border-t animate-fade-in",
+            scrolled ? "border-border/50 bg-background" : "border-white/20 bg-emerald-dark/95"
+          )}>
             <div className="flex flex-col gap-4">
               {navLinks.map((link) => (
                 <Link
@@ -81,9 +104,13 @@ export function Navbar() {
                   onClick={() => setIsOpen(false)}
                   className={cn(
                     "text-base font-medium py-2 transition-colors",
-                    location.pathname === link.path
-                      ? "text-primary"
-                      : "text-foreground/80 hover:text-primary"
+                    scrolled
+                      ? location.pathname === link.path
+                        ? "text-primary"
+                        : "text-foreground/80 hover:text-primary"
+                      : location.pathname === link.path
+                        ? "text-gold"
+                        : "text-white/80 hover:text-white"
                   )}
                 >
                   {link.name}
@@ -91,7 +118,7 @@ export function Navbar() {
               ))}
               <BookingModal
                 trigger={
-                  <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-medium mt-2 w-full">
+                  <Button className="bg-gold hover:bg-gold-light text-emerald-dark font-semibold mt-2 w-full">
                     Book Now
                   </Button>
                 }

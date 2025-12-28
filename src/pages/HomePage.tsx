@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Star, Clock, Users, Anchor, MapPin, ArrowRight, Shield, Heart, Route, MapPinned, HelpCircle, Sun, Utensils, CloudRain, Baby, Calendar } from "lucide-react";
+import { Star, Clock, Users, Anchor, MapPin, ArrowRight, Shield, Heart, Route, MapPinned, HelpCircle, Sun, Utensils, CloudRain, Baby, Calendar, Snowflake, UtensilsCrossed, Sailboat, Wifi } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -14,6 +14,8 @@ import { BookingModal } from "@/components/BookingModal";
 import { homePackages } from "@/data/packages";
 import WaveDivider from "@/components/ui/WaveDivider";
 import { HeroContentSection } from "@/components/home/HeroContentSection";
+import { HeroBookingBar } from "@/components/home/HeroBookingBar";
+import { PromoPopup } from "@/components/PromoPopup";
 
 // Import tour images
 import tourFamilyBoat from "@/assets/tour-family-boat.jpg";
@@ -43,6 +45,8 @@ export default function HomePage() {
 
   return (
     <Layout>
+      {/* Promo Popup */}
+      <PromoPopup />
       {/* Hero Section - Video Only */}
       <section className="relative min-h-[70vh] overflow-hidden">
         {/* Background Image (always present, revealed after video) */}
@@ -70,6 +74,13 @@ export default function HomePage() {
 
       {/* Hero Content Section with Scroll Animation */}
       <HeroContentSection />
+
+      {/* Hero Booking Bar */}
+      <section className="py-8 -mt-8 relative z-10">
+        <div className="container mx-auto px-4 max-w-4xl">
+          <HeroBookingBar />
+        </div>
+      </section>
 
       {/* About Preview */}
       <section className="relative py-24 bg-secondary">
@@ -204,12 +215,12 @@ export default function HomePage() {
             {packages.map((pkg, index) => (
               <Card
                 key={index}
-                className="group relative overflow-hidden border-0 shadow-luxury hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 hover-bob"
+                className="group relative overflow-hidden border-0 shadow-luxury hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 bg-background"
               >
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-gold" />
                 <div className="p-8">
-                  <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
-                    <Anchor className="text-primary" size={24} />
+                  <div className="w-12 h-12 bg-bamboo-green/10 rounded-xl flex items-center justify-center mb-6">
+                    <Anchor className="text-bamboo-green" size={24} />
                   </div>
                   <h3 className="text-xl font-display font-semibold text-foreground mb-2">
                     {pkg.name}
@@ -218,17 +229,34 @@ export default function HomePage() {
                     <Clock size={16} />
                     <span>{pkg.duration}</span>
                   </div>
-                  <p className="text-muted-foreground mb-6">{pkg.description}</p>
+                  <p className="text-muted-foreground mb-4">{pkg.description}</p>
+                  
+                  {/* Icon-based features */}
+                  <div className="flex flex-wrap gap-3 mb-6">
+                    <div className="flex items-center gap-1.5 text-xs text-muted-foreground bg-muted px-2 py-1 rounded-full">
+                      <Snowflake size={14} className="text-bamboo-green" />
+                      <span>AC Covered</span>
+                    </div>
+                    <div className="flex items-center gap-1.5 text-xs text-muted-foreground bg-muted px-2 py-1 rounded-full">
+                      <UtensilsCrossed size={14} className="text-bamboo-green" />
+                      <span>Welcome Drink</span>
+                    </div>
+                    <div className="flex items-center gap-1.5 text-xs text-muted-foreground bg-muted px-2 py-1 rounded-full">
+                      <Sailboat size={14} className="text-bamboo-green" />
+                      <span>Canoe Ride</span>
+                    </div>
+                  </div>
+                  
                   <div className="flex items-center justify-between">
-                    <p className="text-2xl font-display font-bold text-primary">
-                      {pkg.price}
-                    </p>
+                    <div>
+                      <p className="text-xs text-muted-foreground">Starts from</p>
+                      <p className="text-2xl font-display font-bold text-gold">
+                        {pkg.price}
+                      </p>
+                    </div>
                     <BookingModal
                       trigger={
-                        <Button
-                          variant="outline"
-                          className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
-                        >
+                        <Button className="bg-gold hover:bg-gold-light text-emerald-dark font-semibold">
                           Book Now
                         </Button>
                       }
