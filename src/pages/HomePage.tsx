@@ -13,6 +13,7 @@ import { Link } from "react-router-dom";
 import { BookingModal } from "@/components/BookingModal";
 import { homePackages } from "@/data/packages";
 import WaveDivider from "@/components/ui/WaveDivider";
+import { HeroContentSection } from "@/components/home/HeroContentSection";
 
 // Import tour images
 import tourFamilyBoat from "@/assets/tour-family-boat.jpg";
@@ -67,57 +68,8 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-t from-secondary via-transparent to-transparent" />
       </section>
 
-      {/* Hero Content Section */}
-      <section className="py-16 md:py-20 bg-secondary text-center">
-        <div className="container mx-auto px-4">
-          <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4 animate-fade-in">
-            Unique Experiences
-          </p>
-          <h1 className="text-3xl md:text-5xl lg:text-6xl font-display font-bold leading-tight mb-6 text-foreground animate-fade-in" style={{ animationDelay: "0.1s" }}>
-            Unfold <span className="text-gold">Kuttanadu's</span> Hidden Beauty
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: "0.2s" }}>
-            Discover Kuttanadu's natural beauty with our foldable roof shikara, accessing narrow canals and unseen villages. Satisfaction guaranteed for an unforgettable journey.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12 animate-fade-in" style={{ animationDelay: "0.3s" }}>
-            <BookingModal
-              trigger={
-                <Button
-                  size="lg"
-                  className="bg-gold hover:bg-gold-light text-emerald-dark font-semibold text-lg px-8"
-                >
-                  Book Your Journey
-                </Button>
-              }
-            />
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-semibold text-lg px-8"
-            >
-              <Link to="/packages">View Packages</Link>
-            </Button>
-          </div>
-          
-          {/* Stats - Now Clearly Visible */}
-          <div className="flex flex-wrap justify-center gap-8 pt-8 border-t border-border">
-            {[
-              { icon: Star, label: "5.0 Rating", sublabel: "Google Reviews" },
-              { icon: Users, label: "500+", sublabel: "Happy Guests" },
-              { icon: Clock, label: "5+ Years", sublabel: "Experience" },
-            ].map((stat, index) => (
-              <div key={index} className="flex items-center gap-3 text-foreground">
-                <stat.icon className="w-8 h-8 text-gold" />
-                <div className="text-left">
-                  <p className="font-semibold">{stat.label}</p>
-                  <p className="text-xs text-muted-foreground">{stat.sublabel}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Hero Content Section with Scroll Animation */}
+      <HeroContentSection />
 
       {/* About Preview */}
       <section className="relative py-24 bg-secondary">
