@@ -101,7 +101,7 @@ export const packages: Package[] = [
   },
   {
     id: 5,
-    name: "Sunrise Photography Tour",
+    name: "Sunrise Tour",
     duration: "3 Hours",
     price: "₹2,200",
     priceNote: "per boat (up to 7 guests)",

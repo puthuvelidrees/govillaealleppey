@@ -29,11 +29,11 @@ import { packages } from "@/data/packages";
 
 // Time slots with their associated packages
 const timeSlots = [
-  { value: "morning", label: "Morning (6:00 AM - 9:00 AM)", suggestedPackage: "Sunrise Photography Tour" },
-  { value: "mid-morning", label: "Mid-Morning (9:00 AM - 12:00 PM)", suggestedPackage: null },
-  { value: "afternoon", label: "Afternoon (12:00 PM - 3:00 PM)", suggestedPackage: null },
-  { value: "sunset", label: "Sunset (5:00 PM - 6:30 PM)", suggestedPackage: "Sunset Cruise" },
-  { value: "custom", label: "Custom", suggestedPackage: null },
+  { value: "morning", label: "☀️ Morning (6:00 AM - 9:00 AM)", suggestedPackage: "Sunrise Tour", bestFor: "Sunrise Tour" },
+  { value: "mid-morning", label: "🌤️ Mid-Morning (9:00 AM - 12:00 PM)", suggestedPackage: null, bestFor: "Shikara, Village Tour" },
+  { value: "afternoon", label: "☀️ Afternoon (12:00 PM - 3:00 PM)", suggestedPackage: null, bestFor: "Shikara, Full Day" },
+  { value: "sunset", label: "🌅 Sunset (5:00 PM - 6:30 PM)", suggestedPackage: "Sunset Cruise", bestFor: "Sunset Cruise" },
+  { value: "custom", label: "⏰ Custom", suggestedPackage: null, bestFor: null },
 ];
 
 // Package to recommended time slots mapping
@@ -42,7 +42,7 @@ const packageTimeSlots: Record<string, string[]> = {
   "Half Day Village Tour": ["morning", "mid-morning", "custom"],
   "Sunset Cruise": ["sunset"],
   "Full Day Backwater Adventure": ["morning", "custom"],
-  "Sunrise Photography Tour": ["morning"],
+  "Sunrise Tour": ["morning"],
 };
 
 interface BookingModalProps {
@@ -234,8 +234,13 @@ Please confirm availability!`;
               </SelectTrigger>
               <SelectContent>
                 {getAvailableTimeSlots().map((slot) => (
-                  <SelectItem key={slot.value} value={slot.value}>
-                    {slot.label}
+                  <SelectItem key={slot.value} value={slot.value} className="py-2">
+                    <div className="flex flex-col">
+                      <span>{slot.label}</span>
+                      {slot.bestFor && (
+                        <span className="text-xs text-gold">⭐ Best for: {slot.bestFor}</span>
+                      )}
+                    </div>
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -270,11 +275,25 @@ Please confirm availability!`;
                 <SelectValue placeholder="Select package" />
               </SelectTrigger>
               <SelectContent>
-                {packages.map((pkg) => (
-                  <SelectItem key={pkg.id} value={pkg.name}>
-                    {pkg.name} - {pkg.price}
-                  </SelectItem>
-                ))}
+                {packages.map((pkg) => {
+                  const isSunsetCruise = pkg.name === "Sunset Cruise";
+                  const recommendedSlot = packageTimeSlots[pkg.name]?.[0];
+                  const slotInfo = timeSlots.find(s => s.value === recommendedSlot);
+                  return (
+                    <SelectItem key={pkg.id} value={pkg.name} className="py-2">
+                      <div className="flex flex-col">
+                        <span>
+                          {pkg.name} - {isSunsetCruise ? "₹600/person" : pkg.price}
+                        </span>
+                        {slotInfo && (
+                          <span className="text-xs text-muted-foreground">
+                            🕐 Best in: {slotInfo.label.replace(/^[^\s]+\s/, '')}
+                          </span>
+                        )}
+                      </div>
+                    </SelectItem>
+                  );
+                })}
               </SelectContent>
             </Select>
             {timeSlot && !selectedPackage && (
@@ -297,9 +316,15 @@ Please confirm availability!`;
               <SelectContent>{generateGuestOptions()}</SelectContent>
             </Select>
             {selectedPackage === "Sunset Cruise" && (
-              <p className="text-xs text-muted-foreground">
-                Sunset Cruise requires minimum 2 guests
-              </p>
+              <div className="p-3 bg-gold/10 border border-gold/30 rounded-md">
+                <p className="text-sm font-medium text-gold">💰 Sunset Cruise Pricing</p>
+                <p className="text-xs text-foreground mt-1">
+                  ₹600/person × {guests || 2} guests = <strong>₹{600 * (parseInt(guests) || 2)}</strong>
+                </p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  Minimum 2 guests required
+                </p>
+              </div>
             )}
           </div>
 
