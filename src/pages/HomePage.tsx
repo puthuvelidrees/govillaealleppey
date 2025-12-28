@@ -17,19 +17,19 @@ const packages = [
     name: "2-Hour Shikara Experience",
     duration: "2 Hours",
     price: "₹1,500",
-    description: "Perfect introduction to Alleppey's backwaters",
+    description: "Explore Kuttanadu's canals with our foldable roof shikara",
   },
   {
     name: "Half Day Village Tour",
     duration: "4 Hours",
     price: "₹2,500",
-    description: "Explore local villages and witness rural Kerala life",
+    description: "Access hidden villages and narrow waterways of Kuttanadu",
   },
   {
     name: "Sunset Cruise",
     duration: "3 Hours",
     price: "₹2,000",
-    description: "Magical golden hour experience on the waters",
+    description: "Watch golden sunsets over Kuttanadu's untouched backwaters",
   },
 ];
 
@@ -181,11 +181,10 @@ export default function HomePage() {
               Our Packages
             </p>
             <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
-              Choose Your Perfect{" "}
-              <span className="text-primary">Backwater Journey</span>
+              Discover <span className="text-primary">Kuttanadu</span> Your Way
             </h2>
             <p className="text-muted-foreground">
-              From short cruises to full-day adventures, we have the perfect package for you.
+              Experience Kuttanadu's hidden beauty with our unique foldable roof shikara.
             </p>
           </div>
 
