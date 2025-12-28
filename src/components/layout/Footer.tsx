@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { MapPin, Phone, Mail, Instagram, Facebook } from "lucide-react";
+import { MapPin, Phone, Mail, Instagram, Facebook, Shield, LifeBuoy, Ban, UserCheck } from "lucide-react";
 import logo from "@/assets/logo.jpeg";
 
 export function Footer() {
@@ -101,7 +101,29 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-white/10 text-center">
+        {/* Safety Policy */}
+        <div className="mt-12 pt-8 border-t border-white/10">
+          <div className="flex items-center justify-center gap-2 mb-4">
+            <Shield size={20} className="text-gold" />
+            <h4 className="text-gold font-display text-lg">Safety Policy</h4>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-6 text-white/70 text-sm">
+            <span className="flex items-center gap-2">
+              <LifeBuoy size={16} className="text-gold" />
+              Lifejackets for all guests
+            </span>
+            <span className="flex items-center gap-2">
+              <Ban size={16} className="text-gold" />
+              Alcohol not permitted
+            </span>
+            <span className="flex items-center gap-2">
+              <UserCheck size={16} className="text-gold" />
+              Trained guides on every tour
+            </span>
+          </div>
+        </div>
+
+        <div className="mt-8 pt-8 border-t border-white/10 text-center">
           <p className="text-white/50 text-sm">
             © {new Date().getFullYear()} GoVillage Alleppey Shikara Boat. All rights reserved.
           </p>

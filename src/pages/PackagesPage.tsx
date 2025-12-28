@@ -1,7 +1,7 @@
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Clock, Users, Check, Star, Utensils, Camera, Anchor } from "lucide-react";
+import { Clock, Users, Check, Star, Utensils, Camera, Anchor, Shield, LifeBuoy } from "lucide-react";
 
 // Import actual tour images
 import tourShikara from "@/assets/tour-shikara.jpg";
@@ -23,6 +23,7 @@ const packages = [
       "Scenic canal views",
       "Photo opportunities",
       "Knowledgeable local guide",
+      "Safety equipment & lifejackets",
     ],
     image: tourShikara,
     popular: false,
@@ -40,6 +41,7 @@ const packages = [
       "Coir-making demonstration",
       "Refreshments included",
       "Experienced local guide",
+      "Safety equipment & lifejackets",
     ],
     image: tourBackwaters,
     popular: true,
@@ -56,6 +58,7 @@ const packages = [
       "Peaceful evening cruise",
       "Stunning sunset views",
       "Light snacks included",
+      "Safety equipment & lifejackets",
     ],
     image: tourSunset,
     popular: false,
@@ -74,6 +77,7 @@ const packages = [
       "Bird watching opportunities",
       "Flexible itinerary",
       "Karimeen (Pearl Spot) fish lunch option",
+      "Safety equipment & lifejackets",
     ],
     image: tourEaglePoint,
     popular: true,
@@ -91,6 +95,7 @@ const packages = [
       "Peaceful morning ambiance",
       "Tea/coffee included",
       "Photography tips from guide",
+      "Safety equipment & lifejackets",
     ],
     image: tourHappyGroup,
     popular: false,
@@ -118,6 +123,31 @@ export default function PackagesPage() {
           </h1>
           <p className="text-white/70 text-lg max-w-2xl mx-auto">
             From quick escapes to full-day adventures, find the perfect package for your backwater experience.
+          </p>
+        </div>
+      </section>
+
+      {/* Safety Banner */}
+      <section className="py-6 bg-primary/10 border-y border-primary/20">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 text-center md:text-left">
+            <div className="flex items-center gap-2">
+              <Shield className="text-primary" size={24} />
+              <span className="font-display font-semibold text-foreground">Your Safety is Our Priority</span>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-muted-foreground">
+              <span className="flex items-center gap-1">
+                <LifeBuoy size={16} className="text-primary" />
+                Lifejackets for all
+              </span>
+              <span className="hidden md:inline text-muted-foreground/50">•</span>
+              <span>Trained safety guides</span>
+              <span className="hidden md:inline text-muted-foreground/50">•</span>
+              <span>Alcohol-free boats</span>
+            </div>
+          </div>
+          <p className="text-center text-sm text-muted-foreground mt-3 italic">
+            "We ensure every guest returns home safely"
           </p>
         </div>
       </section>
