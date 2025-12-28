@@ -143,20 +143,19 @@ export default function HomePage() {
                 About GoVillage
               </p>
               <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-6">
-                Your Gateway to Kerala's{" "}
-                <span className="text-primary">Authentic Backwaters</span>
+                Explore <span className="text-primary">Kuttanadu's</span> Hidden Gems
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                GoVillage Alleppey offers an intimate and authentic experience of Kerala's 
-                famous backwaters. Our traditional Shikara boats provide a peaceful journey 
-                through picturesque canals, coconut groves, and charming villages.
+                GoVillage brings you an exclusive experience of Kuttanadu's untouched beauty. 
+                Our unique foldable roof shikara allows access to narrow canals and unseen 
+                villages that traditional boats cannot reach, revealing the true essence of Kerala's backwaters.
               </p>
               <ul className="space-y-3 mb-8">
                 {[
-                  "Traditional Shikara boats with modern comfort",
-                  "Experienced local guides",
-                  "Customized tour experiences",
-                  "Authentic Kerala cuisine options",
+                  "Foldable roof shikara for accessing narrow canals",
+                  "Explore unseen villages and hidden waterways",
+                  "Experienced local guides from Kuttanadu",
+                  "Satisfaction guaranteed experience",
                 ].map((item, index) => (
                   <li key={index} className="flex items-center gap-3">
                     <div className="w-2 h-2 bg-gold rounded-full" />
