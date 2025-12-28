@@ -63,15 +63,13 @@ export default function HomePage() {
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-2xl text-white">
             <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4 animate-fade-in">
-              Experience Kerala's Backwaters
+              Unique Experiences
             </p>
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-bold leading-tight mb-6 animate-fade-in" style={{ animationDelay: "0.1s" }}>
-              Discover the Magic of{" "}
-              <span className="text-gold">Alleppey</span>
+              Unfold <span className="text-gold">Kuttanadu's</span> Hidden Beauty
             </h1>
             <p className="text-lg md:text-xl text-white/80 mb-8 leading-relaxed animate-fade-in" style={{ animationDelay: "0.2s" }}>
-              Glide through serene backwaters on our traditional Shikara boats. 
-              Experience the authentic charm of Kerala's village life.
+              Discover Kuttanadu's natural beauty with our foldable roof shikara, accessing narrow canals and unseen villages. Satisfaction guaranteed for an unforgettable journey.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 animate-fade-in" style={{ animationDelay: "0.3s" }}>
               <Button
