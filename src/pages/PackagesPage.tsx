@@ -1,7 +1,7 @@
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Clock, Users, Check, Star, Utensils, Camera, Anchor, Shield, LifeBuoy } from "lucide-react";
+import { Clock, Users, Check, Star, Utensils, Camera, Anchor } from "lucide-react";
 
 // Import actual tour images
 import tourShikara from "@/assets/tour-shikara.jpg";
@@ -126,29 +126,6 @@ export default function PackagesPage() {
           </p>
         </div>
       </section>
-
-      {/* Safety Banner */}
-      <section className="py-6 bg-primary/10 border-y border-primary/20">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 text-center md:text-left">
-            <div className="flex items-center gap-2">
-              <Shield className="text-primary" size={24} />
-              <span className="font-display font-semibold text-foreground">Your Safety is Our Priority</span>
-            </div>
-            <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-muted-foreground">
-              <span className="flex items-center gap-1">
-                <LifeBuoy size={16} className="text-primary" />
-                Lifejackets for all
-              </span>
-              <span className="hidden md:inline text-muted-foreground/50">•</span>
-              <span>Trained safety guides</span>
-              <span className="hidden md:inline text-muted-foreground/50">•</span>
-              <span>Alcohol-free boats</span>
-            </div>
-        </div>
-        </div>
-      </section>
-
       {/* Packages Grid */}
       <section className="py-24">
         <div className="container mx-auto px-4">
