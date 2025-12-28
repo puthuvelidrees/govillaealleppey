@@ -27,13 +27,23 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { packages } from "@/data/packages";
 
+// Time slots with their associated packages
 const timeSlots = [
-  { value: "morning", label: "Morning (6:00 AM - 9:00 AM)" },
-  { value: "mid-morning", label: "Mid-Morning (9:00 AM - 12:00 PM)" },
-  { value: "afternoon", label: "Afternoon (12:00 PM - 3:00 PM)" },
-  { value: "sunset", label: "Sunset (5:00 PM - 6:30 PM)" },
-  { value: "custom", label: "Custom" },
+  { value: "morning", label: "Morning (6:00 AM - 9:00 AM)", suggestedPackage: "Sunrise Photography Tour" },
+  { value: "mid-morning", label: "Mid-Morning (9:00 AM - 12:00 PM)", suggestedPackage: null },
+  { value: "afternoon", label: "Afternoon (12:00 PM - 3:00 PM)", suggestedPackage: null },
+  { value: "sunset", label: "Sunset (5:00 PM - 6:30 PM)", suggestedPackage: "Sunset Cruise" },
+  { value: "custom", label: "Custom", suggestedPackage: null },
 ];
+
+// Package to recommended time slots mapping
+const packageTimeSlots: Record<string, string[]> = {
+  "2-Hour Shikara Experience": ["morning", "mid-morning", "afternoon", "custom"],
+  "Half Day Village Tour": ["morning", "mid-morning", "custom"],
+  "Sunset Cruise": ["sunset"],
+  "Full Day Backwater Adventure": ["morning", "custom"],
+  "Sunrise Photography Tour": ["morning"],
+};
 
 interface BookingModalProps {
   trigger: React.ReactNode;
@@ -65,6 +75,40 @@ export function BookingModal({ trigger, preSelectedPackage }: BookingModalProps)
       }
     }
   }, [selectedPackage, minGuests, guests, packageDetails]);
+
+  // When time slot changes, auto-select the suggested package
+  const handleTimeSlotChange = (value: string) => {
+    setTimeSlot(value);
+    const slot = timeSlots.find((s) => s.value === value);
+    if (slot?.suggestedPackage && !selectedPackage) {
+      setSelectedPackage(slot.suggestedPackage);
+    } else if (slot?.suggestedPackage && selectedPackage) {
+      // If current package doesn't match this time slot, suggest changing
+      const currentPkgTimeSlots = packageTimeSlots[selectedPackage] || [];
+      if (!currentPkgTimeSlots.includes(value)) {
+        setSelectedPackage(slot.suggestedPackage);
+      }
+    }
+  };
+
+  // When package changes, auto-select the best time slot
+  const handlePackageChange = (value: string) => {
+    setSelectedPackage(value);
+    const recommendedSlots = packageTimeSlots[value] || [];
+    if (recommendedSlots.length > 0 && !timeSlot) {
+      setTimeSlot(recommendedSlots[0]);
+    } else if (recommendedSlots.length > 0 && !recommendedSlots.includes(timeSlot)) {
+      // If current time slot doesn't work for this package, auto-select the first recommended one
+      setTimeSlot(recommendedSlots[0]);
+    }
+  };
+
+  // Get available time slots for the selected package
+  const getAvailableTimeSlots = () => {
+    if (!selectedPackage) return timeSlots;
+    const recommended = packageTimeSlots[selectedPackage] || [];
+    return timeSlots.filter((slot) => recommended.includes(slot.value) || slot.value === "custom");
+  };
 
   // Reset form when modal opens
   useEffect(() => {
@@ -181,21 +225,26 @@ Please confirm availability!`;
           {/* Time Slot */}
           <div className="space-y-2">
             <Label htmlFor="timeSlot" className="flex items-center gap-2">
-              <Clock size={16} className="text-primary" />
+              <Clock size={16} className="text-gold" />
               Time Slot
             </Label>
-            <Select value={timeSlot} onValueChange={setTimeSlot}>
+            <Select value={timeSlot} onValueChange={handleTimeSlotChange}>
               <SelectTrigger>
                 <SelectValue placeholder="Select time slot" />
               </SelectTrigger>
               <SelectContent>
-                {timeSlots.map((slot) => (
+                {getAvailableTimeSlots().map((slot) => (
                   <SelectItem key={slot.value} value={slot.value}>
                     {slot.label}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
+            {selectedPackage && (
+              <p className="text-xs text-muted-foreground">
+                Available times for {selectedPackage}
+              </p>
+            )}
           </div>
 
           {/* Custom Time Input */}
@@ -216,7 +265,7 @@ Please confirm availability!`;
             <Label htmlFor="package" className="flex items-center gap-2">
               📦 Package
             </Label>
-            <Select value={selectedPackage} onValueChange={setSelectedPackage}>
+            <Select value={selectedPackage} onValueChange={handlePackageChange}>
               <SelectTrigger>
                 <SelectValue placeholder="Select package" />
               </SelectTrigger>
@@ -228,6 +277,11 @@ Please confirm availability!`;
                 ))}
               </SelectContent>
             </Select>
+            {timeSlot && !selectedPackage && (
+              <p className="text-xs text-gold">
+                💡 Recommended packages shown for selected time
+              </p>
+            )}
           </div>
 
           {/* Number of Guests */}
