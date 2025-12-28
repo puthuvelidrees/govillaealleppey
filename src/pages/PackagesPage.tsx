@@ -145,10 +145,7 @@ export default function PackagesPage() {
               <span className="hidden md:inline text-muted-foreground/50">•</span>
               <span>Alcohol-free boats</span>
             </div>
-          </div>
-          <p className="text-center text-sm text-muted-foreground mt-3 italic">
-            "We ensure every guest returns home safely"
-          </p>
+        </div>
         </div>
       </section>
 
