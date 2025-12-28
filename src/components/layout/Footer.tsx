@@ -107,7 +107,7 @@ export function Footer() {
               </a>
             </div>
             <a
-              href="https://g.page/r/YourGoogleReviewLink/review"
+              href="https://g.page/r/CR9S5zs0sRcVEBM/review"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-gold hover:text-gold-light transition-colors text-sm mb-6"
