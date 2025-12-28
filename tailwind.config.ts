@@ -101,6 +101,29 @@ export default {
           "0%": { backgroundPosition: "-200% 0" },
           "100%": { backgroundPosition: "200% 0" },
         },
+        "wave": {
+          "0%": { transform: "translateX(0) translateZ(0) scaleY(1)" },
+          "50%": { transform: "translateX(-25%) translateZ(0) scaleY(0.85)" },
+          "100%": { transform: "translateX(-50%) translateZ(0) scaleY(1)" },
+        },
+        "wave-slow": {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
+        "bob": {
+          "0%, 100%": { transform: "translateY(0) rotate(0deg)" },
+          "25%": { transform: "translateY(-4px) rotate(0.5deg)" },
+          "75%": { transform: "translateY(4px) rotate(-0.5deg)" },
+        },
+        "ripple": {
+          "0%": { transform: "scale(0.8)", opacity: "1" },
+          "100%": { transform: "scale(2.5)", opacity: "0" },
+        },
+        "drift": {
+          "0%, 100%": { transform: "translateX(0) translateY(0) rotate(0deg)" },
+          "33%": { transform: "translateX(8px) translateY(-5px) rotate(2deg)" },
+          "66%": { transform: "translateX(-5px) translateY(3px) rotate(-1deg)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -109,6 +132,11 @@ export default {
         "slide-up": "slide-up 0.8s ease-out forwards",
         "float": "float 3s ease-in-out infinite",
         "shimmer": "shimmer 2s linear infinite",
+        "wave": "wave 12s cubic-bezier(0.36, 0.45, 0.63, 0.53) infinite",
+        "wave-slow": "wave-slow 20s linear infinite",
+        "bob": "bob 4s ease-in-out infinite",
+        "ripple": "ripple 1.5s ease-out infinite",
+        "drift": "drift 6s ease-in-out infinite",
       },
     },
   },
