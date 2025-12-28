@@ -1,10 +1,25 @@
 import { Link } from "react-router-dom";
-import { MapPin, Phone, Mail, Instagram, Facebook, Shield, LifeBuoy, Ban, UserCheck } from "lucide-react";
+import { MapPin, Phone, Mail, Instagram, Facebook, Shield, LifeBuoy, Ban, UserCheck, Star } from "lucide-react";
 import logo from "@/assets/logo.jpeg";
 
 export function Footer() {
   return (
-    <footer className="bg-emerald-dark text-white">
+    <footer className="bg-emerald-dark text-gold-light">
+      {/* Google Review Banner */}
+      <div className="bg-gold/20 py-4">
+        <div className="container mx-auto px-4">
+          <div className="flex items-center justify-center gap-3">
+            <div className="flex gap-1">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} size={20} className="text-gold fill-gold" />
+              ))}
+            </div>
+            <span className="text-gold font-display font-bold text-lg">5.0</span>
+            <span className="text-gold-light">on Google Reviews</span>
+          </div>
+        </div>
+      </div>
+
       <div className="container mx-auto px-4 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand */}
@@ -14,7 +29,7 @@ export function Footer() {
               alt="GoVillage Alleppey"
               className="h-16 w-auto rounded-lg"
             />
-            <p className="text-white/70 text-sm leading-relaxed">
+            <p className="text-gold-light/80 text-sm leading-relaxed">
               Experience the serene beauty of Alleppey's backwaters aboard our traditional Shikara boats. A journey through Kerala's enchanting waterways.
             </p>
           </div>
@@ -33,7 +48,7 @@ export function Footer() {
                 <li key={link.path}>
                   <Link
                     to={link.path}
-                    className="text-white/70 hover:text-gold transition-colors text-sm"
+                    className="text-gold-light/80 hover:text-gold transition-colors text-sm"
                   >
                     {link.name}
                   </Link>
@@ -48,7 +63,7 @@ export function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <MapPin size={18} className="text-gold mt-0.5 flex-shrink-0" />
-                <span className="text-white/70 text-sm">
+                <span className="text-gold-light/80 text-sm">
                   Near Raja Tea Shop, Pallathuruthy,<br />
                   Alappuzha, Kerala 688003
                 </span>
@@ -57,7 +72,7 @@ export function Footer() {
                 <Phone size={18} className="text-gold flex-shrink-0" />
                 <a
                   href="tel:+919995519860"
-                  className="text-white/70 hover:text-gold transition-colors text-sm"
+                  className="text-gold-light/80 hover:text-gold transition-colors text-sm"
                 >
                   +91 999 551 9860
                 </a>
@@ -66,7 +81,7 @@ export function Footer() {
                 <Mail size={18} className="text-gold flex-shrink-0" />
                 <a
                   href="mailto:info@govillagealleppey.com"
-                  className="text-white/70 hover:text-gold transition-colors text-sm"
+                  className="text-gold-light/80 hover:text-gold transition-colors text-sm"
                 >
                   info@govillagealleppey.com
                 </a>
@@ -82,7 +97,7 @@ export function Footer() {
                 href="https://www.instagram.com/govillagealleppey"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold transition-colors"
+                className="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center hover:bg-gold text-gold-light hover:text-emerald-dark transition-colors"
                 aria-label="Instagram"
               >
                 <Instagram size={18} />
@@ -91,7 +106,7 @@ export function Footer() {
                 href="https://www.facebook.com/govillagealleppey"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold transition-colors"
+                className="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center hover:bg-gold text-gold-light hover:text-emerald-dark transition-colors"
                 aria-label="Facebook"
               >
                 <Facebook size={18} />
@@ -100,7 +115,7 @@ export function Footer() {
                 href="https://share.google/cEnHJIbS1ELsYtLxT"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold transition-colors"
+                className="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center hover:bg-gold text-gold-light hover:text-emerald-dark transition-colors"
                 aria-label="Google Maps"
               >
                 <MapPin size={18} />
@@ -115,7 +130,7 @@ export function Footer() {
               ⭐ Review us on Google
             </a>
             <h4 className="text-gold font-display text-lg mb-4">Operating Hours</h4>
-            <p className="text-white/70 text-sm">
+            <p className="text-gold-light/80 text-sm">
               Daily: 6:00 AM - 6:00 PM<br />
               Booking: 24/7 Available
             </p>
@@ -123,12 +138,12 @@ export function Footer() {
         </div>
 
         {/* Safety Policy */}
-        <div className="mt-12 pt-8 border-t border-white/10">
+        <div className="mt-12 pt-8 border-t border-gold/20">
           <div className="flex items-center justify-center gap-2 mb-4">
             <Shield size={20} className="text-gold" />
             <h4 className="text-gold font-display text-lg">Safety Policy</h4>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-6 text-white/70 text-sm">
+          <div className="flex flex-wrap items-center justify-center gap-6 text-gold-light/80 text-sm">
             <span className="flex items-center gap-2">
               <LifeBuoy size={16} className="text-gold" />
               Lifejackets for all guests
@@ -144,8 +159,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 pt-8 border-t border-white/10 text-center">
-          <p className="text-white/50 text-sm">
+        <div className="mt-8 pt-8 border-t border-gold/20 text-center">
+          <p className="text-gold-light/60 text-sm">
             © {new Date().getFullYear()} GoVillage Alleppey Shikara Boat. All rights reserved.
           </p>
         </div>
