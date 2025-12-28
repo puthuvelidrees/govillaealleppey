@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -53,18 +54,33 @@ const testimonials = [
 ];
 
 export default function HomePage() {
+  const [videoEnded, setVideoEnded] = useState(false);
+
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center">
+      <section className="relative min-h-[90vh] flex items-center overflow-hidden">
+        {/* Background Image (always present, revealed after video) */}
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: `url('${tourFamilySunset}')`,
-          }}
-        >
-          <div className="absolute inset-0 bg-gradient-to-r from-emerald-dark/90 via-emerald-dark/70 to-transparent" />
+          style={{ backgroundImage: `url('${tourFamilySunset}')` }}
+        />
+        
+        {/* Video Layer (fades out after playing once) */}
+        <div className={`absolute inset-0 transition-opacity duration-1000 ${videoEnded ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
+          <video
+            autoPlay
+            muted
+            playsInline
+            onEnded={() => setVideoEnded(true)}
+            className="w-full h-full object-cover"
+          >
+            <source src="/videos/hero-background.mp4" type="video/mp4" />
+          </video>
         </div>
+        
+        {/* Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-emerald-dark/85 via-emerald-dark/60 to-emerald-dark/30" />
 
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-2xl text-white">
