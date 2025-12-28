@@ -60,6 +60,11 @@ export function BookingModal({ trigger, preSelectedPackage }: BookingModalProps)
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [calendarOpen, setCalendarOpen] = useState(false);
+  
+  // Auto-selection animation states
+  const [packageAutoSelected, setPackageAutoSelected] = useState(false);
+  const [timeAutoSelected, setTimeAutoSelected] = useState(false);
+  const [priceKey, setPriceKey] = useState(0);
 
   // Get the selected package details
   const packageDetails = packages.find((pkg) => pkg.name === selectedPackage);
@@ -100,11 +105,17 @@ export function BookingModal({ trigger, preSelectedPackage }: BookingModalProps)
     const slot = timeSlots.find((s) => s.value === value);
     if (slot?.suggestedPackage && !selectedPackage) {
       setSelectedPackage(slot.suggestedPackage);
+      setPackageAutoSelected(true);
+      setPriceKey(prev => prev + 1);
+      setTimeout(() => setPackageAutoSelected(false), 2000);
     } else if (slot?.suggestedPackage && selectedPackage) {
       // If current package doesn't match this time slot, suggest changing
       const currentPkgTimeSlots = packageTimeSlots[selectedPackage] || [];
       if (!currentPkgTimeSlots.includes(value)) {
         setSelectedPackage(slot.suggestedPackage);
+        setPackageAutoSelected(true);
+        setPriceKey(prev => prev + 1);
+        setTimeout(() => setPackageAutoSelected(false), 2000);
       }
     }
   };
@@ -112,12 +123,17 @@ export function BookingModal({ trigger, preSelectedPackage }: BookingModalProps)
   // When package changes, auto-select the best time slot
   const handlePackageChange = (value: string) => {
     setSelectedPackage(value);
+    setPriceKey(prev => prev + 1);
     const recommendedSlots = packageTimeSlots[value] || [];
     if (recommendedSlots.length > 0 && !timeSlot) {
       setTimeSlot(recommendedSlots[0]);
+      setTimeAutoSelected(true);
+      setTimeout(() => setTimeAutoSelected(false), 2000);
     } else if (recommendedSlots.length > 0 && !recommendedSlots.includes(timeSlot)) {
       // If current time slot doesn't work for this package, auto-select the first recommended one
       setTimeSlot(recommendedSlots[0]);
+      setTimeAutoSelected(true);
+      setTimeout(() => setTimeAutoSelected(false), 2000);
     }
   };
 
@@ -247,7 +263,12 @@ Please confirm availability!`;
               Time Slot
             </Label>
             <Select value={timeSlot} onValueChange={handleTimeSlotChange}>
-              <SelectTrigger>
+              <SelectTrigger
+                className={cn(
+                  "transition-all duration-300",
+                  timeAutoSelected && "animate-pulse-highlight ring-2 ring-gold"
+                )}
+              >
                 <SelectValue placeholder="Select time slot" />
               </SelectTrigger>
               <SelectContent>
@@ -267,6 +288,11 @@ Please confirm availability!`;
               <p className="text-xs text-muted-foreground">
                 Available times for {selectedPackage}
               </p>
+            )}
+            {timeAutoSelected && (
+              <span className="inline-flex items-center gap-1 text-xs bg-gold/20 text-gold px-2 py-1 rounded-full animate-pop-in">
+                ✨ Auto-selected for your package
+              </span>
             )}
           </div>
 
@@ -289,7 +315,12 @@ Please confirm availability!`;
               📦 Package
             </Label>
             <Select value={selectedPackage} onValueChange={handlePackageChange}>
-              <SelectTrigger>
+              <SelectTrigger
+                className={cn(
+                  "transition-all duration-300",
+                  packageAutoSelected && "animate-pulse-highlight ring-2 ring-gold"
+                )}
+              >
                 <SelectValue placeholder="Select package" />
               </SelectTrigger>
               <SelectContent>
@@ -319,6 +350,11 @@ Please confirm availability!`;
                 💡 Recommended packages shown for selected time
               </p>
             )}
+            {packageAutoSelected && (
+              <span className="inline-flex items-center gap-1 text-xs bg-gold/20 text-gold px-2 py-1 rounded-full animate-pop-in">
+                ✨ Auto-selected for your time
+              </span>
+            )}
           </div>
 
           {/* Number of Guests */}
@@ -337,7 +373,10 @@ Please confirm availability!`;
 
           {/* Dynamic Price Calculator */}
           {priceInfo && selectedPackage && (
-            <div className="p-4 bg-primary/5 border border-primary/20 rounded-lg">
+            <div 
+              key={priceKey}
+              className="p-4 bg-primary/5 border border-primary/20 rounded-lg animate-slide-in-up"
+            >
               <div className="flex items-center justify-between mb-2">
                 <p className="text-sm font-medium text-primary">💰 Price Summary</p>
                 <span className="text-xs px-2 py-0.5 bg-primary/10 text-primary rounded-full">
