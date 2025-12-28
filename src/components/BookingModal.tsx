@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { format } from "date-fns";
+import confetti from "canvas-confetti";
 import { CalendarIcon, Clock, Users, User, Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -231,6 +232,33 @@ export function BookingModal({ trigger, preSelectedPackage }: BookingModalProps)
 Please confirm availability!`;
 
     const encodedMessage = encodeURIComponent(message);
+    
+    // Trigger confetti celebration
+    confetti({
+      particleCount: 100,
+      spread: 70,
+      origin: { y: 0.6 },
+      colors: ['#1e7b4e', '#f5c542', '#ffffff', '#2ecc71']
+    });
+    
+    // Second burst for extra celebration
+    setTimeout(() => {
+      confetti({
+        particleCount: 50,
+        angle: 60,
+        spread: 55,
+        origin: { x: 0 },
+        colors: ['#1e7b4e', '#f5c542', '#ffffff']
+      });
+      confetti({
+        particleCount: 50,
+        angle: 120,
+        spread: 55,
+        origin: { x: 1 },
+        colors: ['#1e7b4e', '#f5c542', '#ffffff']
+      });
+    }, 150);
+    
     window.open(`https://wa.me/919995519860?text=${encodedMessage}`, "_blank");
     setOpen(false);
   };
