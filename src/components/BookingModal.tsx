@@ -59,7 +59,37 @@ export function BookingModal({ trigger, preSelectedPackage }: BookingModalProps)
   const [guests, setGuests] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [phoneError, setPhoneError] = useState("");
   const [calendarOpen, setCalendarOpen] = useState(false);
+
+  // Validate Indian mobile number
+  const validatePhone = (value: string): string => {
+    const cleanedPhone = value.replace(/[\s\-\(\)]/g, "");
+    
+    if (!cleanedPhone) {
+      return "Phone number is required";
+    }
+    
+    // Indian mobile: optional +91/91 prefix, then 10 digits starting with 6-9
+    const indianMobileRegex = /^(\+91|91)?[6-9]\d{9}$/;
+    
+    if (!indianMobileRegex.test(cleanedPhone)) {
+      return "Enter a valid 10-digit Indian mobile number";
+    }
+    
+    return "";
+  };
+
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setPhone(value);
+    
+    if (value.trim()) {
+      setPhoneError(validatePhone(value));
+    } else {
+      setPhoneError("");
+    }
+  };
   
   // Auto-selection animation states
   const [packageAutoSelected, setPackageAutoSelected] = useState(false);
@@ -212,6 +242,7 @@ Please confirm availability!`;
     guests &&
     name.trim() &&
     phone.trim() &&
+    !phoneError &&
     (timeSlot !== "custom" || customTime.trim());
 
   return (
@@ -432,10 +463,21 @@ Please confirm availability!`;
             </Label>
             <Input
               id="phone"
-              placeholder="Enter your phone number"
+              type="tel"
+              placeholder="e.g., 9876543210"
               value={phone}
-              onChange={(e) => setPhone(e.target.value)}
+              onChange={handlePhoneChange}
+              onBlur={() => phone.trim() && setPhoneError(validatePhone(phone))}
+              className={cn(phoneError && "border-destructive focus-visible:ring-destructive")}
             />
+            <p className="text-xs text-muted-foreground">
+              10-digit Indian mobile (e.g., 9876543210)
+            </p>
+            {phoneError && (
+              <p className="text-xs text-destructive flex items-center gap-1">
+                ⚠️ {phoneError}
+              </p>
+            )}
           </div>
         </div>
 
