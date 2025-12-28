@@ -66,8 +66,6 @@ export default function HomePage() {
         {/* Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-r from-emerald-dark/85 via-emerald-dark/60 to-emerald-dark/30" />
 
-        {/* Water Shimmer Effect */}
-        <div className="absolute inset-0 water-shimmer pointer-events-none" />
 
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-2xl text-white">
@@ -120,8 +118,6 @@ export default function HomePage() {
           ))}
         </div>
 
-        {/* Wave Divider at Bottom */}
-        <WaveDivider color="secondary" height="lg" />
       </section>
 
       {/* About Preview */}
