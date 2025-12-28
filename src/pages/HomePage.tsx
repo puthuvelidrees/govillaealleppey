@@ -42,8 +42,8 @@ export default function HomePage() {
 
   return (
     <Layout>
-      {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center overflow-hidden">
+      {/* Hero Section - Video Only */}
+      <section className="relative min-h-[70vh] overflow-hidden">
         {/* Background Image (always present, revealed after video) */}
         <div
           className="absolute inset-0 bg-cover bg-center"
@@ -63,61 +63,60 @@ export default function HomePage() {
           </video>
         </div>
         
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-emerald-dark/85 via-emerald-dark/60 to-emerald-dark/30" />
+        {/* Light gradient for smooth transition */}
+        <div className="absolute inset-0 bg-gradient-to-t from-secondary via-transparent to-transparent" />
+      </section>
 
-
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-2xl text-white">
-            <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4 animate-fade-in">
-              Unique Experiences
-            </p>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-bold leading-tight mb-6 animate-fade-in" style={{ animationDelay: "0.1s" }}>
-              Unfold <span className="text-gold">Kuttanadu's</span> Hidden Beauty
-            </h1>
-            <p className="text-lg md:text-xl text-white/80 mb-8 leading-relaxed animate-fade-in" style={{ animationDelay: "0.2s" }}>
-              Discover Kuttanadu's natural beauty with our foldable roof shikara, accessing narrow canals and unseen villages. Satisfaction guaranteed for an unforgettable journey.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 animate-fade-in" style={{ animationDelay: "0.3s" }}>
-              <BookingModal
-                trigger={
-                  <Button
-                    size="lg"
-                    className="bg-gold hover:bg-gold-light text-emerald-dark font-semibold text-lg px-8"
-                  >
-                    Book Your Journey
-                  </Button>
-                }
-              />
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="border-white text-white hover:bg-white hover:text-emerald-dark font-semibold text-lg px-8"
-              >
-                <Link to="/packages">View Packages</Link>
-              </Button>
-            </div>
+      {/* Hero Content Section */}
+      <section className="py-16 md:py-20 bg-secondary text-center">
+        <div className="container mx-auto px-4">
+          <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4 animate-fade-in">
+            Unique Experiences
+          </p>
+          <h1 className="text-3xl md:text-5xl lg:text-6xl font-display font-bold leading-tight mb-6 text-foreground animate-fade-in" style={{ animationDelay: "0.1s" }}>
+            Unfold <span className="text-gold">Kuttanadu's</span> Hidden Beauty
+          </h1>
+          <p className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: "0.2s" }}>
+            Discover Kuttanadu's natural beauty with our foldable roof shikara, accessing narrow canals and unseen villages. Satisfaction guaranteed for an unforgettable journey.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12 animate-fade-in" style={{ animationDelay: "0.3s" }}>
+            <BookingModal
+              trigger={
+                <Button
+                  size="lg"
+                  className="bg-gold hover:bg-gold-light text-emerald-dark font-semibold text-lg px-8"
+                >
+                  Book Your Journey
+                </Button>
+              }
+            />
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-semibold text-lg px-8"
+            >
+              <Link to="/packages">View Packages</Link>
+            </Button>
+          </div>
+          
+          {/* Stats - Now Clearly Visible */}
+          <div className="flex flex-wrap justify-center gap-8 pt-8 border-t border-border">
+            {[
+              { icon: Star, label: "5.0 Rating", sublabel: "Google Reviews" },
+              { icon: Users, label: "500+", sublabel: "Happy Guests" },
+              { icon: Clock, label: "5+ Years", sublabel: "Experience" },
+            ].map((stat, index) => (
+              <div key={index} className="flex items-center gap-3 text-foreground">
+                <stat.icon className="w-8 h-8 text-gold" />
+                <div className="text-left">
+                  <p className="font-semibold">{stat.label}</p>
+                  <p className="text-xs text-muted-foreground">{stat.sublabel}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
-
-        {/* Floating Stats */}
-        <div className="absolute bottom-20 left-1/2 -translate-x-1/2 hidden lg:flex gap-8 bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20">
-          {[
-            { icon: Star, label: "5.0 Rating", sublabel: "Google Reviews" },
-            { icon: Users, label: "500+", sublabel: "Happy Guests" },
-            { icon: Clock, label: "5+ Years", sublabel: "Experience" },
-          ].map((stat, index) => (
-            <div key={index} className="flex items-center gap-3 text-white">
-              <stat.icon className="w-8 h-8 text-gold" />
-              <div>
-                <p className="font-semibold">{stat.label}</p>
-                <p className="text-xs text-white/70">{stat.sublabel}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-
       </section>
 
       {/* About Preview */}
