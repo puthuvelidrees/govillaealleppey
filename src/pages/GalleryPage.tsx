@@ -1,7 +1,8 @@
 import { Layout } from "@/components/layout/Layout";
-import { LazyImage } from "@/components/ui/lazy-image";
 import { useState, useEffect, useCallback } from "react";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
+import { ImageWithSkeleton } from "@/components/ui/image-skeleton";
 // Tour images
 const tourFamilyBoat = "/images/tour-family-boat.jpg";
 const tourSunsetBaby = "/images/tour-sunset-baby.jpg";
@@ -125,7 +126,7 @@ export default function GalleryPage() {
             className="w-full h-full object-cover"
           />
         </div>
-        <div className="container mx-auto px-4 relative z-10 text-center">
+        <ScrollReveal className="container mx-auto px-4 relative z-10 text-center">
           <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
             Our Gallery
           </p>
@@ -135,7 +136,7 @@ export default function GalleryPage() {
           <p className="text-white/70 text-lg max-w-2xl mx-auto">
             Explore stunning visuals from our Shikara boat tours through Alleppey's enchanting waterways.
           </p>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* Category Filter */}
@@ -162,30 +163,31 @@ export default function GalleryPage() {
       {/* Gallery Grid */}
       <section className="py-16">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredImages.map((image, index) => (
-              <div
-                key={index}
-                className="group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer img-hover-zoom transition-all duration-300 hover:shadow-2xl hover:-translate-y-1"
-                onClick={() => setLightboxIndex(index)}
-              >
-                <LazyImage
-                  src={image.src}
-                  alt={image.alt}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                  containerClassName="w-full h-full"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div className="absolute bottom-4 left-4 right-4">
-                    <span className="inline-block px-3 py-1 bg-gold text-emerald-dark text-xs font-medium rounded-full mb-2">
-                      {image.category}
-                    </span>
-                    <p className="text-white text-sm">{image.alt}</p>
+              <StaggerItem key={index}>
+                <div
+                  className="group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer img-hover-zoom transition-all duration-300 hover:shadow-2xl hover:-translate-y-1"
+                  onClick={() => setLightboxIndex(index)}
+                >
+                  <ImageWithSkeleton
+                    src={image.src}
+                    alt={image.alt}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    containerClassName="w-full h-full"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div className="absolute bottom-4 left-4 right-4">
+                      <span className="inline-block px-3 py-1 bg-gold text-emerald-dark text-xs font-medium rounded-full mb-2">
+                        {image.category}
+                      </span>
+                      <p className="text-white text-sm">{image.alt}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
@@ -246,7 +248,7 @@ export default function GalleryPage() {
 
       {/* CTA */}
       <section className="py-24 bg-primary">
-        <div className="container mx-auto px-4 text-center">
+        <ScrollReveal className="container mx-auto px-4 text-center">
           <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-6">
             Ready to Create Your Own Memories?
           </h2>
@@ -261,7 +263,7 @@ export default function GalleryPage() {
           >
             Book via WhatsApp
           </a>
-        </div>
+        </ScrollReveal>
       </section>
     </Layout>
   );
