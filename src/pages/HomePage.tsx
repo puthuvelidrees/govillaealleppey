@@ -130,9 +130,9 @@ export default function HomePage() {
                   </li>
                 ))}
               </ul>
-              <Button asChild className="bg-jet-black hover:bg-charcoal text-white">
+              <Button asChild variant="dark" className="group">
                 <Link to="/about" className="flex items-center gap-2">
-                  Learn More <ArrowRight size={18} />
+                  Learn More <ArrowRight size={18} className="arrow-slide" />
                 </Link>
               </Button>
             </div>
@@ -179,7 +179,7 @@ export default function HomePage() {
                 description: "Flexible schedules and personalized routes based on your preferences and interests",
               },
             ].map((item, index) => (
-              <Card key={index} className="p-6 text-center border-0 shadow-luxury hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 hover-bob">
+              <Card key={index} className="p-6 text-center border-0 shadow-luxury card-premium">
                 <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
                   <item.icon className="text-primary" size={28} />
                 </div>
@@ -215,7 +215,7 @@ export default function HomePage() {
             {packages.map((pkg, index) => (
               <Card
                 key={index}
-                className="group relative overflow-hidden border-0 shadow-luxury hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 bg-background"
+                className="group relative overflow-hidden border-0 shadow-luxury card-premium bg-background"
               >
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-gold" />
                 <div className="p-8">
@@ -256,7 +256,7 @@ export default function HomePage() {
                     </div>
                     <BookingModal
                       trigger={
-                        <Button className="bg-gold hover:bg-gold-light text-jet-black font-semibold">
+                        <Button variant="gold" className="font-semibold">
                           Book Now
                         </Button>
                       }
@@ -269,9 +269,9 @@ export default function HomePage() {
           </div>
 
           <div className="text-center mt-12">
-            <Button asChild size="lg" className="bg-jet-black hover:bg-charcoal text-white">
+            <Button asChild size="lg" variant="dark" className="group">
               <Link to="/packages" className="flex items-center gap-2">
-                View All Packages <ArrowRight size={18} />
+                View All Packages <ArrowRight size={18} className="arrow-slide" />
               </Link>
             </Button>
           </div>
@@ -298,7 +298,7 @@ export default function HomePage() {
             {[tourEaglePoint, tourSunset, tourBackwaters].map((img, index) => (
               <div
                 key={index}
-                className="group relative overflow-hidden rounded-2xl aspect-[4/3]"
+                className="group relative overflow-hidden rounded-2xl aspect-[4/3] img-hover-zoom cursor-pointer"
               >
                 <img
                   src={img}
@@ -314,10 +314,11 @@ export default function HomePage() {
             <Button
               asChild
               size="lg"
-              className="bg-gold hover:bg-gold-light text-jet-black font-semibold"
+              variant="gold"
+              className="font-semibold group"
             >
               <Link to="/gallery" className="flex items-center gap-2">
-                View Full Gallery <ArrowRight size={18} />
+                View Full Gallery <ArrowRight size={18} className="arrow-slide" />
               </Link>
             </Button>
           </div>

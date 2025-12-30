@@ -145,6 +145,14 @@ export default {
           "0%": { opacity: "1" },
           "100%": { opacity: "0" },
         },
+        "glow-pulse": {
+          "0%, 100%": { boxShadow: "0 0 20px hsl(var(--gold) / 0.3)" },
+          "50%": { boxShadow: "0 0 30px hsl(var(--gold) / 0.5)" },
+        },
+        "lift": {
+          "0%": { transform: "translateY(0)" },
+          "100%": { transform: "translateY(-4px)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",

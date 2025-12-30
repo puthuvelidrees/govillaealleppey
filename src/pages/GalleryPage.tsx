@@ -146,10 +146,10 @@ export default function GalleryPage() {
               <button
                 key={category}
                 onClick={() => setSelectedCategory(category)}
-                className={`px-6 py-2 rounded-full text-sm font-medium transition-all ${
+                className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 hover:scale-[1.05] active:scale-[0.98] ${
                   selectedCategory === category
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-card text-foreground hover:bg-primary/10"
+                    ? "bg-primary text-primary-foreground shadow-lg"
+                    : "bg-card text-foreground hover:bg-primary/10 hover:shadow-md"
                 }`}
               >
                 {category}
@@ -166,7 +166,7 @@ export default function GalleryPage() {
             {filteredImages.map((image, index) => (
               <div
                 key={index}
-                className="group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer"
+                className="group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer img-hover-zoom transition-all duration-300 hover:shadow-2xl hover:-translate-y-1"
                 onClick={() => setLightboxIndex(index)}
               >
                 <LazyImage
@@ -206,7 +206,7 @@ export default function GalleryPage() {
           {/* Left arrow */}
           {lightboxIndex > 0 && (
             <button
-              className="absolute left-4 md:left-8 p-2 text-white/70 hover:text-white transition-colors z-10"
+              className="absolute left-4 md:left-8 p-3 text-white/70 hover:text-white hover:bg-white/10 rounded-full transition-all duration-300 hover:scale-110 z-10"
               onClick={(e) => {
                 e.stopPropagation();
                 goToPrevious();
@@ -227,7 +227,7 @@ export default function GalleryPage() {
           {/* Right arrow */}
           {lightboxIndex < filteredImages.length - 1 && (
             <button
-              className="absolute right-4 md:right-8 p-2 text-white/70 hover:text-white transition-colors z-10"
+              className="absolute right-4 md:right-8 p-3 text-white/70 hover:text-white hover:bg-white/10 rounded-full transition-all duration-300 hover:scale-110 z-10"
               onClick={(e) => {
                 e.stopPropagation();
                 goToNext();
@@ -257,7 +257,7 @@ export default function GalleryPage() {
             href="https://wa.me/919995519860?text=Hello! I'm interested in booking a Shikara boat tour."
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-gold hover:bg-gold-light text-emerald-dark font-semibold px-8 py-4 rounded-lg transition-colors"
+            className="inline-flex items-center gap-2 bg-gold hover:bg-gold-light text-jet-black font-semibold px-8 py-4 rounded-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_8px_24px_hsl(39,70%,44%,0.35)] active:scale-[0.98]"
           >
             Book via WhatsApp
           </a>

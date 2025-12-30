@@ -40,7 +40,7 @@ export default function PackagesPage() {
             {packages.map((pkg, index) => (
               <Card
                 key={pkg.id}
-                className={`overflow-hidden border-0 shadow-luxury ${
+                className={`overflow-hidden border-0 shadow-luxury card-premium ${
                   index % 2 === 0 ? "" : "lg:flex-row-reverse"
                 }`}
               >
@@ -101,7 +101,8 @@ export default function PackagesPage() {
                         trigger={
                           <Button
                             size="lg"
-                            className="bg-gold hover:bg-gold-light text-jet-black font-semibold"
+                            variant="gold"
+                            className="font-semibold"
                           >
                             Book Now
                           </Button>
@@ -150,7 +151,7 @@ export default function PackagesPage() {
                 price: "₹400/hour",
               },
             ].map((addon, index) => (
-              <Card key={index} className="p-6 text-center border-0 shadow-lg">
+              <Card key={index} className="p-6 text-center border-0 shadow-lg card-premium">
                 <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
                   <addon.icon className="text-primary" size={28} />
                 </div>
@@ -178,7 +179,7 @@ export default function PackagesPage() {
           </p>
           <BookingModal
             trigger={
-              <button className="inline-flex items-center gap-2 bg-gold hover:bg-gold-light text-jet-black font-semibold px-8 py-4 rounded-lg transition-colors">
+              <button className="inline-flex items-center gap-2 bg-gold hover:bg-gold-light text-jet-black font-semibold px-8 py-4 rounded-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_8px_24px_hsl(39,70%,44%,0.35)] active:scale-[0.98]">
                 Contact Us on WhatsApp
               </button>
             }
