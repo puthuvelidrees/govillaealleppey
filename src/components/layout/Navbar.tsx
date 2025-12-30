@@ -70,7 +70,7 @@ export function Navbar() {
             ))}
             <BookingModal
               trigger={
-                <Button className="bg-gold hover:bg-gold-light text-jet-black font-semibold shadow-lg">
+                <Button variant="gold" className="font-semibold shadow-lg">
                   Book Now
                 </Button>
               }
@@ -118,7 +118,7 @@ export function Navbar() {
               ))}
               <BookingModal
                 trigger={
-                  <Button className="bg-gold hover:bg-gold-light text-jet-black font-semibold mt-2 w-full">
+                  <Button variant="gold" className="font-semibold mt-2 w-full">
                     Book Now
                   </Button>
                 }

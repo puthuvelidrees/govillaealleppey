@@ -148,6 +148,77 @@
     @apply backdrop-blur-md bg-white/80;
   }
 
+  /* Premium button hover effects */
+  .btn-gold-glow {
+    @apply transition-all duration-300 ease-out;
+  }
+  .btn-gold-glow:hover {
+    box-shadow: 0 8px 24px hsl(var(--gold) / 0.35);
+    transform: translateY(-2px);
+  }
+  .btn-gold-glow:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .btn-dark-glow {
+    @apply transition-all duration-300 ease-out;
+  }
+  .btn-dark-glow:hover {
+    box-shadow: 0 8px 24px hsl(var(--primary) / 0.25);
+    transform: translateY(-2px);
+  }
+  .btn-dark-glow:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  /* Premium card hover */
+  .card-premium {
+    @apply transition-all duration-300 ease-out;
+  }
+  .card-premium:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px -12px hsl(var(--primary) / 0.15);
+  }
+
+  /* Image zoom with overlay */
+  .img-hover-zoom {
+    @apply overflow-hidden;
+  }
+  .img-hover-zoom img {
+    @apply transition-transform duration-700 ease-out;
+  }
+  .img-hover-zoom:hover img {
+    transform: scale(1.08);
+  }
+
+  /* Gold underline animation for links */
+  .link-underline-gold {
+    @apply relative;
+  }
+  .link-underline-gold::after {
+    content: '';
+    @apply absolute bottom-0 left-0 h-0.5 w-0 bg-gold transition-all duration-300 ease-out;
+  }
+  .link-underline-gold:hover::after {
+    @apply w-full;
+  }
+
+  /* Arrow slide animation */
+  .arrow-slide {
+    @apply transition-transform duration-300 ease-out;
+  }
+  .group:hover .arrow-slide {
+    transform: translateX(4px);
+  }
+
+  /* Icon hover pulse */
+  .icon-hover-scale {
+    @apply transition-transform duration-200 ease-out;
+  }
+  .icon-hover-scale:hover {
+    transform: scale(1.1);
+  }
+
   /* Water-inspired animations */
   .water-shimmer {
     background: linear-gradient(
