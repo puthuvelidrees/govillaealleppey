@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Heart, Users, Leaf, Award, Star } from "lucide-react";
 import { Link } from "react-router-dom";
+import { ParallaxHero, ParallaxImage, FloatingElement } from "@/components/ui/parallax";
 
 // Import actual tour images
 import tourShikara from "@/assets/tour-shikara.jpg";
@@ -48,16 +49,9 @@ const testimonials = [
 export default function AboutPage() {
   return (
     <Layout>
-      {/* Hero */}
-      <section className="relative py-32 bg-emerald-dark">
-        <div className="absolute inset-0 opacity-20">
-          <img
-            src={tourEaglePoint}
-            alt=""
-            className="w-full h-full object-cover"
-          />
-        </div>
-        <div className="container mx-auto px-4 relative z-10 text-center">
+      {/* Hero with Parallax */}
+      <ParallaxHero imageSrc={tourEaglePoint} speed={0.3} overlayOpacity={0.2}>
+        <div className="container mx-auto px-4 text-center">
           <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
             About Us
           </p>
@@ -68,25 +62,29 @@ export default function AboutPage() {
             Sharing the magic of Alleppey's backwaters with the world, one boat ride at a time.
           </p>
         </div>
-      </section>
+      </ParallaxHero>
 
       {/* Story Section */}
       <section className="py-24">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="relative">
-              <img
+              <ParallaxImage
                 src={tourShikara}
                 alt="GoVillage Shikara Boat"
-                className="rounded-2xl shadow-luxury w-full"
+                className="rounded-2xl shadow-luxury w-full object-cover"
+                containerClassName="rounded-2xl"
+                speed={25}
               />
-              <div className="absolute -bottom-8 -right-8 bg-gold text-emerald-dark p-8 rounded-2xl shadow-luxury hidden md:block">
-                <div className="flex items-center gap-2 mb-2">
-                  <Star className="fill-current" size={24} />
-                  <span className="text-3xl font-display font-bold">5.0</span>
+              <FloatingElement speed={15} direction="up" className="absolute -bottom-8 -right-8 hidden md:block">
+                <div className="bg-gold text-emerald-dark p-8 rounded-2xl shadow-luxury">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Star className="fill-current" size={24} />
+                    <span className="text-3xl font-display font-bold">5.0</span>
+                  </div>
+                  <p className="text-sm font-medium">Google Rating</p>
                 </div>
-                <p className="text-sm font-medium">Google Rating</p>
-              </div>
+              </FloatingElement>
             </div>
 
             <div>
@@ -153,10 +151,12 @@ export default function AboutPage() {
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="lg:order-2">
-              <img
+              <ParallaxImage
                 src={tourBackwaters}
                 alt="Shikara boat experience"
-                className="rounded-2xl shadow-luxury w-full"
+                className="rounded-2xl shadow-luxury w-full object-cover"
+                containerClassName="rounded-2xl"
+                speed={25}
               />
             </div>
             <div className="lg:order-1">

@@ -258,4 +258,11 @@
   .ripple-container:hover::after {
     opacity: 1;
   }
+
+  /* Parallax performance optimization */
+  .parallax-layer {
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
 }

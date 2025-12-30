@@ -18,6 +18,7 @@ import { HeroBookingBar } from "@/components/home/HeroBookingBar";
 import { PromoPopup } from "@/components/PromoPopup";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 import { ImageWithSkeleton } from "@/components/ui/image-skeleton";
+import { ParallaxSection, ParallaxImage, FloatingElement } from "@/components/ui/parallax";
 
 // Import tour images
 import tourFamilyBoat from "@/assets/tour-family-boat.jpg";
@@ -91,23 +92,27 @@ export default function HomePage() {
             <ScrollReveal animation="slideLeft">
               <div className="relative">
                 <div className="grid grid-cols-2 gap-4">
-                  <ImageWithSkeleton
+                  <ParallaxImage
                     src={tourFamilyBoat}
                     alt="Happy family on Shikara Boat"
                     className="rounded-2xl shadow-luxury w-full h-64 object-cover"
                     containerClassName="rounded-2xl"
+                    speed={20}
                   />
-                  <ImageWithSkeleton
+                  <ParallaxImage
                     src={tourSunsetBaby}
                     alt="Sunset on backwaters"
-                    className="rounded-2xl shadow-luxury w-full h-64 object-cover mt-8"
+                    className="rounded-2xl shadow-luxury w-full h-64 object-cover"
                     containerClassName="rounded-2xl mt-8"
+                    speed={35}
                   />
                 </div>
-                <div className="absolute -bottom-6 -right-6 bg-gold text-emerald-dark p-6 rounded-2xl shadow-luxury">
-                  <p className="text-3xl font-display font-bold">5+</p>
-                  <p className="text-sm font-medium">Years of Service</p>
-                </div>
+                <FloatingElement speed={15} direction="up" className="absolute -bottom-6 -right-6">
+                  <div className="bg-gold text-emerald-dark p-6 rounded-2xl shadow-luxury">
+                    <p className="text-3xl font-display font-bold">5+</p>
+                    <p className="text-sm font-medium">Years of Service</p>
+                  </div>
+                </FloatingElement>
               </div>
             </ScrollReveal>
 
@@ -146,7 +151,9 @@ export default function HomePage() {
             </ScrollReveal>
           </div>
         </div>
-        <WaveDivider color="background" height="md" />
+        <ParallaxSection offset={15} className="absolute bottom-0 left-0 right-0">
+          <WaveDivider color="background" height="md" />
+        </ParallaxSection>
       </section>
 
       {/* Why Choose Us */}
@@ -308,17 +315,16 @@ export default function HomePage() {
 
           <div className="grid md:grid-cols-3 gap-6">
             {[tourEaglePoint, tourSunset, tourBackwaters].map((img, index) => (
-              <div
-                key={index}
-                className="group relative overflow-hidden rounded-2xl aspect-[4/3] img-hover-zoom cursor-pointer"
-              >
-                <img
-                  src={img}
-                  alt={`Tour ${index + 1}`}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </div>
+              <ParallaxSection key={index} offset={15 + index * 10}>
+                <div className="group relative overflow-hidden rounded-2xl aspect-[4/3] img-hover-zoom cursor-pointer">
+                  <img
+                    src={img}
+                    alt={`Tour ${index + 1}`}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                </div>
+              </ParallaxSection>
             ))}
           </div>
 
