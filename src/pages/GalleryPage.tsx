@@ -3,6 +3,7 @@ import { useState, useEffect, useCallback } from "react";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 import { ImageWithSkeleton } from "@/components/ui/image-skeleton";
+import { ParallaxHero } from "@/components/ui/parallax";
 // Tour images
 const tourFamilyBoat = "/images/tour-family-boat.jpg";
 const tourSunsetBaby = "/images/tour-sunset-baby.jpg";
@@ -117,16 +118,9 @@ export default function GalleryPage() {
 
   return (
     <Layout>
-      {/* Hero */}
-      <section className="relative py-32 bg-emerald-dark">
-        <div className="absolute inset-0 opacity-20">
-          <img
-            src={tourFamilyBoat}
-            alt=""
-            className="w-full h-full object-cover"
-          />
-        </div>
-        <ScrollReveal className="container mx-auto px-4 relative z-10 text-center">
+      {/* Hero with Parallax */}
+      <ParallaxHero imageSrc={tourFamilyBoat} speed={0.3} overlayOpacity={0.2}>
+        <ScrollReveal className="container mx-auto px-4 text-center">
           <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
             Our Gallery
           </p>
@@ -137,7 +131,7 @@ export default function GalleryPage() {
             Explore stunning visuals from our Shikara boat tours through Alleppey's enchanting waterways.
           </p>
         </ScrollReveal>
-      </section>
+      </ParallaxHero>
 
       {/* Category Filter */}
       <section className="py-12 bg-secondary sticky top-20 z-30">

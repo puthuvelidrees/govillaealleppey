@@ -6,6 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { ParallaxHero } from "@/components/ui/parallax";
 
 // Import actual tour image
 import tourSunset from "@/assets/tour-sunset.jpg";
@@ -47,16 +48,9 @@ Message: ${formData.message}`;
 
   return (
     <Layout>
-      {/* Hero */}
-      <section className="relative py-32 bg-emerald-dark">
-        <div className="absolute inset-0 opacity-20">
-          <img
-            src={tourSunset}
-            alt=""
-            className="w-full h-full object-cover"
-          />
-        </div>
-        <div className="container mx-auto px-4 relative z-10 text-center">
+      {/* Hero with Parallax */}
+      <ParallaxHero imageSrc={tourSunset} speed={0.3} overlayOpacity={0.2}>
+        <div className="container mx-auto px-4 text-center">
           <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
             Contact Us
           </p>
@@ -67,7 +61,7 @@ Message: ${formData.message}`;
             Have questions or ready to book? We're here to help you plan your perfect backwater experience.
           </p>
         </div>
-      </section>
+      </ParallaxHero>
 
       {/* Contact Section */}
       <section className="py-24">

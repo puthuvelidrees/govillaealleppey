@@ -6,6 +6,7 @@ import { BookingModal } from "@/components/BookingModal";
 import { packages } from "@/data/packages";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 import { ImageWithSkeleton } from "@/components/ui/image-skeleton";
+import { ParallaxHero } from "@/components/ui/parallax";
 
 // Import actual tour images
 import tourBackwaters from "@/assets/tour-backwaters.jpg";
@@ -14,16 +15,9 @@ import tourBackwaters from "@/assets/tour-backwaters.jpg";
 export default function PackagesPage() {
   return (
     <Layout>
-      {/* Hero */}
-      <section className="relative py-32 bg-emerald-dark">
-        <div className="absolute inset-0 opacity-20">
-          <img
-            src={tourBackwaters}
-            alt=""
-            className="w-full h-full object-cover"
-          />
-        </div>
-        <ScrollReveal className="container mx-auto px-4 relative z-10 text-center">
+      {/* Hero with Parallax */}
+      <ParallaxHero imageSrc={tourBackwaters} speed={0.3} overlayOpacity={0.2}>
+        <ScrollReveal className="container mx-auto px-4 text-center">
           <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
             Our Packages
           </p>
@@ -34,7 +28,7 @@ export default function PackagesPage() {
             From quick escapes to full-day adventures, find the perfect package for your backwater experience.
           </p>
         </ScrollReveal>
-      </section>
+      </ParallaxHero>
       {/* Packages Grid */}
       <section className="py-24">
         <div className="container mx-auto px-4">
