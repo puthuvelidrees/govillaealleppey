@@ -101,8 +101,8 @@ export default {
           "50%": { transform: "translateY(-10px)" },
         },
         "shimmer": {
-          "0%": { backgroundPosition: "-200% 0" },
-          "100%": { backgroundPosition: "200% 0" },
+          "0%": { transform: "translateX(-100%)" },
+          "100%": { transform: "translateX(100%)" },
         },
         "wave": {
           "0%": { transform: "translateX(0) translateZ(0) scaleY(1)" },
@@ -160,7 +160,7 @@ export default {
         "fade-in": "fade-in 0.6s ease-out forwards",
         "slide-up": "slide-up 0.8s ease-out forwards",
         "float": "float 3s ease-in-out infinite",
-        "shimmer": "shimmer 2s linear infinite",
+        "shimmer": "shimmer 1.5s ease-in-out infinite",
         "wave": "wave 12s cubic-bezier(0.36, 0.45, 0.63, 0.53) infinite",
         "wave-slow": "wave-slow 20s linear infinite",
         "bob": "bob 4s ease-in-out infinite",

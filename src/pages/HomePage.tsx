@@ -16,6 +16,8 @@ import WaveDivider from "@/components/ui/WaveDivider";
 import { HeroContentSection } from "@/components/home/HeroContentSection";
 import { HeroBookingBar } from "@/components/home/HeroBookingBar";
 import { PromoPopup } from "@/components/PromoPopup";
+import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
+import { ImageWithSkeleton } from "@/components/ui/image-skeleton";
 
 // Import tour images
 import tourFamilyBoat from "@/assets/tour-family-boat.jpg";
@@ -86,56 +88,62 @@ export default function HomePage() {
       <section className="relative py-24 bg-secondary">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div className="relative">
-              <div className="grid grid-cols-2 gap-4">
-                <img
-                  src={tourFamilyBoat}
-                  alt="Happy family on Shikara Boat"
-                  className="rounded-2xl shadow-luxury w-full h-64 object-cover"
-                />
-                <img
-                  src={tourSunsetBaby}
-                  alt="Sunset on backwaters"
-                  className="rounded-2xl shadow-luxury w-full h-64 object-cover mt-8"
-                />
+            <ScrollReveal animation="slideLeft">
+              <div className="relative">
+                <div className="grid grid-cols-2 gap-4">
+                  <ImageWithSkeleton
+                    src={tourFamilyBoat}
+                    alt="Happy family on Shikara Boat"
+                    className="rounded-2xl shadow-luxury w-full h-64 object-cover"
+                    containerClassName="rounded-2xl"
+                  />
+                  <ImageWithSkeleton
+                    src={tourSunsetBaby}
+                    alt="Sunset on backwaters"
+                    className="rounded-2xl shadow-luxury w-full h-64 object-cover mt-8"
+                    containerClassName="rounded-2xl mt-8"
+                  />
+                </div>
+                <div className="absolute -bottom-6 -right-6 bg-gold text-emerald-dark p-6 rounded-2xl shadow-luxury">
+                  <p className="text-3xl font-display font-bold">5+</p>
+                  <p className="text-sm font-medium">Years of Service</p>
+                </div>
               </div>
-              <div className="absolute -bottom-6 -right-6 bg-gold text-emerald-dark p-6 rounded-2xl shadow-luxury">
-                <p className="text-3xl font-display font-bold">5+</p>
-                <p className="text-sm font-medium">Years of Service</p>
-              </div>
-            </div>
+            </ScrollReveal>
 
-            <div>
-              <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
-                About GoVillage
-              </p>
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-6">
-                Explore <span className="text-primary">Kuttanadu's</span> Hidden Gems
-              </h2>
-              <p className="text-muted-foreground leading-relaxed mb-6">
-                GoVillage brings you an exclusive experience of Kuttanadu's untouched beauty. 
-                Our unique foldable roof shikara allows access to narrow canals and unseen 
-                villages that traditional boats cannot reach, revealing the true essence of Kerala's backwaters.
-              </p>
-              <ul className="space-y-3 mb-8">
-                {[
-                  "Foldable roof shikara for accessing narrow canals",
-                  "Explore unseen villages and hidden waterways",
-                  "Experienced local guides from Kuttanadu",
-                  "Satisfaction guaranteed experience",
-                ].map((item, index) => (
-                  <li key={index} className="flex items-center gap-3">
-                    <div className="w-2 h-2 bg-gold rounded-full" />
-                    <span className="text-foreground">{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <Button asChild variant="dark" className="group">
-                <Link to="/about" className="flex items-center gap-2">
-                  Learn More <ArrowRight size={18} className="arrow-slide" />
-                </Link>
-              </Button>
-            </div>
+            <ScrollReveal animation="slideRight" delay={0.2}>
+              <div>
+                <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
+                  About GoVillage
+                </p>
+                <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-6">
+                  Explore <span className="text-primary">Kuttanadu's</span> Hidden Gems
+                </h2>
+                <p className="text-muted-foreground leading-relaxed mb-6">
+                  GoVillage brings you an exclusive experience of Kuttanadu's untouched beauty. 
+                  Our unique foldable roof shikara allows access to narrow canals and unseen 
+                  villages that traditional boats cannot reach, revealing the true essence of Kerala's backwaters.
+                </p>
+                <ul className="space-y-3 mb-8">
+                  {[
+                    "Foldable roof shikara for accessing narrow canals",
+                    "Explore unseen villages and hidden waterways",
+                    "Experienced local guides from Kuttanadu",
+                    "Satisfaction guaranteed experience",
+                  ].map((item, index) => (
+                    <li key={index} className="flex items-center gap-3">
+                      <div className="w-2 h-2 bg-gold rounded-full" />
+                      <span className="text-foreground">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Button asChild variant="dark" className="group">
+                  <Link to="/about" className="flex items-center gap-2">
+                    Learn More <ArrowRight size={18} className="arrow-slide" />
+                  </Link>
+                </Button>
+              </div>
+            </ScrollReveal>
           </div>
         </div>
         <WaveDivider color="background" height="md" />
@@ -144,19 +152,21 @@ export default function HomePage() {
       {/* Why Choose Us */}
       <section className="py-24">
         <div className="container mx-auto px-4">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
-              Why Choose Us
-            </p>
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
-              Experience <span className="text-primary">Kuttanadu</span> with Confidence
-            </h2>
-            <p className="text-muted-foreground">
-              Trust your journey to the experts who know these waters best.
-            </p>
-          </div>
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
+                Why Choose Us
+              </p>
+              <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
+                Experience <span className="text-primary">Kuttanadu</span> with Confidence
+              </h2>
+              <p className="text-muted-foreground">
+                Trust your journey to the experts who know these waters best.
+              </p>
+            </div>
+          </ScrollReveal>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
               {
                 icon: MapPinned,
@@ -179,19 +189,21 @@ export default function HomePage() {
                 description: "Flexible schedules and personalized routes based on your preferences and interests",
               },
             ].map((item, index) => (
-              <Card key={index} className="p-6 text-center border-0 shadow-luxury card-premium">
-                <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <item.icon className="text-primary" size={28} />
-                </div>
-                <h3 className="font-display font-semibold text-foreground mb-2">
-                  {item.title}
-                </h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  {item.description}
-                </p>
-              </Card>
+              <StaggerItem key={index}>
+                <Card className="p-6 text-center border-0 shadow-luxury card-premium h-full">
+                  <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <item.icon className="text-primary" size={28} />
+                  </div>
+                  <h3 className="font-display font-semibold text-foreground mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    {item.description}
+                  </p>
+                </Card>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </section>
 
