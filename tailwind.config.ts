@@ -28,6 +28,8 @@ export default {
         "bamboo-green-light": "hsl(var(--bamboo-green-light))",
         "emerald-dark": "hsl(var(--emerald-dark))",
         "water-blue": "hsl(var(--water-blue))",
+        charcoal: "hsl(var(--charcoal))",
+        "jet-black": "hsl(var(--jet-black))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

@@ -101,7 +101,7 @@ export default function PackagesPage() {
                         trigger={
                           <Button
                             size="lg"
-                            className="bg-primary hover:bg-primary/90"
+                            className="bg-gold hover:bg-gold-light text-jet-black font-semibold"
                           >
                             Book Now
                           </Button>
@@ -178,7 +178,7 @@ export default function PackagesPage() {
           </p>
           <BookingModal
             trigger={
-              <button className="inline-flex items-center gap-2 bg-gold hover:bg-gold-light text-emerald-dark font-semibold px-8 py-4 rounded-lg transition-colors">
+              <button className="inline-flex items-center gap-2 bg-gold hover:bg-gold-light text-jet-black font-semibold px-8 py-4 rounded-lg transition-colors">
                 Contact Us on WhatsApp
               </button>
             }

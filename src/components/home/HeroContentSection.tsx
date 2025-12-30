@@ -78,7 +78,7 @@ export function HeroContentSection() {
             trigger={
               <Button
                 size="lg"
-                className="bg-gold hover:bg-gold-light text-emerald-dark font-semibold text-lg px-8"
+                className="bg-gold hover:bg-gold-light text-jet-black font-semibold text-lg px-8"
               >
                 Book Your Journey
               </Button>
@@ -87,8 +87,7 @@ export function HeroContentSection() {
           <Button
             asChild
             size="lg"
-            variant="outline"
-            className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-semibold text-lg px-8"
+            className="bg-jet-black hover:bg-charcoal text-white font-semibold text-lg px-8"
           >
             <Link to="/packages">View Packages</Link>
           </Button>

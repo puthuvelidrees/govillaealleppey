@@ -8,50 +8,52 @@
 
 @layer base {
   :root {
-    /* 60% Base - Clean White */
+    /* 60% Base - Pure White (Ivaansh-inspired) */
     --background: 0 0% 100%;
-    --foreground: 161 52% 20%;
+    --foreground: 0 0% 20%; /* Charcoal Grey #333333 */
 
     --card: 0 0% 98%;
-    --card-foreground: 161 52% 20%;
+    --card-foreground: 0 0% 20%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 161 52% 20%;
+    --popover-foreground: 0 0% 20%;
 
-    /* 30% Primary - Deep Forest Green #1B4D3E */
-    --primary: 161 52% 20%;
+    /* 30% Primary - Jet Black #000000 (Ivaansh-inspired) */
+    --primary: 0 0% 0%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 0 0% 96%;
-    --secondary-foreground: 161 52% 20%;
+    --secondary-foreground: 0 0% 20%;
 
     --muted: 0 0% 96%;
     --muted-foreground: 0 0% 40%;
 
-    /* 10% Accent - Muted Gold #C5A059 */
-    --accent: 39 48% 56%;
-    --accent-foreground: 161 52% 15%;
+    /* 10% Accent - Metallic Gold #B78628 (Ivaansh-inspired) */
+    --accent: 39 70% 44%;
+    --accent-foreground: 0 0% 0%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 0 0% 90%;
     --input: 0 0% 90%;
-    --ring: 161 52% 20%;
+    --ring: 0 0% 0%;
 
     --radius: 0.5rem;
 
     /* Custom premium theme tokens */
-    --forest-green: 161 52% 20%;
-    --forest-green-light: 161 45% 30%;
-    --forest-green-dark: 161 52% 15%;
-    --gold: 39 48% 56%;
-    --gold-light: 39 45% 65%;
-    --gold-dark: 39 50% 45%;
-    --bamboo-green: 88 51% 48%;
-    --bamboo-green-light: 88 45% 58%;
-    --emerald-dark: 161 52% 17%;
+    --forest-green: 145 50% 22%; /* Emerald Green #2E5730 for accents */
+    --forest-green-light: 145 45% 32%;
+    --forest-green-dark: 145 55% 18%;
+    --gold: 39 70% 44%; /* Metallic Gold #B78628 */
+    --gold-light: 39 65% 54%;
+    --gold-dark: 39 75% 34%;
+    --bamboo-green: 145 50% 26%; /* Emerald Green #2E5730 */
+    --bamboo-green-light: 145 45% 36%;
+    --emerald-dark: 0 0% 8%; /* Near black for dark sections */
     --water-blue: 195 70% 50%;
+    --charcoal: 0 0% 20%; /* #333333 */
+    --jet-black: 0 0% 0%; /* #000000 */
 
     --sidebar-background: 161 52% 17%;
     --sidebar-foreground: 0 0% 100%;
@@ -64,47 +66,49 @@
   }
 
   .dark {
-    /* 60% Base - Dark mode */
-    --background: 161 30% 6%;
+    /* 60% Base - Dark mode (Ivaansh-inspired) */
+    --background: 0 0% 6%;
     --foreground: 40 20% 95%;
 
-    --card: 161 25% 10%;
+    --card: 0 0% 10%;
     --card-foreground: 40 20% 95%;
 
-    --popover: 161 25% 10%;
+    --popover: 0 0% 10%;
     --popover-foreground: 40 20% 95%;
 
-    /* 30% Primary - Lighter forest green for dark mode */
-    --primary: 161 50% 35%;
-    --primary-foreground: 0 0% 100%;
+    /* 30% Primary - White for dark mode */
+    --primary: 0 0% 95%;
+    --primary-foreground: 0 0% 0%;
 
-    --secondary: 161 30% 12%;
+    --secondary: 0 0% 12%;
     --secondary-foreground: 40 20% 95%;
 
-    --muted: 161 25% 15%;
+    --muted: 0 0% 15%;
     --muted-foreground: 40 15% 60%;
 
-    /* 10% Accent - Muted Gold for dark mode */
-    --accent: 39 50% 52%;
-    --accent-foreground: 161 30% 8%;
+    /* 10% Accent - Metallic Gold for dark mode */
+    --accent: 39 70% 48%;
+    --accent-foreground: 0 0% 0%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 161 25% 20%;
-    --input: 161 25% 20%;
-    --ring: 161 50% 35%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 0 0% 95%;
 
-    --forest-green: 161 50% 35%;
-    --forest-green-light: 161 45% 45%;
-    --forest-green-dark: 161 55% 25%;
-    --gold: 39 50% 52%;
-    --gold-light: 39 45% 62%;
-    --gold-dark: 39 52% 42%;
-    --bamboo-green: 88 45% 45%;
-    --bamboo-green-light: 88 40% 55%;
-    --emerald-dark: 161 40% 12%;
+    --forest-green: 145 50% 35%;
+    --forest-green-light: 145 45% 45%;
+    --forest-green-dark: 145 55% 25%;
+    --gold: 39 70% 48%;
+    --gold-light: 39 65% 58%;
+    --gold-dark: 39 75% 38%;
+    --bamboo-green: 145 45% 35%;
+    --bamboo-green-light: 145 40% 45%;
+    --emerald-dark: 0 0% 12%;
     --water-blue: 195 60% 45%;
+    --charcoal: 0 0% 20%;
+    --jet-black: 0 0% 0%;
 
     --sidebar-background: 161 30% 8%;
     --sidebar-foreground: 40 20% 95%;
