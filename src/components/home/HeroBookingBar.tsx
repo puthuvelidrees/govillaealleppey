@@ -69,7 +69,7 @@ export function HeroBookingBar() {
         {/* Check Availability Button */}
         <BookingModal
           trigger={
-            <Button className="h-12 bg-gold hover:bg-gold-light text-emerald-dark font-semibold shadow-lg w-full">
+            <Button className="h-12 bg-gold hover:bg-gold-light text-jet-black font-semibold shadow-lg w-full">
               <Search size={18} className="mr-2" />
               Check Availability
             </Button>

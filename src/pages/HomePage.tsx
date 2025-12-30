@@ -130,7 +130,7 @@ export default function HomePage() {
                   </li>
                 ))}
               </ul>
-              <Button asChild className="bg-primary hover:bg-primary/90">
+              <Button asChild className="bg-jet-black hover:bg-charcoal text-white">
                 <Link to="/about" className="flex items-center gap-2">
                   Learn More <ArrowRight size={18} />
                 </Link>
@@ -256,7 +256,7 @@ export default function HomePage() {
                     </div>
                     <BookingModal
                       trigger={
-                        <Button className="bg-gold hover:bg-gold-light text-emerald-dark font-semibold">
+                        <Button className="bg-gold hover:bg-gold-light text-jet-black font-semibold">
                           Book Now
                         </Button>
                       }
@@ -269,7 +269,7 @@ export default function HomePage() {
           </div>
 
           <div className="text-center mt-12">
-            <Button asChild size="lg" className="bg-primary hover:bg-primary/90">
+            <Button asChild size="lg" className="bg-jet-black hover:bg-charcoal text-white">
               <Link to="/packages" className="flex items-center gap-2">
                 View All Packages <ArrowRight size={18} />
               </Link>
@@ -314,7 +314,7 @@ export default function HomePage() {
             <Button
               asChild
               size="lg"
-              className="bg-gold hover:bg-gold-light text-emerald-dark font-semibold"
+              className="bg-gold hover:bg-gold-light text-jet-black font-semibold"
             >
               <Link to="/gallery" className="flex items-center gap-2">
                 View Full Gallery <ArrowRight size={18} />
@@ -493,7 +493,7 @@ export default function HomePage() {
             trigger={
               <Button
                 size="lg"
-                className="bg-gold hover:bg-gold-light text-emerald-dark font-semibold text-lg px-10"
+                className="bg-gold hover:bg-gold-light text-jet-black font-semibold text-lg px-10"
               >
                 Book via WhatsApp
               </Button>
@@ -530,7 +530,7 @@ export default function HomePage() {
               </div>
               <Button
                 asChild
-                className="bg-primary hover:bg-primary/90"
+                className="bg-jet-black hover:bg-charcoal text-white"
               >
                 <a
                   href="https://maps.google.com/?q=GoVillage+Alleppey+Shikara+Boat+Pallathuruthy"
