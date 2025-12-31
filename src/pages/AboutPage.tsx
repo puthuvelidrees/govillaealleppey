@@ -5,9 +5,10 @@ import { Heart, Users, Leaf, Award, Star, Clock, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ParallaxHero, ParallaxImage, FloatingElement } from "@/components/ui/parallax";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
-import tourShikara from "@/assets/tour-shikara.jpg";
-import tourBackwaters from "@/assets/tour-backwaters.jpg";
-import tourEaglePoint from "@/assets/tour-eagle-point.jpg";
+// Use public images for reliable loading
+const tourShikara = "/images/tour-shikara.jpg";
+const tourBackwaters = "/images/tour-backwaters.jpg";
+const tourEaglePoint = "/images/tour-eagle-point.jpg";
 
 const values = [
   {
@@ -72,7 +73,7 @@ export default function AboutPage() {
                 src={tourShikara}
                 alt="GoVillage Shikara Boat"
                 className="rounded-2xl shadow-luxury w-full object-cover"
-                containerClassName="rounded-2xl"
+                containerClassName="rounded-2xl aspect-[4/3]"
                 speed={25}
               />
               <FloatingElement speed={15} direction="up" className="absolute -bottom-8 -right-8 hidden md:block">
@@ -182,7 +183,7 @@ export default function AboutPage() {
                 src={tourBackwaters}
                 alt="Shikara boat experience"
                 className="rounded-2xl shadow-luxury w-full object-cover"
-                containerClassName="rounded-2xl"
+                containerClassName="rounded-2xl aspect-[4/3]"
                 speed={25}
               />
             </div>

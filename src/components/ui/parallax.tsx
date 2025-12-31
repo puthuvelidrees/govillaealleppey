@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
-import { useRef, forwardRef, useCallback, ReactNode } from "react";
+import { useRef, forwardRef, useCallback, ReactNode, useState } from "react";
 
 interface ParallaxSectionProps {
   children: ReactNode;
@@ -54,6 +54,8 @@ export function ParallaxHero({
 }: ParallaxHeroProps) {
   const ref = useRef(null);
   const prefersReducedMotion = useReducedMotion();
+  const [imgLoaded, setImgLoaded] = useState(false);
+  const [imgError, setImgError] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -74,10 +76,20 @@ export function ParallaxHero({
           className="absolute inset-0 w-full h-[120%] -top-[10%] z-0"
           style={prefersReducedMotion ? {} : { y, opacity }}
         >
+          {/* Skeleton while loading */}
+          {!imgLoaded && !imgError && (
+            <div className="absolute inset-0 bg-muted animate-pulse" />
+          )}
           <img
             src={imageSrc}
             alt=""
-            className="w-full h-full object-cover"
+            className={`w-full h-full object-cover transition-opacity duration-500 ${imgLoaded ? 'opacity-100' : 'opacity-0'}`}
+            loading="eager"
+            onLoad={() => setImgLoaded(true)}
+            onError={() => {
+              setImgError(true);
+              console.warn("[ParallaxHero] Failed to load image:", imageSrc);
+            }}
           />
         </motion.div>
       )}
@@ -124,6 +136,8 @@ export const ParallaxImage = forwardRef<HTMLDivElement, ParallaxImageProps>(
   ({ src, alt, className = "", containerClassName = "", speed = 30 }, forwardedRef) => {
     const internalRef = useRef<HTMLDivElement>(null);
     const prefersReducedMotion = useReducedMotion();
+    const [imgLoaded, setImgLoaded] = useState(false);
+    const [imgError, setImgError] = useState(false);
 
     const mergedRef = useCallback(
       (node: HTMLDivElement | null) => {
@@ -144,31 +158,58 @@ export const ParallaxImage = forwardRef<HTMLDivElement, ParallaxImageProps>(
 
     const y = useTransform(scrollYProgress, [0, 1], [speed, -speed]);
 
+    const handleLoad = () => setImgLoaded(true);
+    const handleError = () => {
+      setImgError(true);
+      console.warn("[ParallaxImage] Failed to load image:", src);
+    };
+
+    const containerClasses = `group relative overflow-hidden rounded-2xl transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-[#B78628]/50 hover:shadow-[0_0_20px_rgba(183,134,40,0.3)] ${containerClassName}`;
+    const imgClasses = `transition-all duration-500 ease-in-out group-hover:scale-110 w-full h-full object-cover ${imgLoaded ? 'opacity-100' : 'opacity-0'} ${className}`;
+
     if (prefersReducedMotion) {
       return (
-        <div 
-          ref={mergedRef}
-          className={`group relative overflow-hidden rounded-2xl transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-[#B78628]/50 hover:shadow-[0_0_20px_rgba(183,134,40,0.3)] ${containerClassName}`}
-        >
+        <div ref={mergedRef} className={containerClasses}>
+          {/* Skeleton while loading */}
+          {!imgLoaded && !imgError && (
+            <div className="absolute inset-0 bg-muted animate-pulse rounded-2xl" />
+          )}
+          {/* Error state */}
+          {imgError && (
+            <div className="absolute inset-0 bg-muted flex items-center justify-center rounded-2xl">
+              <span className="text-muted-foreground text-sm">Failed to load</span>
+            </div>
+          )}
           <img 
             src={src} 
             alt={alt} 
-            className={`transition-transform duration-500 ease-in-out group-hover:scale-110 w-full h-full object-cover ${className}`} 
+            className={imgClasses}
+            onLoad={handleLoad}
+            onError={handleError}
           />
         </div>
       );
     }
 
     return (
-      <div 
-        ref={mergedRef} 
-        className={`group relative overflow-hidden rounded-2xl transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-[#B78628]/50 hover:shadow-[0_0_20px_rgba(183,134,40,0.3)] ${containerClassName}`}
-      >
+      <div ref={mergedRef} className={containerClasses}>
+        {/* Skeleton while loading */}
+        {!imgLoaded && !imgError && (
+          <div className="absolute inset-0 bg-muted animate-pulse rounded-2xl" />
+        )}
+        {/* Error state */}
+        {imgError && (
+          <div className="absolute inset-0 bg-muted flex items-center justify-center rounded-2xl">
+            <span className="text-muted-foreground text-sm">Failed to load</span>
+          </div>
+        )}
         <motion.img
           src={src}
           alt={alt}
-          className={`transition-transform duration-500 ease-in-out group-hover:scale-110 w-full h-full object-cover ${className}`}
+          className={imgClasses}
           style={{ y }}
+          onLoad={handleLoad}
+          onError={handleError}
         />
       </div>
     );
