@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
-import { WhatsAppButton } from "./WhatsAppButton";
+import { ContactFAB } from "./ContactFAB";
 
 interface LayoutProps {
   children: ReactNode;
@@ -13,7 +13,7 @@ export function Layout({ children }: LayoutProps) {
       <Navbar />
       <main className="flex-1 pt-20">{children}</main>
       <Footer />
-      <WhatsAppButton />
+      <ContactFAB />
     </div>
   );
 }
