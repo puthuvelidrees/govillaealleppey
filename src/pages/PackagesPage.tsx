@@ -41,7 +41,7 @@ export default function PackagesPage() {
                   }`}
                 >
                   <div className="grid lg:grid-cols-2">
-                    <div className={`group relative overflow-hidden transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 ${index % 2 !== 0 ? "lg:order-2" : ""}`}>
+                    <div className={`group relative overflow-hidden transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-[#B78628]/50 hover:shadow-[0_0_20px_rgba(183,134,40,0.3)] ${index % 2 !== 0 ? "lg:order-2" : ""}`}>
                       <ImageWithSkeleton
                         src={pkg.image}
                         alt={pkg.name}
