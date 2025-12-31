@@ -41,11 +41,11 @@ export default function PackagesPage() {
                   }`}
                 >
                   <div className="grid lg:grid-cols-2">
-                    <div className={`relative ${index % 2 !== 0 ? "lg:order-2" : ""}`}>
+                    <div className={`group relative overflow-hidden ${index % 2 !== 0 ? "lg:order-2" : ""}`}>
                       <ImageWithSkeleton
                         src={pkg.image}
                         alt={pkg.name}
-                        className="w-full h-72 lg:h-full object-cover"
+                        className="w-full h-72 lg:h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
                         containerClassName="w-full h-72 lg:h-full"
                       />
                       {pkg.popular && (
