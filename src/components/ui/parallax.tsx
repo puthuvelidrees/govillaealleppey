@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
-import { useRef, forwardRef, ReactNode } from "react";
+import { useRef, forwardRef, useCallback, ReactNode } from "react";
 
 interface ParallaxSectionProps {
   children: ReactNode;
@@ -123,11 +123,22 @@ interface ParallaxImageProps {
 export const ParallaxImage = forwardRef<HTMLDivElement, ParallaxImageProps>(
   ({ src, alt, className = "", containerClassName = "", speed = 30 }, forwardedRef) => {
     const internalRef = useRef<HTMLDivElement>(null);
-    const ref = (forwardedRef as React.RefObject<HTMLDivElement>) || internalRef;
     const prefersReducedMotion = useReducedMotion();
 
+    const mergedRef = useCallback(
+      (node: HTMLDivElement | null) => {
+        internalRef.current = node;
+        if (typeof forwardedRef === "function") {
+          forwardedRef(node);
+        } else if (forwardedRef) {
+          forwardedRef.current = node;
+        }
+      },
+      [forwardedRef]
+    );
+
     const { scrollYProgress } = useScroll({
-      target: ref,
+      target: internalRef,
       offset: ["start end", "end start"],
     });
 
@@ -136,7 +147,7 @@ export const ParallaxImage = forwardRef<HTMLDivElement, ParallaxImageProps>(
     if (prefersReducedMotion) {
       return (
         <div 
-          ref={ref}
+          ref={mergedRef}
           className={`group relative overflow-hidden rounded-2xl transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-[#B78628]/50 hover:shadow-[0_0_20px_rgba(183,134,40,0.3)] ${containerClassName}`}
         >
           <img 
@@ -150,7 +161,7 @@ export const ParallaxImage = forwardRef<HTMLDivElement, ParallaxImageProps>(
 
     return (
       <div 
-        ref={ref} 
+        ref={mergedRef} 
         className={`group relative overflow-hidden rounded-2xl transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-[#B78628]/50 hover:shadow-[0_0_20px_rgba(183,134,40,0.3)] ${containerClassName}`}
       >
         <motion.img

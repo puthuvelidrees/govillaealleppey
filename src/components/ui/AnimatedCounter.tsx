@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useRef, useState } from "react";
+import { forwardRef, useCallback, useEffect, useRef, useState } from "react";
 import { useInView } from "framer-motion";
 
 interface AnimatedCounterProps {
@@ -13,9 +13,20 @@ export const AnimatedCounter = forwardRef<HTMLSpanElement, AnimatedCounterProps>
   ({ end, duration = 2000, suffix = "", prefix = "", className = "" }, forwardedRef) => {
     const [count, setCount] = useState(0);
     const internalRef = useRef<HTMLSpanElement>(null);
-    const ref = (forwardedRef as React.RefObject<HTMLSpanElement>) || internalRef;
-    const isInView = useInView(ref, { once: true, margin: "-50px" });
+    const isInView = useInView(internalRef, { once: true, margin: "-50px" });
     const hasAnimated = useRef(false);
+
+    const mergedRef = useCallback(
+      (node: HTMLSpanElement | null) => {
+        internalRef.current = node;
+        if (typeof forwardedRef === "function") {
+          forwardedRef(node);
+        } else if (forwardedRef) {
+          forwardedRef.current = node;
+        }
+      },
+      [forwardedRef]
+    );
 
     useEffect(() => {
       if (!isInView || hasAnimated.current) return;
@@ -46,7 +57,7 @@ export const AnimatedCounter = forwardRef<HTMLSpanElement, AnimatedCounterProps>
     }, [isInView, end, duration]);
 
     return (
-      <span ref={ref} className={className}>
+      <span ref={mergedRef} className={className}>
         {prefix}{count.toLocaleString()}{suffix}
       </span>
     );
