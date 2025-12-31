@@ -51,7 +51,7 @@ export default function HomePage() {
       {/* Promo Popup */}
       <PromoPopup />
       {/* Hero Section - Video Only */}
-      <section className="relative min-h-[70vh] overflow-hidden">
+      <section className="relative min-h-[70vh] overflow-hidden -mt-20 pt-20">
         {/* Background Image (always present, revealed after video) */}
         <div
           className="absolute inset-0 bg-cover bg-center"
@@ -72,7 +72,7 @@ export default function HomePage() {
         </div>
         
         {/* Dark gradient at top for navbar contrast */}
-        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/50 via-black/20 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-foreground/75 via-foreground/30 to-transparent pointer-events-none" />
         
         {/* Light gradient for smooth transition */}
         <div className="absolute inset-0 bg-gradient-to-t from-secondary via-transparent to-transparent" />
