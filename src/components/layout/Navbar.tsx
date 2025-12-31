@@ -33,7 +33,7 @@ export function Navbar() {
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
         scrolled || !isHomePage
-          ? "bg-background/95 backdrop-blur-md shadow-lg border-b border-border/50"
+          ? "glass-navbar"
           : "bg-transparent"
       )}
     >
@@ -95,7 +95,9 @@ export function Navbar() {
         {isOpen && (
           <div className={cn(
             "md:hidden py-4 border-t animate-fade-in",
-            scrolled || !isHomePage ? "border-border/50 bg-background" : "border-white/20 bg-[#141414]"
+            scrolled || !isHomePage 
+              ? "border-white/20 bg-white/95 backdrop-blur-lg dark:bg-black/90" 
+              : "border-white/20 bg-black/80 backdrop-blur-lg"
           )}>
             <div className="flex flex-col gap-4">
               {navLinks.map((link) => (
