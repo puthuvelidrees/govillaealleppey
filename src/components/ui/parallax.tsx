@@ -78,7 +78,6 @@ export function ParallaxHero({
             src={imageSrc}
             alt=""
             className="w-full h-full object-cover"
-            style={{ opacity: overlayOpacity / 0.2 }}
           />
         </motion.div>
       )}
@@ -100,6 +99,12 @@ export function ParallaxHero({
           </video>
         </motion.div>
       )}
+
+      {/* Dark Overlay for text readability */}
+      <div 
+        className="absolute inset-0 bg-black pointer-events-none z-[1]"
+        style={{ opacity: overlayOpacity }}
+      />
 
       {/* Content */}
       <div className="relative z-10">{children}</div>

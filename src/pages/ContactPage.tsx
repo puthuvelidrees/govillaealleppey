@@ -49,9 +49,9 @@ Message: ${formData.message}`;
   return (
     <Layout>
       {/* Hero with Parallax */}
-      <ParallaxHero imageSrc={tourSunset} speed={0.3} overlayOpacity={0.2}>
+      <ParallaxHero imageSrc={tourSunset} speed={0.3} overlayOpacity={0.4}>
         <div className="container mx-auto px-4 text-center">
-          <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
+          <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
             Contact Us
           </p>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white mb-6">
