@@ -18,6 +18,7 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const isHomePage = location.pathname === "/";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -31,7 +32,7 @@ export function Navbar() {
     <nav
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        scrolled
+        scrolled || !isHomePage
           ? "bg-background/95 backdrop-blur-md shadow-lg border-b border-border/50"
           : "bg-transparent"
       )}
@@ -55,9 +56,9 @@ export function Navbar() {
                 to={link.path}
                 className={cn(
                   "text-sm font-medium tracking-wide transition-colors relative",
-                  scrolled ? "text-foreground/80 hover:text-primary" : "text-white/90 hover:text-white",
+                  scrolled || !isHomePage ? "text-foreground/80 hover:text-primary" : "text-white/90 hover:text-white",
                   location.pathname === link.path
-                    ? scrolled ? "text-primary" : "text-white"
+                    ? scrolled || !isHomePage ? "text-primary" : "text-white"
                     : "",
                   "after:absolute after:bottom-[-4px] after:left-0 after:h-0.5 after:bg-gold after:transition-all after:duration-300",
                   location.pathname === link.path
@@ -81,7 +82,7 @@ export function Navbar() {
           <button
             className={cn(
               "md:hidden p-2 transition-colors",
-              scrolled ? "text-foreground" : "text-white"
+              scrolled || !isHomePage ? "text-foreground" : "text-white"
             )}
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
@@ -94,7 +95,7 @@ export function Navbar() {
         {isOpen && (
           <div className={cn(
             "md:hidden py-4 border-t animate-fade-in",
-            scrolled ? "border-border/50 bg-background" : "border-white/20 bg-emerald-dark/95"
+            scrolled || !isHomePage ? "border-border/50 bg-background" : "border-white/20 bg-emerald-dark/95"
           )}>
             <div className="flex flex-col gap-4">
               {navLinks.map((link) => (
@@ -104,7 +105,7 @@ export function Navbar() {
                   onClick={() => setIsOpen(false)}
                   className={cn(
                     "text-base font-medium py-2 transition-colors",
-                    scrolled
+                    scrolled || !isHomePage
                       ? location.pathname === link.path
                         ? "text-primary"
                         : "text-foreground/80 hover:text-primary"
