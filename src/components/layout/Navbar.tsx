@@ -95,7 +95,7 @@ export function Navbar() {
         {isOpen && (
           <div className={cn(
             "md:hidden py-4 border-t animate-fade-in",
-            scrolled || !isHomePage ? "border-border/50 bg-background" : "border-white/20 bg-emerald-dark/95"
+            scrolled || !isHomePage ? "border-border/50 bg-background" : "border-white/20 bg-[#141414]"
           )}>
             <div className="flex flex-col gap-4">
               {navLinks.map((link) => (
