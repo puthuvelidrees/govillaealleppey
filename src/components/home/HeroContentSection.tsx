@@ -45,7 +45,7 @@ export function HeroContentSection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section ref={ref} className="py-16 md:py-20 bg-secondary text-center overflow-hidden">
+    <section ref={ref} className="py-16 md:py-20 bg-secondary text-center overflow-hidden grain-overlay">
       <motion.div
         className="container mx-auto px-4"
         variants={containerVariants}
@@ -60,13 +60,13 @@ export function HeroContentSection() {
         </motion.p>
         <motion.h1
           variants={itemVariants}
-          className="text-3xl md:text-5xl lg:text-6xl font-display font-bold leading-tight mb-6 text-foreground"
+          className="text-3xl md:text-5xl lg:text-6xl font-display font-bold leading-tight mb-6 text-foreground heading-display"
         >
-          Unfold <span className="text-gold">Kuttanadu's</span> Hidden Beauty
+          Unfold <span className="text-gradient-gold">Kuttanadu's</span> Hidden Beauty
         </motion.h1>
         <motion.p
           variants={itemVariants}
-          className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed max-w-2xl mx-auto"
+          className="text-lg md:text-xl text-muted-foreground mb-8 body-refined max-w-2xl mx-auto"
         >
           Discover Kuttanadu's natural beauty with our foldable roof shikara, accessing narrow canals and unseen villages. Satisfaction guaranteed for an unforgettable journey.
         </motion.p>
@@ -78,7 +78,7 @@ export function HeroContentSection() {
             trigger={
               <Button
                 size="lg"
-                className="bg-gold hover:bg-gold-light text-jet-black font-semibold text-lg px-8"
+                className="bg-gold hover:bg-gold-light text-jet-black font-semibold text-lg px-8 btn-gold-glow"
               >
                 Book Your Journey
               </Button>
@@ -87,7 +87,7 @@ export function HeroContentSection() {
           <Button
             asChild
             size="lg"
-            className="bg-jet-black hover:bg-charcoal text-white font-semibold text-lg px-8"
+            className="bg-jet-black hover:bg-charcoal text-white font-semibold text-lg px-8 btn-dark-glow"
           >
             <Link to="/packages">View Packages</Link>
           </Button>
@@ -106,11 +106,11 @@ export function HeroContentSection() {
             <motion.div
               key={index}
               variants={statsVariants}
-              className="flex items-center gap-3 text-foreground"
+              className="flex items-center gap-3 text-foreground glass-card px-5 py-3 rounded-xl"
             >
               <stat.icon className="w-8 h-8 text-gold" />
               <div className="text-left">
-                <p className="font-semibold">{stat.label}</p>
+                <p className="font-semibold heading-premium">{stat.label}</p>
                 <p className="text-xs text-muted-foreground">{stat.sublabel}</p>
               </div>
             </motion.div>
