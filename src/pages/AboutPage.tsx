@@ -1,11 +1,10 @@
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Heart, Users, Leaf, Award, Star } from "lucide-react";
+import { Heart, Users, Leaf, Award, Star, Clock, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ParallaxHero, ParallaxImage, FloatingElement } from "@/components/ui/parallax";
-
-// Import actual tour images
+import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import tourShikara from "@/assets/tour-shikara.jpg";
 import tourBackwaters from "@/assets/tour-backwaters.jpg";
 import tourEaglePoint from "@/assets/tour-eagle-point.jpg";
@@ -65,7 +64,7 @@ export default function AboutPage() {
       </ParallaxHero>
 
       {/* Story Section */}
-      <section className="py-24">
+      <section className="py-24 grain-overlay">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="relative">
@@ -80,7 +79,9 @@ export default function AboutPage() {
                 <div className="bg-gold text-emerald-dark p-8 rounded-2xl shadow-luxury">
                   <div className="flex items-center gap-2 mb-2">
                     <Star className="fill-current" size={24} />
-                    <span className="text-3xl font-display font-bold">5.0</span>
+                    <span className="text-3xl font-display font-bold">
+                      <AnimatedCounter end={5} duration={1500} suffix=".0" />
+                    </span>
                   </div>
                   <p className="text-sm font-medium">Google Rating</p>
                 </div>
@@ -91,11 +92,11 @@ export default function AboutPage() {
               <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
                 Our Journey
               </p>
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-6">
+              <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-6 heading-premium">
                 From Local Knowledge to{" "}
-                <span className="text-primary">Memorable Experiences</span>
+                <span className="text-gradient-gold">Memorable Experiences</span>
               </h2>
-              <div className="space-y-4 text-muted-foreground leading-relaxed">
+              <div className="space-y-4 text-muted-foreground body-refined">
                 <p>
                   GoVillage Alleppey was born from a deep love for our homeland's backwaters. 
                   Growing up in Pallathuruthy, we spent our childhood navigating these serene 
@@ -108,10 +109,35 @@ export default function AboutPage() {
                   and authentic village experiences that larger boats simply cannot reach.
                 </p>
                 <p>
-                  Today, we're proud to have hosted hundreds of happy guests, earning a perfect 
+                  Today, we're proud to have hosted thousands of happy guests, earning a perfect 
                   5-star rating on Google. But for us, the greatest reward is seeing the wonder 
                   in our guests' eyes as they experience the magic of Alleppey's backwaters.
                 </p>
+              </div>
+
+              {/* Stats Row */}
+              <div className="grid grid-cols-3 gap-4 mt-8">
+                <div className="glass-card p-4 rounded-xl text-center">
+                  <Clock className="w-6 h-6 text-gold mx-auto mb-2" />
+                  <p className="text-2xl font-display font-bold text-foreground">
+                    <AnimatedCounter end={7} duration={1500} suffix="+" />
+                  </p>
+                  <p className="text-xs text-muted-foreground">Years Experience</p>
+                </div>
+                <div className="glass-card p-4 rounded-xl text-center">
+                  <Users className="w-6 h-6 text-gold mx-auto mb-2" />
+                  <p className="text-2xl font-display font-bold text-foreground">
+                    <AnimatedCounter end={2500} duration={2000} suffix="+" />
+                  </p>
+                  <p className="text-xs text-muted-foreground">Happy Guests</p>
+                </div>
+                <div className="glass-card p-4 rounded-xl text-center">
+                  <MapPin className="w-6 h-6 text-gold mx-auto mb-2" />
+                  <p className="text-2xl font-display font-bold text-foreground">
+                    <AnimatedCounter end={50} duration={1800} suffix="+" />
+                  </p>
+                  <p className="text-xs text-muted-foreground">Unique Routes</p>
+                </div>
               </div>
             </div>
           </div>
@@ -125,18 +151,19 @@ export default function AboutPage() {
             <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
               Our Values
             </p>
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground">
-              What Sets Us <span className="text-primary">Apart</span>
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground heading-premium">
+              What Sets Us <span className="text-gradient-gold">Apart</span>
             </h2>
+            <div className="divider-gold mt-6" />
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {values.map((value, index) => (
-              <Card key={index} className="p-6 text-center border-0 shadow-lg">
-                <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <value.icon className="text-primary" size={28} />
+              <Card key={index} className="p-6 text-center border-0 card-glass-premium border-gradient-gold">
+                <div className="w-14 h-14 bg-gold/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <value.icon className="text-gold" size={28} />
                 </div>
-                <h3 className="font-display font-semibold text-foreground mb-2">
+                <h3 className="font-display font-semibold text-foreground mb-2 heading-premium">
                   {value.title}
                 </h3>
                 <p className="text-muted-foreground text-sm">{value.description}</p>
