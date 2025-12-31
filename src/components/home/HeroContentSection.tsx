@@ -4,6 +4,7 @@ import { Star, Users, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BookingModal } from "@/components/BookingModal";
 import { Link } from "react-router-dom";
+import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -93,28 +94,49 @@ export function HeroContentSection() {
           </Button>
         </motion.div>
 
-        {/* Stats with staggered animation */}
+        {/* Stats with animated counters */}
         <motion.div
           variants={itemVariants}
           className="flex flex-wrap justify-center gap-8 pt-8 border-t border-border"
         >
-          {[
-            { icon: Star, label: "5.0 Rating", sublabel: "Google Reviews" },
-            { icon: Users, label: "500+", sublabel: "Happy Guests" },
-            { icon: Clock, label: "5+ Years", sublabel: "Experience" },
-          ].map((stat, index) => (
-            <motion.div
-              key={index}
-              variants={statsVariants}
-              className="flex items-center gap-3 text-foreground glass-card px-5 py-3 rounded-xl"
-            >
-              <stat.icon className="w-8 h-8 text-gold" />
-              <div className="text-left">
-                <p className="font-semibold heading-premium">{stat.label}</p>
-                <p className="text-xs text-muted-foreground">{stat.sublabel}</p>
-              </div>
-            </motion.div>
-          ))}
+          <motion.div
+            variants={statsVariants}
+            className="flex items-center gap-3 text-foreground glass-card px-5 py-3 rounded-xl"
+          >
+            <Star className="w-8 h-8 text-gold" />
+            <div className="text-left">
+              <p className="font-semibold heading-premium">
+                <AnimatedCounter end={5} duration={1500} suffix=".0" /> Rating
+              </p>
+              <p className="text-xs text-muted-foreground">Google Reviews</p>
+            </div>
+          </motion.div>
+
+          <motion.div
+            variants={statsVariants}
+            className="flex items-center gap-3 text-foreground glass-card px-5 py-3 rounded-xl"
+          >
+            <Users className="w-8 h-8 text-gold" />
+            <div className="text-left">
+              <p className="font-semibold heading-premium">
+                <AnimatedCounter end={2500} duration={2000} suffix="+" />
+              </p>
+              <p className="text-xs text-muted-foreground">Happy Guests</p>
+            </div>
+          </motion.div>
+
+          <motion.div
+            variants={statsVariants}
+            className="flex items-center gap-3 text-foreground glass-card px-5 py-3 rounded-xl"
+          >
+            <Clock className="w-8 h-8 text-gold" />
+            <div className="text-left">
+              <p className="font-semibold heading-premium">
+                <AnimatedCounter end={7} duration={1500} suffix="+" /> Years
+              </p>
+              <p className="text-xs text-muted-foreground">Experience</p>
+            </div>
+          </motion.div>
         </motion.div>
       </motion.div>
     </section>
