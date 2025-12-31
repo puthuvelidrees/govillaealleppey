@@ -316,7 +316,7 @@ export default function HomePage() {
           <div className="grid md:grid-cols-3 gap-6">
             {[tourEaglePoint, tourSunset, tourBackwaters].map((img, index) => (
               <ParallaxSection key={index} offset={15 + index * 10}>
-                <div className="group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer">
+                <div className="group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer transition-shadow duration-500 hover:shadow-2xl">
                   <img
                     src={img}
                     alt={`Tour ${index + 1}`}

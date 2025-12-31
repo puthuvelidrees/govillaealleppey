@@ -134,7 +134,7 @@ export function ParallaxImage({
 
   if (prefersReducedMotion) {
     return (
-      <div className={`group relative overflow-hidden rounded-2xl ${containerClassName}`}>
+      <div className={`group relative overflow-hidden rounded-2xl transition-shadow duration-500 hover:shadow-2xl ${containerClassName}`}>
         <img 
           src={src} 
           alt={alt} 
@@ -145,7 +145,7 @@ export function ParallaxImage({
   }
 
   return (
-    <div ref={ref} className={`group relative overflow-hidden rounded-2xl ${containerClassName}`}>
+    <div ref={ref} className={`group relative overflow-hidden rounded-2xl transition-shadow duration-500 hover:shadow-2xl ${containerClassName}`}>
       <motion.img
         src={src}
         alt={alt}
