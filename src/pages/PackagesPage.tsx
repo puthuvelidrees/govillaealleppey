@@ -17,16 +17,18 @@ export default function PackagesPage() {
     <Layout>
       {/* Hero with Parallax */}
       <ParallaxHero imageSrc={tourBackwaters} speed={0.3} overlayOpacity={0.4}>
-        <ScrollReveal className="container mx-auto px-4 text-center">
+        <ScrollReveal className="container mx-auto px-4 text-center relative">
+          <div className="grain-overlay" />
           <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
             Our Packages
           </p>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white mb-6">
-            Choose Your <span className="text-gold">Journey</span>
+          <h1 className="heading-display text-white mb-6">
+            Choose Your <span className="text-gradient-gold">Journey</span>
           </h1>
-          <p className="text-white/70 text-lg max-w-2xl mx-auto">
+          <p className="body-refined text-white/80 text-lg max-w-2xl mx-auto">
             From quick escapes to full-day adventures, find the perfect package for your backwater experience.
           </p>
+          <div className="divider-gold mx-auto mt-8" />
         </ScrollReveal>
       </ParallaxHero>
       {/* Packages Grid */}
@@ -36,7 +38,7 @@ export default function PackagesPage() {
             {packages.map((pkg, index) => (
               <ScrollReveal key={pkg.id} animation={index % 2 === 0 ? "slideLeft" : "slideRight"} delay={0.1}>
                 <Card
-                  className={`overflow-hidden border-0 shadow-luxury card-premium ${
+                  className={`overflow-hidden border-0 shadow-luxury card-glass-premium glass-card ${
                     index % 2 === 0 ? "" : "lg:flex-row-reverse"
                   }`}
                 >
@@ -68,10 +70,10 @@ export default function PackagesPage() {
                             : `${pkg.minGuests}-${pkg.maxGuests} guests`}
                         </span>
                       </div>
-                      <h2 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-4">
+                      <h2 className="heading-premium text-2xl md:text-3xl mb-4">
                         {pkg.name}
                       </h2>
-                      <p className="text-muted-foreground mb-6">{pkg.description}</p>
+                      <p className="body-refined text-muted-foreground mb-6">{pkg.description}</p>
                       
                       <div className="mb-8">
                         <h4 className="text-sm font-semibold text-foreground uppercase tracking-wide mb-3">
@@ -87,12 +89,12 @@ export default function PackagesPage() {
                         </ul>
                       </div>
 
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-border">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-gold/20">
                         <div>
-                          <p className="text-3xl font-display font-bold text-primary">
+                          <p className="text-3xl font-display font-bold text-gradient-gold">
                             {pkg.price}
                           </p>
-                          <p className="text-sm text-muted-foreground">{pkg.priceNote}</p>
+                          <p className="text-sm body-refined text-muted-foreground">{pkg.priceNote}</p>
                         </div>
                         <BookingModal
                           trigger={
@@ -117,16 +119,18 @@ export default function PackagesPage() {
       </section>
 
       {/* Add-ons */}
-      <section className="py-24 bg-secondary">
+      <section className="py-24 bg-secondary relative">
+        <div className="grain-overlay" />
         <div className="container mx-auto px-4">
           <ScrollReveal>
             <div className="text-center max-w-2xl mx-auto mb-16">
               <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
                 Enhance Your Experience
               </p>
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
-                Optional <span className="text-primary">Add-ons</span>
+              <h2 className="heading-display text-3xl md:text-4xl mb-4">
+                Optional <span className="text-gradient-gold">Add-ons</span>
               </h2>
+              <div className="divider-gold mx-auto" />
             </div>
           </ScrollReveal>
 
@@ -152,17 +156,17 @@ export default function PackagesPage() {
               },
             ].map((addon, index) => (
               <StaggerItem key={index}>
-                <Card className="p-6 text-center border-0 shadow-lg card-premium h-full">
-                  <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <addon.icon className="text-primary" size={28} />
+                <Card className="p-6 text-center border-0 shadow-luxury card-glass-premium glass-card h-full border-gradient-gold">
+                  <div className="w-14 h-14 bg-gold/10 rounded-full flex items-center justify-center mx-auto mb-4 icon-hover-scale">
+                    <addon.icon className="text-gold" size={28} />
                   </div>
-                  <h3 className="font-display font-semibold text-foreground mb-2">
+                  <h3 className="heading-premium text-lg mb-2">
                     {addon.title}
                   </h3>
-                  <p className="text-muted-foreground text-sm mb-4">
+                  <p className="body-refined text-muted-foreground text-sm mb-4">
                     {addon.description}
                   </p>
-                  <p className="text-primary font-semibold">{addon.price}</p>
+                  <p className="text-gradient-gold font-semibold">{addon.price}</p>
                 </Card>
               </StaggerItem>
             ))}
@@ -171,12 +175,13 @@ export default function PackagesPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 bg-primary">
-        <ScrollReveal className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-6">
+      <section className="py-24 bg-primary relative overflow-hidden">
+        <div className="grain-overlay" />
+        <ScrollReveal className="container mx-auto px-4 text-center relative z-10">
+          <h2 className="heading-display text-3xl md:text-4xl text-white mb-6">
             Need a Custom Package?
           </h2>
-          <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
+          <p className="body-refined text-white/80 text-lg mb-8 max-w-2xl mx-auto">
             We can create personalized tours based on your preferences, group size, and schedule.
           </p>
           <BookingModal
