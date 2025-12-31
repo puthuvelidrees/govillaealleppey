@@ -160,17 +160,18 @@ export default function HomePage() {
       </section>
 
       {/* Why Choose Us */}
-      <section className="py-24">
+      <section className="py-24 grain-overlay">
         <div className="container mx-auto px-4">
           <ScrollReveal>
             <div className="text-center max-w-2xl mx-auto mb-16">
               <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
                 Why Choose Us
               </p>
-              <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
-                Experience <span className="text-primary">Kuttanadu</span> with Confidence
+              <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4 heading-premium">
+                Experience <span className="text-gradient-gold">Kuttanadu</span> with Confidence
               </h2>
-              <p className="text-muted-foreground">
+              <div className="divider-gold mt-6 mb-4" />
+              <p className="text-muted-foreground body-refined">
                 Trust your journey to the experts who know these waters best.
               </p>
             </div>
@@ -200,11 +201,11 @@ export default function HomePage() {
               },
             ].map((item, index) => (
               <StaggerItem key={index}>
-                <Card className="p-6 text-center border-0 shadow-luxury card-premium h-full">
-                  <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <item.icon className="text-primary" size={28} />
+                <Card className="p-6 text-center border-0 card-glass-premium h-full border-gradient-gold">
+                  <div className="w-14 h-14 bg-gold/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <item.icon className="text-gold" size={28} />
                   </div>
-                  <h3 className="font-display font-semibold text-foreground mb-2">
+                  <h3 className="font-display font-semibold text-foreground mb-2 heading-premium">
                     {item.title}
                   </h3>
                   <p className="text-muted-foreground text-sm leading-relaxed">
@@ -225,10 +226,11 @@ export default function HomePage() {
             <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
               Our Packages
             </p>
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
-              Discover <span className="text-primary">Kuttanadu</span> Your Way
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4 heading-premium">
+              Discover <span className="text-gradient-gold">Kuttanadu</span> Your Way
             </h2>
-            <p className="text-muted-foreground">
+            <div className="divider-gold mt-6 mb-4" />
+            <p className="text-muted-foreground body-refined">
               Experience Kuttanadu's hidden beauty with our unique foldable roof shikara.
             </p>
           </div>
@@ -301,17 +303,18 @@ export default function HomePage() {
       </section>
 
       {/* Gallery Preview */}
-      <section className="relative py-24 bg-emerald-dark">
+      <section className="relative py-24 bg-emerald-dark grain-overlay">
         <WaveDivider color="card" flip height="md" className="opacity-20" />
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
               Gallery
             </p>
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-4">
-              Glimpses of <span className="text-gold">Paradise</span>
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-4 heading-premium">
+              Glimpses of <span className="text-gradient-gold">Paradise</span>
             </h2>
-            <p className="text-white/70">
+            <div className="divider-gold mt-6 mb-4" />
+            <p className="text-white/70 body-refined">
               Explore the beauty that awaits you on our Shikara boat tours.
             </p>
           </div>
@@ -348,22 +351,23 @@ export default function HomePage() {
       </section>
 
       {/* Testimonials */}
-      <section className="relative py-24">
+      <section className="relative py-24 grain-overlay">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
               Testimonials
             </p>
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
-              What Our <span className="text-primary">Guests Say</span>
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4 heading-premium">
+              What Our <span className="text-gradient-gold">Guests Say</span>
             </h2>
+            <div className="divider-gold mt-6" />
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {testimonials.map((review, index) => (
               <Card
                 key={index}
-                className="p-8 border-0 shadow-luxury bg-card"
+                className="p-8 border-0 glass-card hover:shadow-gold transition-all duration-300"
               >
                 <div className="flex gap-1 mb-4">
                   {[...Array(review.rating)].map((_, i) => (
@@ -374,17 +378,17 @@ export default function HomePage() {
                     />
                   ))}
                 </div>
-                <p className="text-foreground leading-relaxed mb-6 italic">
+                <p className="text-foreground leading-relaxed mb-6 italic body-refined">
                   "{review.text}"
                 </p>
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                    <span className="text-primary font-semibold text-lg">
+                  <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center">
+                    <span className="text-gold font-semibold text-lg">
                       {review.name.charAt(0)}
                     </span>
                   </div>
                   <div>
-                    <p className="font-semibold text-foreground">{review.name}</p>
+                    <p className="font-semibold text-foreground heading-premium">{review.name}</p>
                     <p className="text-sm text-muted-foreground">Google Review</p>
                   </div>
                 </div>
@@ -401,10 +405,11 @@ export default function HomePage() {
             <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
               FAQ
             </p>
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
-              Frequently Asked <span className="text-primary">Questions</span>
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4 heading-premium">
+              Frequently Asked <span className="text-gradient-gold">Questions</span>
             </h2>
-            <p className="text-muted-foreground">
+            <div className="divider-gold mt-6 mb-4" />
+            <p className="text-muted-foreground body-refined">
               Everything you need to know before your journey.
             </p>
           </div>
