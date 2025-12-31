@@ -161,7 +161,7 @@ export default function GalleryPage() {
             {filteredImages.map((image, index) => (
               <StaggerItem key={index}>
                 <div
-                  className="group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer transition-all duration-300 hover:shadow-2xl hover:-translate-y-1"
+                  className="group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-[#B78628]/50 hover:shadow-[0_0_20px_rgba(183,134,40,0.3)]"
                   onClick={() => setLightboxIndex(index)}
                 >
                   <ImageWithSkeleton
