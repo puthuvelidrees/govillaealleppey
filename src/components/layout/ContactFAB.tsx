@@ -102,7 +102,7 @@ export function ContactFAB() {
         onClick={toggleOpen}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        className="flex items-center gap-3 bg-foreground hover:bg-foreground/90 rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
+        className="flex items-center gap-3 bg-[#8B7EC8] hover:bg-[#7A6DB7] rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
         aria-label={isOpen ? "Close contact menu" : "Open contact menu"}
       >
         <span className="pl-5 text-white font-medium hidden sm:block">
