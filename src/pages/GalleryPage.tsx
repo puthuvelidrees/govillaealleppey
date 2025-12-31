@@ -120,21 +120,23 @@ export default function GalleryPage() {
     <Layout>
       {/* Hero with Parallax */}
       <ParallaxHero imageSrc={tourFamilyBoat} speed={0.3} overlayOpacity={0.4}>
-        <ScrollReveal className="container mx-auto px-4 text-center">
+        <ScrollReveal className="container mx-auto px-4 text-center relative">
+          <div className="grain-overlay" />
           <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
             Our Gallery
           </p>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white mb-6">
-            Moments on the <span className="text-gold">Backwaters</span>
+          <h1 className="heading-display text-white mb-6">
+            Moments on the <span className="text-gradient-gold">Backwaters</span>
           </h1>
-          <p className="text-white/70 text-lg max-w-2xl mx-auto">
+          <p className="body-refined text-white/80 text-lg max-w-2xl mx-auto">
             Explore stunning visuals from our Shikara boat tours through Alleppey's enchanting waterways.
           </p>
+          <div className="divider-gold mx-auto mt-8" />
         </ScrollReveal>
       </ParallaxHero>
 
       {/* Category Filter */}
-      <section className="py-12 bg-secondary sticky top-20 z-30">
+      <section className="py-12 bg-secondary sticky top-20 z-30 glass-card">
         <div className="container mx-auto px-4">
           <div className="flex flex-wrap justify-center gap-3">
             {categories.map((category) => (
@@ -143,8 +145,8 @@ export default function GalleryPage() {
                 onClick={() => setSelectedCategory(category)}
                 className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 hover:scale-[1.05] active:scale-[0.98] ${
                   selectedCategory === category
-                    ? "bg-primary text-primary-foreground shadow-lg"
-                    : "bg-card text-foreground hover:bg-primary/10 hover:shadow-md"
+                    ? "bg-gold text-jet-black shadow-gold"
+                    : "bg-card text-foreground hover:bg-gold/10 hover:shadow-md glass-card"
                 }`}
               >
                 {category}
@@ -155,13 +157,14 @@ export default function GalleryPage() {
       </section>
 
       {/* Gallery Grid */}
-      <section className="py-16">
+      <section className="py-16 relative">
+        <div className="grain-overlay" />
         <div className="container mx-auto px-4">
           <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredImages.map((image, index) => (
               <StaggerItem key={index}>
                 <div
-                  className="group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-[#B78628]/50 hover:shadow-[0_0_20px_rgba(183,134,40,0.3)]"
+                  className="group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer card-glass-premium img-hover-zoom"
                   onClick={() => setLightboxIndex(index)}
                 >
                   <ImageWithSkeleton
@@ -172,10 +175,10 @@ export default function GalleryPage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <div className="absolute bottom-4 left-4 right-4">
-                      <span className="inline-block px-3 py-1 bg-gold text-emerald-dark text-xs font-medium rounded-full mb-2">
+                      <span className="inline-block px-3 py-1 bg-gold text-jet-black text-xs font-medium rounded-full mb-2">
                         {image.category}
                       </span>
-                      <p className="text-white text-sm">{image.alt}</p>
+                      <p className="body-refined text-white text-sm">{image.alt}</p>
                     </div>
                   </div>
                 </div>
@@ -241,19 +244,20 @@ export default function GalleryPage() {
       )}
 
       {/* CTA */}
-      <section className="py-24 bg-primary">
-        <ScrollReveal className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-6">
+      <section className="py-24 bg-primary relative overflow-hidden">
+        <div className="grain-overlay" />
+        <ScrollReveal className="container mx-auto px-4 text-center relative z-10">
+          <h2 className="heading-display text-3xl md:text-4xl text-white mb-6">
             Ready to Create Your Own Memories?
           </h2>
-          <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
+          <p className="body-refined text-white/80 text-lg mb-8 max-w-2xl mx-auto">
             Book your Shikara boat tour today and experience the beauty of Alleppey firsthand.
           </p>
           <a
             href="https://wa.me/919995519860?text=Hello! I'm interested in booking a Shikara boat tour."
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-gold hover:bg-gold-light text-jet-black font-semibold px-8 py-4 rounded-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_8px_24px_hsl(39,70%,44%,0.35)] active:scale-[0.98]"
+            className="inline-flex items-center gap-2 bg-gold hover:bg-gold-light text-jet-black font-semibold px-8 py-4 rounded-lg btn-gold-glow"
           >
             Book via WhatsApp
           </a>
