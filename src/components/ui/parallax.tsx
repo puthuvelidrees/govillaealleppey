@@ -71,7 +71,7 @@ export function ParallaxHero({
       {/* Parallax Background */}
       {imageSrc && (
         <motion.div
-          className="absolute inset-0 w-full h-[120%] -top-[10%]"
+          className="absolute inset-0 w-full h-[120%] -top-[10%] z-0"
           style={prefersReducedMotion ? {} : { y, opacity }}
         >
           <img
