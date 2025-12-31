@@ -9,14 +9,14 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-lg",
+        default: "bg-primary text-primary-foreground hover:bg-primary/90 hover:ring-2 hover:ring-[#B78628]/50 hover:shadow-[0_0_20px_rgba(183,134,40,0.3)]",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90 hover:shadow-lg",
         outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground hover:shadow-md",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80 hover:shadow-md",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        gold: "bg-gold text-jet-black hover:bg-gold-light hover:shadow-[0_8px_24px_hsl(39,70%,44%,0.35)]",
-        dark: "bg-jet-black text-white hover:bg-charcoal hover:shadow-[0_8px_24px_hsl(0,0%,0%,0.25)]",
+        gold: "bg-gold text-jet-black hover:bg-gold-light hover:ring-2 hover:ring-[#B78628]/50 hover:shadow-[0_0_20px_rgba(183,134,40,0.3),0_8px_24px_hsl(39,70%,44%,0.35)]",
+        dark: "bg-jet-black text-white hover:bg-charcoal hover:ring-2 hover:ring-[#B78628]/50 hover:shadow-[0_0_20px_rgba(183,134,40,0.3),0_8px_24px_hsl(0,0%,0%,0.25)]",
       },
       size: {
         default: "h-10 px-4 py-2",
