@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
-import { useRef, ReactNode } from "react";
+import { useRef, forwardRef, ReactNode } from "react";
 
 interface ParallaxSectionProps {
   children: ReactNode;
@@ -120,46 +120,51 @@ interface ParallaxImageProps {
   speed?: number;
 }
 
-export function ParallaxImage({
-  src,
-  alt,
-  className = "",
-  containerClassName = "",
-  speed = 30,
-}: ParallaxImageProps) {
-  const ref = useRef(null);
-  const prefersReducedMotion = useReducedMotion();
+export const ParallaxImage = forwardRef<HTMLDivElement, ParallaxImageProps>(
+  ({ src, alt, className = "", containerClassName = "", speed = 30 }, forwardedRef) => {
+    const internalRef = useRef<HTMLDivElement>(null);
+    const ref = (forwardedRef as React.RefObject<HTMLDivElement>) || internalRef;
+    const prefersReducedMotion = useReducedMotion();
 
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
+    const { scrollYProgress } = useScroll({
+      target: ref,
+      offset: ["start end", "end start"],
+    });
 
-  const y = useTransform(scrollYProgress, [0, 1], [speed, -speed]);
+    const y = useTransform(scrollYProgress, [0, 1], [speed, -speed]);
 
-  if (prefersReducedMotion) {
+    if (prefersReducedMotion) {
+      return (
+        <div 
+          ref={ref}
+          className={`group relative overflow-hidden rounded-2xl transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-[#B78628]/50 hover:shadow-[0_0_20px_rgba(183,134,40,0.3)] ${containerClassName}`}
+        >
+          <img 
+            src={src} 
+            alt={alt} 
+            className={`transition-transform duration-500 ease-in-out group-hover:scale-110 w-full h-full object-cover ${className}`} 
+          />
+        </div>
+      );
+    }
+
     return (
-      <div className={`group relative overflow-hidden rounded-2xl transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-[#B78628]/50 hover:shadow-[0_0_20px_rgba(183,134,40,0.3)] ${containerClassName}`}>
-        <img 
-          src={src} 
-          alt={alt} 
-          className={`transition-transform duration-500 ease-in-out group-hover:scale-110 w-full h-full object-cover ${className}`} 
+      <div 
+        ref={ref} 
+        className={`group relative overflow-hidden rounded-2xl transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-[#B78628]/50 hover:shadow-[0_0_20px_rgba(183,134,40,0.3)] ${containerClassName}`}
+      >
+        <motion.img
+          src={src}
+          alt={alt}
+          className={`transition-transform duration-500 ease-in-out group-hover:scale-110 w-full h-full object-cover ${className}`}
+          style={{ y }}
         />
       </div>
     );
   }
+);
 
-  return (
-    <div ref={ref} className={`group relative overflow-hidden rounded-2xl transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-[#B78628]/50 hover:shadow-[0_0_20px_rgba(183,134,40,0.3)] ${containerClassName}`}>
-      <motion.img
-        src={src}
-        alt={alt}
-        className={`transition-transform duration-500 ease-in-out group-hover:scale-110 w-full h-full object-cover ${className}`}
-        style={{ y }}
-      />
-    </div>
-  );
-}
+ParallaxImage.displayName = "ParallaxImage";
 
 interface FloatingElementProps {
   children: ReactNode;
