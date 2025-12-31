@@ -119,9 +119,9 @@ export default function GalleryPage() {
   return (
     <Layout>
       {/* Hero with Parallax */}
-      <ParallaxHero imageSrc={tourFamilyBoat} speed={0.3} overlayOpacity={0.2}>
+      <ParallaxHero imageSrc={tourFamilyBoat} speed={0.3} overlayOpacity={0.4}>
         <ScrollReveal className="container mx-auto px-4 text-center">
-          <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
+          <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
             Our Gallery
           </p>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white mb-6">
