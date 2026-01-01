@@ -35,8 +35,6 @@ const testimonials = [{
 }];
 export default function HomePage() {
   const [videoEnded, setVideoEnded] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
-  
   return <Layout>
       {/* Promo Popup */}
       <PromoPopup />
@@ -49,13 +47,6 @@ export default function HomePage() {
           backgroundImage: `url('${tourFamilySunset}')`
         }} 
       />
-      
-      {/* Loading state while video loads */}
-      {!videoReady && !videoEnded && (
-        <div className="absolute inset-0 flex items-center justify-center bg-black z-10">
-          <div className="w-12 h-12 border-4 border-gold/30 border-t-gold rounded-full animate-spin" />
-        </div>
-      )}
         
       {/* Video Layer - Desktop: contain with max-width to prevent upscaling, Mobile: cover */}
       <div className={`absolute inset-0 flex items-center justify-center bg-black transition-opacity duration-1000 ${videoEnded ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
@@ -63,15 +54,15 @@ export default function HomePage() {
             autoPlay 
             muted 
             playsInline 
+            poster="/images/tour-family-sunset.jpg"
             onEnded={() => setVideoEnded(true)}
-            onCanPlay={() => setVideoReady(true)}
             onLoadedMetadata={(e) => {
               const video = e.currentTarget;
               const scaleX = video.clientWidth / video.videoWidth;
               const scaleY = video.clientHeight / video.videoHeight;
               console.log(`🎬 Video: ${video.videoWidth}x${video.videoHeight} | Render: ${video.clientWidth}x${video.clientHeight} | Scale: ${Math.max(scaleX, scaleY).toFixed(2)}x`);
             }}
-            className={`w-full h-full object-cover md:object-contain md:max-w-[1440px] md:h-auto md:min-h-full transition-opacity duration-500 ${videoReady ? 'opacity-100' : 'opacity-0'}`}
+            className="w-full h-full object-cover md:object-contain md:max-w-[1440px] md:h-auto md:min-h-full"
             style={{
               willChange: 'transform',
               backfaceVisibility: 'hidden',
