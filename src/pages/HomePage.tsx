@@ -46,7 +46,8 @@ export default function HomePage() {
       }} />
         
         {/* Video Layer (fades out after playing once) */}
-        <div className={`absolute inset-0 transition-opacity duration-1000 ${videoEnded ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
+        {/* Video Layer - Desktop: contain with max-width to prevent upscaling, Mobile: cover */}
+        <div className={`absolute inset-0 flex items-center justify-center transition-opacity duration-1000 ${videoEnded ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
           <video 
             autoPlay 
             muted 
@@ -55,12 +56,13 @@ export default function HomePage() {
             onEnded={() => setVideoEnded(true)}
             onLoadedMetadata={(e) => {
               const video = e.currentTarget;
-              console.log(`🎬 Video Resolution: ${video.videoWidth}x${video.videoHeight}`);
+              const scaleX = video.clientWidth / video.videoWidth;
+              const scaleY = video.clientHeight / video.videoHeight;
+              console.log(`🎬 Video: ${video.videoWidth}x${video.videoHeight} | Render: ${video.clientWidth}x${video.clientHeight} | Scale: ${Math.max(scaleX, scaleY).toFixed(2)}x`);
             }}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover md:object-contain md:max-w-[1440px] md:h-auto md:min-h-full"
             style={{
               willChange: 'transform',
-              transform: 'translateZ(0)',
               backfaceVisibility: 'hidden',
               WebkitBackfaceVisibility: 'hidden',
             }}
