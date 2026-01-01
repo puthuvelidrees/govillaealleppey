@@ -7,6 +7,7 @@ import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { ParallaxHero } from "@/components/ui/parallax";
+import { BUSINESS_INFO } from "@/lib/businessInfo";
 
 // Import actual tour image
 import tourSunset from "@/assets/tour-sunset.jpg";
@@ -257,7 +258,7 @@ Message: ${formData.message}`;
 
           <div className="rounded-2xl overflow-hidden shadow-luxury h-[500px] card-glass-premium">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3937.0!2d76.33594!3d9.47949!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b0883f0f04157f7%3A0x1517b1343be752df!2sGovillage%20Alleppey%20Shikara%20Boat!5e0!3m2!1sen!2sin!4v1704067200000!5m2!1sen!2sin"
+              src={BUSINESS_INFO.maps.embedUrl}
               width="100%"
               height="100%"
               style={{ border: 0 }}
@@ -276,7 +277,7 @@ Message: ${formData.message}`;
               className="border-gold text-gold hover:bg-gold hover:text-jet-black btn-gold-glow"
             >
               <a
-                href="https://maps.app.goo.gl/s4rotyE9XP5ZgaWZ8"
+                href={BUSINESS_INFO.maps.shortUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >

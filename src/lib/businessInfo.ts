@@ -20,8 +20,8 @@ export const BUSINESS_INFO = {
   maps: {
     placeId: "ChIJd9FB8DqDCDsRH1LnOzSxFxU",
     shortUrl: "https://maps.app.goo.gl/s4rotyE9XP5ZgaWZ8",
-    // Official embed URL with correct Place ID
-    embedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3937.0!2d76.33594!3d9.47949!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b0883f0f04157f7%3A0x1517b1343be752df!2sGovillage%20Alleppey%20Shikara%20Boat!5e0!3m2!1sen!2sin!4v1704067200000!5m2!1sen!2sin",
+    // CID-based embed URL - most stable for exact place targeting
+    embedUrl: "https://www.google.com/maps?cid=1517469139093992159&output=embed",
   },
   
   // Precise coordinates from Place ID

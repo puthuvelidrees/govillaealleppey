@@ -14,6 +14,7 @@ import { PromoPopup } from "@/components/PromoPopup";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 import { ImageWithSkeleton } from "@/components/ui/image-skeleton";
 import { ParallaxSection, ParallaxImage, FloatingElement } from "@/components/ui/parallax";
+import { BUSINESS_INFO, getFullAddress } from "@/lib/businessInfo";
 
 // Import tour images
 import tourFamilyBoat from "@/assets/tour-family-boat.jpg";
@@ -463,21 +464,21 @@ export default function HomePage() {
               <div className="flex items-start gap-3 mb-6">
                 <MapPin className="text-primary mt-1" size={20} />
                 <div>
-                  <p className="font-semibold text-foreground">GoVillage Alleppey Shikara Boat</p>
+                  <p className="font-semibold text-foreground">{BUSINESS_INFO.name}</p>
                   <p className="text-muted-foreground">
-                    Near Raja Tea Shop, Pallathuruthy,<br />
-                    Alappuzha, Kerala 688009
+                    {BUSINESS_INFO.address.street},<br />
+                    {BUSINESS_INFO.address.city}, {BUSINESS_INFO.address.state} {BUSINESS_INFO.address.pincode}
                   </p>
                 </div>
               </div>
               <Button asChild className="bg-jet-black hover:bg-charcoal text-white">
-                <a target="_blank" rel="noopener noreferrer" className="flex items-center gap-2" href="https://maps.app.goo.gl/s4rotyE9XP5ZgaWZ8">
+                <a target="_blank" rel="noopener noreferrer" className="flex items-center gap-2" href={BUSINESS_INFO.maps.shortUrl}>
                   Get Directions <ArrowRight size={18} />
                 </a>
               </Button>
             </div>
             <div className="rounded-2xl overflow-hidden shadow-luxury h-[400px]">
-              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3937.5!2d76.33594!3d9.47949!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b0883f0f04157f7%3A0x1517b1343be752df!2sGovillage%20Alleppey%20Shikara%20Boat!5e0!3m2!1sen!2sin!4v1704067200000" width="100%" height="100%" style={{
+              <iframe src={BUSINESS_INFO.maps.embedUrl} width="100%" height="100%" style={{
               border: 0
             }} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" title="GoVillage Location" />
             </div>
