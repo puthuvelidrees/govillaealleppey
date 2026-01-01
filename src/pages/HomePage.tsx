@@ -52,8 +52,18 @@ export default function HomePage() {
             muted 
             playsInline 
             poster="/images/tour-family-sunset.jpg"
-            onEnded={() => setVideoEnded(true)} 
+            onEnded={() => setVideoEnded(true)}
+            onLoadedMetadata={(e) => {
+              const video = e.currentTarget;
+              console.log(`🎬 Video Resolution: ${video.videoWidth}x${video.videoHeight}`);
+            }}
             className="w-full h-full object-cover"
+            style={{
+              willChange: 'transform',
+              transform: 'translateZ(0)',
+              backfaceVisibility: 'hidden',
+              WebkitBackfaceVisibility: 'hidden',
+            }}
           >
             <source src="/videos/sunset_cruise_Govillage_Alleppey_Shikara_boat.mp4" type="video/mp4" />
           </video>
