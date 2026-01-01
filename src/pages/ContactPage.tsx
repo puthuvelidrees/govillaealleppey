@@ -88,7 +88,7 @@ Message: ${formData.message}`;
                     <h3 className="heading-premium text-base mb-1">Location</h3>
                     <p className="body-refined text-muted-foreground">
                       Near Raja Tea Shop, Pallathuruthy,<br />
-                      Alappuzha, Kerala 688003
+                      Alappuzha, Kerala 688009
                     </p>
                   </div>
                 </div>
