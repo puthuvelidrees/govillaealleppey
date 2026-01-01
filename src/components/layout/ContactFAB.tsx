@@ -5,7 +5,7 @@ import { MessageCircle, Phone, MapPin, X } from "lucide-react";
 const CONTACT_PHONE = "+919995519860";
 const WHATSAPP_MESSAGE = "Hello! I'm interested in booking a Shikara boat tour.";
 const INSTAGRAM_URL = "https://www.instagram.com/govillage_alleppey?igsh=eGx1M296b3ExZm4x";
-const MAP_URL = "https://share.google/FSA8geJ5yRzk1md8V";
+const MAP_URL = "https://maps.app.goo.gl/s4rotyE9XP5ZgaWZ8";
 
 export function ContactFAB() {
   const [isOpen, setIsOpen] = useState(false);
