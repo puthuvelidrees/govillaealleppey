@@ -3,12 +3,7 @@ import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Star, Clock, Users, Anchor, MapPin, ArrowRight, Shield, Heart, Route, MapPinned, HelpCircle, Sun, Utensils, CloudRain, Baby, Calendar, Snowflake, UtensilsCrossed, Sailboat, Wifi } from "lucide-react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Link } from "react-router-dom";
 import { BookingModal } from "@/components/BookingModal";
 import { homePackages } from "@/data/packages";
@@ -27,46 +22,31 @@ import tourFamilySunset from "@/assets/tour-family-sunset.jpg";
 import tourEaglePoint from "@/assets/tour-eagle-point.jpg";
 import tourSunset from "@/assets/tour-sunset.jpg";
 import tourBackwaters from "@/assets/tour-backwaters.jpg";
-
 const packages = homePackages;
-
-const testimonials = [
-  {
-    name: "Asif Khan",
-    text: "Fabulous experience. Must recommend.",
-    rating: 5,
-  },
-  {
-    name: "Akram Valapattanam",
-    text: "We realized that a Shikara is much more comfortable and convenient than a houseboat for truly enjoying the beauty of the backwaters. They took us to an excellent hotel for lunch where we had delicious Pearl Spot (Karimeen) fry. Highly recommend!",
-    rating: 5,
-  },
-];
-
+const testimonials = [{
+  name: "Asif Khan",
+  text: "Fabulous experience. Must recommend.",
+  rating: 5
+}, {
+  name: "Akram Valapattanam",
+  text: "We realized that a Shikara is much more comfortable and convenient than a houseboat for truly enjoying the beauty of the backwaters. They took us to an excellent hotel for lunch where we had delicious Pearl Spot (Karimeen) fry. Highly recommend!",
+  rating: 5
+}];
 export default function HomePage() {
   const [videoEnded, setVideoEnded] = useState(false);
-
-  return (
-    <Layout>
+  return <Layout>
       {/* Promo Popup */}
       <PromoPopup />
       {/* Hero Section - Video Only */}
       <section className="relative min-h-[70vh] overflow-hidden -mt-20 pt-20">
         {/* Background Image (always present, revealed after video) */}
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url('${tourFamilySunset}')` }}
-        />
+        <div className="absolute inset-0 bg-cover bg-center" style={{
+        backgroundImage: `url('${tourFamilySunset}')`
+      }} />
         
         {/* Video Layer (fades out after playing once) */}
         <div className={`absolute inset-0 transition-opacity duration-1000 ${videoEnded ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
-          <video
-            autoPlay
-            muted
-            playsInline
-            onEnded={() => setVideoEnded(true)}
-            className="w-full h-full object-cover"
-          >
+          <video autoPlay muted playsInline onEnded={() => setVideoEnded(true)} className="w-full h-full object-cover">
             <source src="/videos/hero-background.mp4" type="video/mp4" />
           </video>
         </div>
@@ -95,20 +75,8 @@ export default function HomePage() {
             <ScrollReveal animation="slideLeft">
               <div className="relative">
                 <div className="grid grid-cols-2 gap-4">
-                  <ParallaxImage
-                    src={tourFamilyBoat}
-                    alt="Happy family on Shikara Boat"
-                    className="rounded-2xl shadow-luxury w-full h-64 object-cover"
-                    containerClassName="rounded-2xl"
-                    speed={20}
-                  />
-                  <ParallaxImage
-                    src={tourSunsetBaby}
-                    alt="Sunset on backwaters"
-                    className="rounded-2xl shadow-luxury w-full h-64 object-cover"
-                    containerClassName="rounded-2xl mt-8"
-                    speed={35}
-                  />
+                  <ParallaxImage src={tourFamilyBoat} alt="Happy family on Shikara Boat" className="rounded-2xl shadow-luxury w-full h-64 object-cover" containerClassName="rounded-2xl" speed={20} />
+                  <ParallaxImage src={tourSunsetBaby} alt="Sunset on backwaters" className="rounded-2xl shadow-luxury w-full h-64 object-cover" containerClassName="rounded-2xl mt-8" speed={35} />
                 </div>
                 <FloatingElement speed={15} direction="up" className="absolute -bottom-6 -right-6">
                   <div className="bg-gold text-emerald-dark p-6 rounded-2xl shadow-luxury">
@@ -133,17 +101,10 @@ export default function HomePage() {
                   villages that traditional boats cannot reach, revealing the true essence of Kerala's backwaters.
                 </p>
                 <ul className="space-y-3 mb-8">
-                  {[
-                    "Foldable roof shikara for accessing narrow canals",
-                    "Explore unseen villages and hidden waterways",
-                    "Experienced local guides from Kuttanadu",
-                    "Satisfaction guaranteed experience",
-                  ].map((item, index) => (
-                    <li key={index} className="flex items-center gap-3">
+                  {["Foldable roof shikara for accessing narrow canals", "Explore unseen villages and hidden waterways", "Experienced local guides from Kuttanadu", "Satisfaction guaranteed experience"].map((item, index) => <li key={index} className="flex items-center gap-3">
                       <div className="w-2 h-2 bg-gold rounded-full" />
                       <span className="text-foreground">{item}</span>
-                    </li>
-                  ))}
+                    </li>)}
                 </ul>
                 <Button asChild variant="dark" className="group">
                   <Link to="/about" className="flex items-center gap-2">
@@ -178,29 +139,23 @@ export default function HomePage() {
           </ScrollReveal>
 
           <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              {
-                icon: MapPinned,
-                title: "Local Expertise",
-                description: "Guides born and raised in Kuttanadu with deep knowledge of hidden waterways and village stories",
-              },
-              {
-                icon: Shield,
-                title: "Safety First",
-                description: "Lifejackets for all guests and trained safety guides. Alcohol is not allowed; your safe return is our priority",
-              },
-              {
-                icon: Heart,
-                title: "Private & Family-Friendly",
-                description: "Your own private boat, peaceful and perfect for families with children of all ages",
-              },
-              {
-                icon: Route,
-                title: "Custom Timings & Routes",
-                description: "Flexible schedules and personalized routes based on your preferences and interests",
-              },
-            ].map((item, index) => (
-              <StaggerItem key={index}>
+            {[{
+            icon: MapPinned,
+            title: "Local Expertise",
+            description: "Guides born and raised in Kuttanadu with deep knowledge of hidden waterways and village stories"
+          }, {
+            icon: Shield,
+            title: "Safety First",
+            description: "Lifejackets for all guests and trained safety guides. Alcohol is not allowed; your safe return is our priority"
+          }, {
+            icon: Heart,
+            title: "Private & Family-Friendly",
+            description: "Your own private boat, peaceful and perfect for families with children of all ages"
+          }, {
+            icon: Route,
+            title: "Custom Timings & Routes",
+            description: "Flexible schedules and personalized routes based on your preferences and interests"
+          }].map((item, index) => <StaggerItem key={index}>
                 <Card className="p-6 text-center border-0 card-glass-premium h-full border-gradient-gold">
                   <div className="w-14 h-14 bg-gold/10 rounded-full flex items-center justify-center mx-auto mb-4">
                     <item.icon className="text-gold" size={28} />
@@ -212,8 +167,7 @@ export default function HomePage() {
                     {item.description}
                   </p>
                 </Card>
-              </StaggerItem>
-            ))}
+              </StaggerItem>)}
           </StaggerContainer>
         </div>
       </section>
@@ -236,11 +190,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            {packages.map((pkg, index) => (
-              <Card
-                key={index}
-                className="group relative overflow-hidden border-0 shadow-luxury card-premium bg-background"
-              >
+            {packages.map((pkg, index) => <Card key={index} className="group relative overflow-hidden border-0 shadow-luxury card-premium bg-background">
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-gold" />
                 <div className="p-8">
                   <div className="w-12 h-12 bg-bamboo-green/10 rounded-xl flex items-center justify-center mb-6">
@@ -278,18 +228,12 @@ export default function HomePage() {
                         {pkg.price}
                       </p>
                     </div>
-                    <BookingModal
-                      trigger={
-                        <Button variant="gold" className="font-semibold">
+                    <BookingModal trigger={<Button variant="gold" className="font-semibold">
                           Book Now
-                        </Button>
-                      }
-                      preSelectedPackage={pkg.name}
-                    />
+                        </Button>} preSelectedPackage={pkg.name} />
                   </div>
                 </div>
-              </Card>
-            ))}
+              </Card>)}
           </div>
 
           <div className="text-center mt-12">
@@ -320,27 +264,16 @@ export default function HomePage() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
-            {[tourEaglePoint, tourSunset, tourBackwaters].map((img, index) => (
-              <ParallaxSection key={index} offset={15 + index * 10}>
+            {[tourEaglePoint, tourSunset, tourBackwaters].map((img, index) => <ParallaxSection key={index} offset={15 + index * 10}>
                 <div className="group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-[#B78628]/50 hover:shadow-[0_0_20px_rgba(183,134,40,0.3)]">
-                  <img
-                    src={img}
-                    alt={`Tour ${index + 1}`}
-                    className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
-                  />
+                  <img src={img} alt={`Tour ${index + 1}`} className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-110" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
-              </ParallaxSection>
-            ))}
+              </ParallaxSection>)}
           </div>
 
           <div className="text-center mt-12">
-            <Button
-              asChild
-              size="lg"
-              variant="gold"
-              className="font-semibold group"
-            >
+            <Button asChild size="lg" variant="gold" className="font-semibold group">
               <Link to="/gallery" className="flex items-center gap-2">
                 View Full Gallery <ArrowRight size={18} className="arrow-slide" />
               </Link>
@@ -364,19 +297,9 @@ export default function HomePage() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {testimonials.map((review, index) => (
-              <Card
-                key={index}
-                className="p-8 border-0 glass-card hover:shadow-gold transition-all duration-300"
-              >
+            {testimonials.map((review, index) => <Card key={index} className="p-8 border-0 glass-card hover:shadow-gold transition-all duration-300">
                 <div className="flex gap-1 mb-4">
-                  {[...Array(review.rating)].map((_, i) => (
-                    <Star
-                      key={i}
-                      size={20}
-                      className="text-gold fill-gold"
-                    />
-                  ))}
+                  {[...Array(review.rating)].map((_, i) => <Star key={i} size={20} className="text-gold fill-gold" />)}
                 </div>
                 <p className="text-foreground leading-relaxed mb-6 italic body-refined">
                   "{review.text}"
@@ -392,8 +315,7 @@ export default function HomePage() {
                     <p className="text-sm text-muted-foreground">Google Review</p>
                   </div>
                 </div>
-              </Card>
-            ))}
+              </Card>)}
           </div>
         </div>
       </section>
@@ -516,16 +438,9 @@ export default function HomePage() {
             Book your Shikara boat experience today and create unforgettable memories 
             on the serene waters of Kerala.
           </p>
-          <BookingModal
-            trigger={
-              <Button
-                size="lg"
-                className="bg-gold hover:bg-gold-light text-jet-black font-semibold text-lg px-10"
-              >
+          <BookingModal trigger={<Button size="lg" className="bg-gold hover:bg-gold-light text-jet-black font-semibold text-lg px-10">
                 Book via WhatsApp
-              </Button>
-            }
-          />
+              </Button>} />
         </div>
       </section>
 
@@ -555,35 +470,19 @@ export default function HomePage() {
                   </p>
                 </div>
               </div>
-              <Button
-                asChild
-                className="bg-jet-black hover:bg-charcoal text-white"
-              >
-                <a
-                  href="https://maps.google.com/?q=GoVillage+Alleppey+Shikara+Boat+Pallathuruthy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2"
-                >
+              <Button asChild className="bg-jet-black hover:bg-charcoal text-white">
+                <a target="_blank" rel="noopener noreferrer" className="flex items-center gap-2" href="https://maps.app.goo.gl/s4rotyE9XP5ZgaWZ8">
                   Get Directions <ArrowRight size={18} />
                 </a>
               </Button>
             </div>
             <div className="rounded-2xl overflow-hidden shadow-luxury h-[400px]">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3936.857!2d76.3385!3d9.4897!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOcKwMjknMjIuOSJOIDc2wrAyMCcxOC42IkU!5e0!3m2!1sen!2sin!4v1234567890"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="GoVillage Location"
-              />
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3936.857!2d76.3385!3d9.4897!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOcKwMjknMjIuOSJOIDc2wrAyMCcxOC42IkU!5e0!3m2!1sen!2sin!4v1234567890" width="100%" height="100%" style={{
+              border: 0
+            }} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" title="GoVillage Location" />
             </div>
           </div>
         </div>
       </section>
-    </Layout>
-  );
+    </Layout>;
 }
