@@ -74,8 +74,6 @@ export default function HomePage() {
         {/* Dark gradient at top for navbar contrast */}
         <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-foreground/75 via-foreground/30 to-transparent pointer-events-none" />
         
-          {/* Light gradient for smooth transition - reduced height */}
-          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-secondary to-transparent" />
       </section>
 
       {/* Hero Content Section with Scroll Animation */}
