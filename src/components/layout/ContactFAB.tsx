@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageCircle, Phone, MapPin, X } from "lucide-react";
+import { BUSINESS_INFO } from "@/lib/businessInfo";
 
-const CONTACT_PHONE = "+919995519860";
+const CONTACT_PHONE = BUSINESS_INFO.phone.replace("+", "");
 const WHATSAPP_MESSAGE = "Hello! I'm interested in booking a Shikara boat tour.";
-const INSTAGRAM_URL = "https://www.instagram.com/govillage_alleppey?igsh=eGx1M296b3ExZm4x";
-const MAP_URL = "https://maps.app.goo.gl/s4rotyE9XP5ZgaWZ8";
+const INSTAGRAM_URL = BUSINESS_INFO.social.instagram;
+const MAP_URL = BUSINESS_INFO.maps.shortUrl;
 
 export function ContactFAB() {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,7 +17,7 @@ export function ContactFAB() {
     {
       id: "phone",
       icon: <Phone size={20} className="text-white" />,
-      href: `tel:${CONTACT_PHONE}`,
+      href: `tel:${BUSINESS_INFO.phone}`,
       label: "Call us",
       bgColor: "bg-[#25D366]",
       hoverColor: "hover:bg-[#20BD5A]",

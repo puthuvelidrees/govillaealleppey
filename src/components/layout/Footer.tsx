@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { MapPin, Phone, Mail, Instagram, Facebook, Shield, LifeBuoy, Ban, UserCheck, Star } from "lucide-react";
 import logo from "@/assets/logo.jpeg";
+import { BUSINESS_INFO } from "@/lib/businessInfo";
 
 export function Footer() {
   return (
@@ -64,26 +65,26 @@ export function Footer() {
               <li className="flex items-start gap-3">
                 <MapPin size={18} className="text-gold mt-0.5 flex-shrink-0" />
                 <span className="text-gold-light/80 text-sm">
-                  Near Raja Tea Shop, Pallathuruthy,<br />
-                  Alappuzha, Kerala 688009
+                  {BUSINESS_INFO.address.street},<br />
+                  {BUSINESS_INFO.address.city}, {BUSINESS_INFO.address.state} {BUSINESS_INFO.address.pincode}
                 </span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone size={18} className="text-gold flex-shrink-0" />
                 <a
-                  href="tel:+919995519860"
+                  href={`tel:${BUSINESS_INFO.phone}`}
                   className="text-gold-light/80 hover:text-gold transition-colors text-sm"
                 >
-                  +91 999 551 9860
+                  {BUSINESS_INFO.phoneFormatted}
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail size={18} className="text-gold flex-shrink-0" />
                 <a
-                  href="mailto:info@govillagealleppey.com"
+                  href={`mailto:${BUSINESS_INFO.email}`}
                   className="text-gold-light/80 hover:text-gold transition-colors text-sm"
                 >
-                  info@govillagealleppey.com
+                  {BUSINESS_INFO.email}
                 </a>
               </li>
             </ul>
@@ -94,7 +95,7 @@ export function Footer() {
             <h4 className="text-gold font-display text-lg mb-6">Follow Us</h4>
             <div className="flex flex-wrap gap-3 mb-8">
               <a
-                href="https://www.instagram.com/govillagealleppey"
+                href={BUSINESS_INFO.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center hover:bg-gold text-gold-light hover:text-emerald-dark transition-colors"
@@ -112,7 +113,7 @@ export function Footer() {
                 <Facebook size={18} />
               </a>
               <a
-                href="https://share.google/cEnHJIbS1ELsYtLxT"
+                href={BUSINESS_INFO.maps.shortUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center hover:bg-gold text-gold-light hover:text-emerald-dark transition-colors"
@@ -131,8 +132,8 @@ export function Footer() {
             </a>
             <h4 className="text-gold font-display text-lg mb-4">Operating Hours</h4>
             <p className="text-gold-light/80 text-sm">
-              Daily: 6:00 AM - 6:00 PM<br />
-              Booking: 24/7 Available
+              Daily: {BUSINESS_INFO.hours.daily}<br />
+              Booking: {BUSINESS_INFO.hours.booking}
             </p>
           </div>
         </div>
