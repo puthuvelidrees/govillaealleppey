@@ -40,14 +40,16 @@ export default function HomePage() {
       <PromoPopup />
       {/* Hero Section - Video Only */}
       <section className="relative min-h-[70vh] overflow-hidden -mt-20 pt-20">
-        {/* Background Image (always present, revealed after video) */}
-        <div className="absolute inset-0 bg-cover bg-center" style={{
-        backgroundImage: `url('${tourFamilySunset}')`
-      }} />
+      {/* Background Image (hidden until video ends, then fades in) */}
+      <div 
+        className={`absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ${videoEnded ? 'opacity-100' : 'opacity-0'}`} 
+        style={{
+          backgroundImage: `url('${tourFamilySunset}')`
+        }} 
+      />
         
-        {/* Video Layer (fades out after playing once) */}
-        {/* Video Layer - Desktop: contain with max-width to prevent upscaling, Mobile: cover */}
-        <div className={`absolute inset-0 flex items-center justify-center transition-opacity duration-1000 ${videoEnded ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
+      {/* Video Layer - Desktop: contain with max-width to prevent upscaling, Mobile: cover */}
+      <div className={`absolute inset-0 flex items-center justify-center bg-black transition-opacity duration-1000 ${videoEnded ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
           <video 
             autoPlay 
             muted 
