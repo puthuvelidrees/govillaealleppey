@@ -65,7 +65,7 @@ export function Footer() {
                 <MapPin size={18} className="text-gold mt-0.5 flex-shrink-0" />
                 <span className="text-gold-light/80 text-sm">
                   Near Raja Tea Shop, Pallathuruthy,<br />
-                  Alappuzha, Kerala 688003
+                  Alappuzha, Kerala 688009
                 </span>
               </li>
               <li className="flex items-center gap-3">

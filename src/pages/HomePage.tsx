@@ -466,7 +466,7 @@ export default function HomePage() {
                   <p className="font-semibold text-foreground">GoVillage Alleppey Shikara Boat</p>
                   <p className="text-muted-foreground">
                     Near Raja Tea Shop, Pallathuruthy,<br />
-                    Alappuzha, Kerala 688003
+                    Alappuzha, Kerala 688009
                   </p>
                 </div>
               </div>
@@ -477,7 +477,7 @@ export default function HomePage() {
               </Button>
             </div>
             <div className="rounded-2xl overflow-hidden shadow-luxury h-[400px]">
-              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3937.5!2d76.33594!3d9.47949!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b0886c5a4b8e4a1%3A0x8c9d8e7f6a5b4c3d!2sGoVillage%20Alleppey%20Shikara%20Boat!5e0!3m2!1sen!2sin!4v1704067200000" width="100%" height="100%" style={{
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3937.5!2d76.33594!3d9.47949!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b0883f0f04157f7%3A0x1517b1343be752df!2sGovillage%20Alleppey%20Shikara%20Boat!5e0!3m2!1sen!2sin!4v1704067200000" width="100%" height="100%" style={{
               border: 0
             }} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" title="GoVillage Location" />
             </div>
