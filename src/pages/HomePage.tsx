@@ -47,8 +47,15 @@ export default function HomePage() {
         
         {/* Video Layer (fades out after playing once) */}
         <div className={`absolute inset-0 transition-opacity duration-1000 ${videoEnded ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
-          <video autoPlay muted playsInline onEnded={() => setVideoEnded(true)} className="w-full h-full object-cover">
-            <source src="/videos/hero-background.mp4" type="video/mp4" />
+          <video 
+            autoPlay 
+            muted 
+            playsInline 
+            poster="/images/tour-family-sunset.jpg"
+            onEnded={() => setVideoEnded(true)} 
+            className="w-full h-full object-cover"
+          >
+            <source src="/videos/sunset_cruise_Govillage_Alleppey_Shikara_boat.mp4" type="video/mp4" />
           </video>
         </div>
         
