@@ -1,8 +1,8 @@
-import { useState, useRef } from "react";
+import { } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Star, Clock, Users, Anchor, MapPin, ArrowRight, Shield, Heart, Route, MapPinned, HelpCircle, Sun, Utensils, CloudRain, Baby, Calendar, Snowflake, UtensilsCrossed, Sailboat, Wifi, Play } from "lucide-react";
+import { Star, Clock, Users, Anchor, MapPin, ArrowRight, Shield, Heart, Route, MapPinned, HelpCircle, Sun, Utensils, CloudRain, Baby, Calendar, Snowflake, UtensilsCrossed, Sailboat, Wifi } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Link } from "react-router-dom";
 import { BookingModal } from "@/components/BookingModal";
@@ -19,7 +19,7 @@ import { BUSINESS_INFO, getFullAddress } from "@/lib/businessInfo";
 // Import tour images
 import tourFamilyBoat from "@/assets/tour-family-boat.jpg";
 import tourSunsetBaby from "@/assets/tour-sunset-baby.jpg";
-import tourFamilySunset from "@/assets/tour-family-sunset.jpg";
+
 import tourEaglePoint from "@/assets/tour-eagle-point.jpg";
 import tourSunset from "@/assets/tour-sunset.jpg";
 import tourBackwaters from "@/assets/tour-backwaters.jpg";
@@ -34,41 +34,17 @@ const testimonials = [{
   rating: 5
 }];
 export default function HomePage() {
-  const [videoEnded, setVideoEnded] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  const handleReplay = () => {
-    if (videoRef.current) {
-      videoRef.current.currentTime = 0;
-      videoRef.current.play();
-      setVideoEnded(false);
-    }
-  };
-
   return <Layout>
       {/* Hero Section - Video Only */}
       <section className="relative min-h-[70vh] overflow-hidden -mt-20 pt-20">
-        {/* Background Image (always present, revealed after video) */}
-        <div className="absolute inset-0 bg-cover bg-center" style={{
-        backgroundImage: `url('${tourFamilySunset}')`
-      }} />
-        
-        {/* Video Layer (fades out after playing once) */}
-        {/* Video Layer - Desktop: contain with max-width to prevent upscaling, Mobile: cover */}
-        <div className={`absolute inset-0 flex items-center justify-center transition-opacity duration-1000 ${videoEnded ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
+        {/* Video Layer - Auto Loop */}
+        <div className="absolute inset-0 flex items-center justify-center">
           <video 
-            ref={videoRef}
             autoPlay 
             muted 
             playsInline 
+            loop
             poster="/images/tour-family-sunset.jpg"
-            onEnded={() => setVideoEnded(true)}
-            onLoadedMetadata={(e) => {
-              const video = e.currentTarget;
-              const scaleX = video.clientWidth / video.videoWidth;
-              const scaleY = video.clientHeight / video.videoHeight;
-              console.log(`🎬 Video: ${video.videoWidth}x${video.videoHeight} | Render: ${video.clientWidth}x${video.clientHeight} | Scale: ${Math.max(scaleX, scaleY).toFixed(2)}x`);
-            }}
             className="w-full h-full object-cover md:object-contain md:max-w-[1440px] md:h-auto md:min-h-full"
             style={{
               willChange: 'transform',
@@ -79,17 +55,6 @@ export default function HomePage() {
             <source src="/videos/sunset_cruise_Govillage_Alleppey_Shikara_boat.mp4" type="video/mp4" />
           </video>
         </div>
-        
-        {/* Replay Button - shown after video ends */}
-        {videoEnded && (
-          <button 
-            onClick={handleReplay}
-            className="absolute bottom-32 right-6 md:bottom-36 md:right-8 z-20 bg-white/90 hover:bg-white text-primary px-4 py-2.5 rounded-full flex items-center gap-2 shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl backdrop-blur-sm"
-          >
-            <Play className="w-4 h-4 fill-primary" />
-            <span className="font-medium text-sm">Watch Again</span>
-          </button>
-        )}
         
         {/* Dark gradient at top for navbar contrast */}
         <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-foreground/75 via-foreground/30 to-transparent pointer-events-none" />
