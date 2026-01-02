@@ -10,7 +10,7 @@ import { homePackages } from "@/data/packages";
 import WaveDivider from "@/components/ui/WaveDivider";
 import { HeroContentSection } from "@/components/home/HeroContentSection";
 import { HeroBookingBar } from "@/components/home/HeroBookingBar";
-import { PromoPopup } from "@/components/PromoPopup";
+
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 import { ImageWithSkeleton } from "@/components/ui/image-skeleton";
 import { ParallaxSection, ParallaxImage, FloatingElement } from "@/components/ui/parallax";
@@ -36,8 +36,6 @@ const testimonials = [{
 export default function HomePage() {
   const [videoEnded, setVideoEnded] = useState(false);
   return <Layout>
-      {/* Promo Popup */}
-      <PromoPopup />
       {/* Hero Section - Video Only */}
       <section className="relative min-h-[70vh] overflow-hidden -mt-20 pt-20">
         {/* Background Image (always present, revealed after video) */}
