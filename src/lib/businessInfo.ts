@@ -41,6 +41,14 @@ export const BUSINESS_INFO = {
     daily: "6:00 AM - 6:00 PM",
     booking: "24/7 Available",
   },
+  
+  // Statistics - Single source of truth for all counters
+  stats: {
+    happyGuests: 2510,
+    yearsExperience: 7,
+    googleRating: 5,
+    uniqueRoutes: 10,
+  },
 } as const;
 
 // Helper function to get full address string

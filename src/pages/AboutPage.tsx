@@ -5,6 +5,7 @@ import { Heart, Users, Leaf, Award, Star, Clock, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ParallaxHero, ParallaxImage, FloatingElement } from "@/components/ui/parallax";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
+import { BUSINESS_INFO } from "@/lib/businessInfo";
 // Use public images for reliable loading
 const tourShikara = "/images/tour-shikara.jpg";
 const tourBackwaters = "/images/tour-backwaters.jpg";
@@ -81,7 +82,7 @@ export default function AboutPage() {
                   <div className="flex items-center gap-2 mb-2">
                     <Star className="fill-current" size={24} />
                     <span className="text-3xl font-display font-bold">
-                      <AnimatedCounter end={5} duration={1500} suffix=".0" />
+                      <AnimatedCounter end={BUSINESS_INFO.stats.googleRating} duration={1500} suffix=".0" />
                     </span>
                   </div>
                   <p className="text-sm font-medium">Google Rating</p>
@@ -118,21 +119,21 @@ export default function AboutPage() {
                 <div className="glass-card p-4 rounded-xl text-center">
                   <Clock className="w-6 h-6 text-gold mx-auto mb-2" />
                   <p className="text-2xl font-display font-bold text-foreground">
-                    <AnimatedCounter end={7} duration={1500} suffix="+" />
+                    <AnimatedCounter end={BUSINESS_INFO.stats.yearsExperience} duration={1500} suffix="+" />
                   </p>
                   <p className="text-xs text-muted-foreground">Years Experience</p>
                 </div>
                 <div className="glass-card p-4 rounded-xl text-center">
                   <Users className="w-6 h-6 text-gold mx-auto mb-2" />
                   <p className="text-2xl font-display font-bold text-foreground">
-                    <AnimatedCounter end={2510} duration={2000} suffix="+" />
+                    <AnimatedCounter end={BUSINESS_INFO.stats.happyGuests} duration={2000} suffix="+" />
                   </p>
                   <p className="text-xs text-muted-foreground">Happy Guests</p>
                 </div>
                 <div className="glass-card p-4 rounded-xl text-center">
                   <MapPin className="w-6 h-6 text-gold mx-auto mb-2" />
                   <p className="text-2xl font-display font-bold text-foreground">
-                    <AnimatedCounter end={10} duration={1800} suffix="+" />
+                    <AnimatedCounter end={BUSINESS_INFO.stats.uniqueRoutes} duration={1800} suffix="+" />
                   </p>
                   <p className="text-xs text-muted-foreground">Unique Routes</p>
                 </div>
