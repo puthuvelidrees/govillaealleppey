@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Star, Clock, Users, Anchor, MapPin, ArrowRight, Shield, Heart, Route, MapPinned, HelpCircle, Sun, Utensils, CloudRain, Baby, Calendar, Snowflake, UtensilsCrossed, Sailboat, Wifi } from "lucide-react";
+import { Star, Clock, Users, Anchor, MapPin, ArrowRight, Shield, Heart, Route, MapPinned, HelpCircle, Sun, Utensils, CloudRain, Baby, Calendar, Snowflake, UtensilsCrossed, Sailboat, Wifi, Play } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Link } from "react-router-dom";
 import { BookingModal } from "@/components/BookingModal";
@@ -35,6 +35,16 @@ const testimonials = [{
 }];
 export default function HomePage() {
   const [videoEnded, setVideoEnded] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const handleReplay = () => {
+    if (videoRef.current) {
+      videoRef.current.currentTime = 0;
+      videoRef.current.play();
+      setVideoEnded(false);
+    }
+  };
+
   return <Layout>
       {/* Hero Section - Video Only */}
       <section className="relative min-h-[70vh] overflow-hidden -mt-20 pt-20">
@@ -47,6 +57,7 @@ export default function HomePage() {
         {/* Video Layer - Desktop: contain with max-width to prevent upscaling, Mobile: cover */}
         <div className={`absolute inset-0 flex items-center justify-center transition-opacity duration-1000 ${videoEnded ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
           <video 
+            ref={videoRef}
             autoPlay 
             muted 
             playsInline 
@@ -68,6 +79,17 @@ export default function HomePage() {
             <source src="/videos/sunset_cruise_Govillage_Alleppey_Shikara_boat.mp4" type="video/mp4" />
           </video>
         </div>
+        
+        {/* Replay Button - shown after video ends */}
+        {videoEnded && (
+          <button 
+            onClick={handleReplay}
+            className="absolute bottom-32 right-6 md:bottom-36 md:right-8 z-20 bg-white/90 hover:bg-white text-primary px-4 py-2.5 rounded-full flex items-center gap-2 shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl backdrop-blur-sm"
+          >
+            <Play className="w-4 h-4 fill-primary" />
+            <span className="font-medium text-sm">Watch Again</span>
+          </button>
+        )}
         
         {/* Dark gradient at top for navbar contrast */}
         <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-foreground/75 via-foreground/30 to-transparent pointer-events-none" />
