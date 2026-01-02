@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { BookingModal } from "@/components/BookingModal";
 import { Link } from "react-router-dom";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
+import { BUSINESS_INFO } from "@/lib/businessInfo";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -106,7 +107,7 @@ export function HeroContentSection() {
             <Star className="w-8 h-8 text-gold" />
             <div className="text-left">
               <p className="font-semibold heading-premium">
-                <AnimatedCounter end={5} duration={1500} suffix=".0" /> Rating
+                <AnimatedCounter end={BUSINESS_INFO.stats.googleRating} duration={1500} suffix=".0" /> Rating
               </p>
               <p className="text-xs text-muted-foreground">Google Reviews</p>
             </div>
@@ -119,7 +120,7 @@ export function HeroContentSection() {
             <Users className="w-8 h-8 text-gold" />
             <div className="text-left">
               <p className="font-semibold heading-premium">
-                <AnimatedCounter end={2500} duration={2000} suffix="+" />
+                <AnimatedCounter end={BUSINESS_INFO.stats.happyGuests} duration={2000} suffix="+" />
               </p>
               <p className="text-xs text-muted-foreground">Happy Guests</p>
             </div>
@@ -132,7 +133,7 @@ export function HeroContentSection() {
             <Clock className="w-8 h-8 text-gold" />
             <div className="text-left">
               <p className="font-semibold heading-premium">
-                <AnimatedCounter end={7} duration={1500} suffix="+" /> Years
+                <AnimatedCounter end={BUSINESS_INFO.stats.yearsExperience} duration={1500} suffix="+" /> Years
               </p>
               <p className="text-xs text-muted-foreground">Experience</p>
             </div>
