@@ -93,27 +93,18 @@ export function Navbar() {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className={cn(
-            "md:hidden py-4 border-t animate-fade-in",
-            scrolled || !isHomePage 
-              ? "border-white/20 bg-white/95 backdrop-blur-lg dark:bg-black/90" 
-              : "border-white/20 bg-black/80 backdrop-blur-lg"
-          )}>
-            <div className="flex flex-col gap-4">
+          <div className="md:hidden fixed inset-0 top-20 z-40 bg-[#141414] animate-fade-in overflow-y-auto">
+            <div className="flex flex-col items-center text-center gap-6 px-6 py-8">
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
                   onClick={() => setIsOpen(false)}
                   className={cn(
-                    "text-base font-medium py-2 transition-colors",
-                    scrolled || !isHomePage
-                      ? location.pathname === link.path
-                        ? "text-primary"
-                        : "text-foreground/80 hover:text-primary"
-                      : location.pathname === link.path
-                        ? "text-gold"
-                        : "text-white/80 hover:text-white"
+                    "text-lg font-medium py-3 transition-colors",
+                    location.pathname === link.path
+                      ? "text-gold"
+                      : "text-white/80 hover:text-white"
                   )}
                 >
                   {link.name}
@@ -121,7 +112,7 @@ export function Navbar() {
               ))}
               <BookingModal
                 trigger={
-                  <Button variant="gold" className="font-semibold mt-2 w-full">
+                  <Button variant="gold" className="font-semibold mt-4 px-8 py-3">
                     Book Now
                   </Button>
                 }
