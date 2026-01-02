@@ -132,7 +132,7 @@ export default function AboutPage() {
                 <div className="glass-card p-4 rounded-xl text-center">
                   <MapPin className="w-6 h-6 text-gold mx-auto mb-2" />
                   <p className="text-2xl font-display font-bold text-foreground">
-                    <AnimatedCounter end={50} duration={1800} suffix="+" />
+                    <AnimatedCounter end={10} duration={1800} suffix="+" />
                   </p>
                   <p className="text-xs text-muted-foreground">Unique Routes</p>
                 </div>
