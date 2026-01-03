@@ -20,13 +20,13 @@ export default function PackagesPage() {
         <ScrollReveal className="container mx-auto px-4 text-center relative">
           <div className="grain-overlay" />
           <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
-            Our Packages
+            Alleppey Shikara Boat Tour Packages
           </p>
           <h1 className="heading-display text-white mb-6">
-            Choose Your <span className="text-gradient-gold">Journey</span>
+            Best <span className="text-gradient-gold">Kuttanadu Backwater Cruises</span>
           </h1>
           <p className="body-refined text-white/80 text-lg max-w-2xl mx-auto">
-            From quick escapes to full-day adventures, find the perfect package for your backwater experience.
+            From 2-hour Alleppey Shikara rides to full-day backwater adventures with our unique foldable roof boat.
           </p>
           <div className="divider-gold mx-auto mt-8" />
         </ScrollReveal>

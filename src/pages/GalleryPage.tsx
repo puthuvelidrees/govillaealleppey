@@ -18,52 +18,52 @@ const tourSunset = "/images/tour-sunset.jpg";
 const galleryImages = [
   {
     src: tourFamilyBoat,
-    alt: "Happy family enjoying Shikara boat ride",
+    alt: "Family enjoying foldable roof Shikara boat ride in Kuttanadu narrow canals",
     category: "Guests",
   },
   {
     src: tourSunsetBaby,
-    alt: "Beautiful sunset moment with baby on the backwaters",
+    alt: "Sunset boat ride Alleppey backwaters with family",
     category: "Sunset",
   },
   {
     src: tourFamilySunset,
-    alt: "Family watching sunset over Kerala backwaters",
+    alt: "Family watching sunset on Alleppey backwater cruise",
     category: "Guests",
   },
   {
     src: tourBackwaters,
-    alt: "Traditional houseboats on Alleppey backwaters at dusk",
+    alt: "Shikara vs Houseboat - foldable roof boat in narrow Kuttanadu canal",
     category: "Scenery",
   },
   {
     src: tourShikara,
-    alt: "Scenic panorama of Kerala backwaters with blue sky",
+    alt: "Best Alleppey Shikara ride - scenic Kuttanadu backwaters panorama",
     category: "Scenery",
   },
   {
     src: tourHappyGuest,
-    alt: "Guest enjoying birds flying over the backwaters",
+    alt: "Guest enjoying bird watching on Alleppey backwater cruise",
     category: "Guests",
   },
   {
     src: tourSunset2,
-    alt: "Romantic couple sunset cruise on Shikara boat",
+    alt: "Romantic sunset cruise on Alleppey Shikara boat",
     category: "Sunset",
   },
   {
     src: tourEaglePoint,
-    alt: "Eagle feeding experience at Eagle Point",
+    alt: "Eagle Point feeding experience during Kuttanadu boat tour",
     category: "Eagle Point",
   },
   {
     src: tourHappyGroup,
-    alt: "Happy group of guests on Shikara tour",
+    alt: "Happy group on best Alleppey Shikara tour",
     category: "Guests",
   },
   {
     src: tourSunset,
-    alt: "Golden sunset with palm silhouettes over backwaters",
+    alt: "Golden sunset with palm silhouettes on Alleppey backwaters",
     category: "Sunset",
   },
 ];
@@ -125,10 +125,10 @@ export default function GalleryPage() {
             Our Gallery
           </p>
           <h1 className="heading-display text-white mb-6">
-            Moments on the <span className="text-gradient-gold">Backwaters</span>
+            Alleppey Backwater Tour <span className="text-gradient-gold">Gallery</span>
           </h1>
           <p className="body-refined text-white/70 text-lg max-w-2xl mx-auto">
-            Explore stunning visuals from our Shikara boat tours through Alleppey's enchanting waterways.
+            Explore stunning visuals from our Kuttanadu Shikara boat tours - see why we're the best Alleppey backwater cruise.
           </p>
           <div className="divider-gold mx-auto mt-8" />
         </ScrollReveal>
