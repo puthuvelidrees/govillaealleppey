@@ -65,11 +65,12 @@ export function HeroContentSection() {
           className="text-3xl md:text-5xl lg:text-6xl font-display font-bold leading-tight mb-6 heading-display"
           style={{ color: '#1B4D3E' }}
         >
-          Explore Hidden Canals: The Best <span className="text-gradient-gold">Alleppey Shikara Ride</span>
+          Explore Hidden Canals: The Best <span style={{ color: '#C5A059' }}>Alleppey Shikara Ride</span>
         </motion.h1>
         <motion.p
           variants={itemVariants}
-          className="text-lg md:text-xl text-muted-foreground mb-8 body-refined max-w-3xl mx-auto"
+          className="text-lg md:text-xl mb-8 body-refined max-w-3xl mx-auto"
+          style={{ color: '#333333' }}
         >
           Experience the authentic Kuttanadu with our unique foldable-roof Shikara. Unlike large houseboats, we take you deep into narrow canals and unseen villages to unfold the true beauty of the backwaters.
         </motion.p>

@@ -5,7 +5,7 @@ import { BUSINESS_INFO } from "@/lib/businessInfo";
 
 export function Footer() {
   return (
-    <footer className="bg-emerald-dark text-gold-light">
+    <footer style={{ backgroundColor: '#1B4D3E' }} className="text-white">
       {/* Google Review Banner */}
       <div className="bg-gold/20 py-4">
         <div className="container mx-auto px-4">
@@ -161,7 +161,7 @@ export function Footer() {
         </div>
 
         <div className="mt-8 pt-8 border-t border-gold/20 text-center">
-          <p className="text-gold-light/60 text-sm">
+          <p className="text-sm" style={{ color: '#CCCCCC' }}>
             © {new Date().getFullYear()} GoVillage Alleppey Shikara Boat. All rights reserved.
           </p>
         </div>

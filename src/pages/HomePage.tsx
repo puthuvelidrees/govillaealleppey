@@ -323,7 +323,7 @@ export default function HomePage() {
       </section>
 
       {/* Featured Packages */}
-      <section className="relative py-24 bg-secondary">
+      <section className="relative py-24" style={{ backgroundColor: '#F8F9FA' }}>
         <WaveDivider color="secondary" flip height="sm" />
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
@@ -348,7 +348,7 @@ export default function HomePage() {
                   <div className="w-12 h-12 bg-bamboo-green/10 rounded-xl flex items-center justify-center mb-6">
                     <Anchor className="text-bamboo-green" size={24} />
                   </div>
-                  <h3 className="text-xl font-display font-semibold text-foreground mb-2">{pkg.name}</h3>
+                  <h3 className="text-xl font-display font-semibold mb-2" style={{ color: '#1B4D3E' }}>{pkg.name}</h3>
                   <div className="flex items-center gap-2 text-muted-foreground text-sm mb-4">
                     <Clock size={16} />
                     <span>{pkg.duration}</span>
@@ -476,31 +476,31 @@ export default function HomePage() {
       </section>
 
       {/* Testimonials with Google Reviews Badge */}
-      <section className="relative py-24 grain-overlay">
+      <section className="relative py-24 grain-overlay" style={{ backgroundColor: '#1B4D3E' }}>
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">Testimonials</p>
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4 heading-premium">
-              What Our <span className="text-gradient-gold">Guests Say</span>
+            <p className="font-medium tracking-widest uppercase text-sm mb-4" style={{ color: '#C5A059' }}>Testimonials</p>
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-4 heading-premium">
+              What Our <span style={{ color: '#C5A059' }}>Guests Say</span>
             </h2>
             <div className="divider-gold mt-6 mb-6" />
             
             {/* Google Reviews Badge */}
-            <div className="inline-flex items-center gap-3 bg-card px-6 py-3 rounded-full shadow-luxury">
+            <div className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-sm px-6 py-3 rounded-full">
               <div className="flex items-center gap-1">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} size={18} className="text-gold fill-gold" />
+                  <Star key={i} size={18} className="fill-[#C5A059] text-[#C5A059]" />
                 ))}
               </div>
-              <div className="h-6 w-px bg-border" />
+              <div className="h-6 w-px bg-white/20" />
               <div className="flex items-center gap-2">
-                <span className="text-2xl font-bold text-foreground">5.0</span>
+                <span className="text-2xl font-bold text-white">5.0</span>
                 <div className="text-left">
-                  <p className="text-xs text-muted-foreground leading-tight">Based on</p>
-                  <p className="text-xs font-medium text-foreground leading-tight">60+ Reviews</p>
+                  <p className="text-xs text-white/70 leading-tight">Based on</p>
+                  <p className="text-xs font-medium text-white leading-tight">60+ Reviews</p>
                 </div>
               </div>
-              <div className="h-6 w-px bg-border" />
+              <div className="h-6 w-px bg-white/20" />
               <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none">
                 <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
                 <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
@@ -512,20 +512,20 @@ export default function HomePage() {
 
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {testimonials.map((review, index) => (
-              <Card key={index} className="p-8 border-0 glass-card hover:shadow-gold transition-all duration-300">
+              <Card key={index} className="p-8 border-0 bg-white/10 backdrop-blur-sm hover:bg-white/15 transition-all duration-300">
                 <div className="flex gap-1 mb-4">
                   {[...Array(review.rating)].map((_, i) => (
-                    <Star key={i} size={20} className="text-gold fill-gold" />
+                    <Star key={i} size={20} className="fill-[#C5A059] text-[#C5A059]" />
                   ))}
                 </div>
-                <p className="text-foreground leading-relaxed mb-6 italic body-refined">"{review.text}"</p>
+                <p className="text-white/90 leading-relaxed mb-6 italic body-refined">"{review.text}"</p>
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center">
-                    <span className="text-gold font-semibold text-lg">{review.name.charAt(0)}</span>
+                  <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center">
+                    <span className="text-[#C5A059] font-semibold text-lg">{review.name.charAt(0)}</span>
                   </div>
                   <div>
-                    <p className="font-semibold text-foreground heading-premium">{review.name}</p>
-                    <p className="text-sm text-muted-foreground">Google Review</p>
+                    <p className="font-semibold text-white heading-premium">{review.name}</p>
+                    <p className="text-sm text-white/60">Google Review</p>
                   </div>
                 </div>
               </Card>
@@ -538,7 +538,7 @@ export default function HomePage() {
               href="https://g.page/r/CWyExH8gTgF-EAI/review"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-gold hover:text-gold-light font-medium transition-colors"
+              className="inline-flex items-center gap-2 font-medium transition-colors text-[#C5A059] hover:text-[#D4AF37]"
             >
               <ExternalLink size={16} />
               Review us on Google
