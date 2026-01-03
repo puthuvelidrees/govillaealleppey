@@ -17,14 +17,10 @@ const tourEaglePoint = "/images/tour-eagle-point.jpg";
 const tourHappyGroup = "/images/tour-happy-group.jpg";
 const tourSunset = "/images/tour-sunset.jpg";
 
-// Image size types for masonry
-type ImageSize = "tall" | "wide" | "square";
-
 interface GalleryImage {
   src: string;
   alt: string;
   category: string;
-  size: ImageSize;
 }
 
 const galleryImages: GalleryImage[] = [
@@ -32,61 +28,51 @@ const galleryImages: GalleryImage[] = [
     src: tourFamilyBoat,
     alt: "Family enjoying foldable roof Shikara boat ride in Kuttanadu narrow canals",
     category: "Guests",
-    size: "wide",
   },
   {
     src: tourSunsetBaby,
     alt: "Sunset boat ride Alleppey backwaters with family",
     category: "Sunset",
-    size: "tall",
   },
   {
     src: tourFamilySunset,
     alt: "Family watching sunset on Alleppey backwater cruise",
     category: "Guests",
-    size: "square",
   },
   {
     src: tourBackwaters,
     alt: "Shikara vs Houseboat - foldable roof boat in narrow Kuttanadu canal",
     category: "Scenery",
-    size: "tall",
   },
   {
     src: tourShikara,
     alt: "Best Alleppey Shikara ride - scenic Kuttanadu backwaters panorama",
     category: "Scenery",
-    size: "wide",
   },
   {
     src: tourHappyGuest,
     alt: "Guest enjoying bird watching on Alleppey backwater cruise",
     category: "Guests",
-    size: "square",
   },
   {
     src: tourSunset2,
     alt: "Romantic sunset cruise on Alleppey Shikara boat",
     category: "Sunset",
-    size: "tall",
   },
   {
     src: tourEaglePoint,
     alt: "Eagle Point feeding experience during Kuttanadu boat tour",
     category: "Eagle Point",
-    size: "wide",
   },
   {
     src: tourHappyGroup,
     alt: "Happy group on best Alleppey Shikara tour",
     category: "Guests",
-    size: "square",
   },
   {
     src: tourSunset,
     alt: "Golden sunset with palm silhouettes on Alleppey backwaters",
     category: "Sunset",
-    size: "tall",
   },
 ];
 
@@ -98,19 +84,6 @@ const breakpointColumnsObj = {
   1024: 3,
   768: 2,
   640: 1,
-};
-
-// Get aspect ratio class based on size
-const getAspectRatio = (size: ImageSize) => {
-  switch (size) {
-    case "tall":
-      return "aspect-[3/4]";
-    case "wide":
-      return "aspect-[16/9]";
-    case "square":
-    default:
-      return "aspect-[4/3]";
-  }
 };
 
 export default function GalleryPage() {
@@ -210,14 +183,14 @@ export default function GalleryPage() {
             {filteredImages.map((image, index) => (
               <div
                 key={index}
-                className={`mb-6 group relative overflow-hidden rounded-2xl cursor-pointer card-glass-premium img-hover-zoom ${getAspectRatio(image.size)}`}
+                className="mb-6 group relative overflow-hidden rounded-2xl cursor-pointer card-glass-premium img-hover-zoom"
                 onClick={() => setLightboxIndex(index)}
               >
                 <ImageWithSkeleton
                   src={image.src}
                   alt={image.alt}
-                  className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
-                  containerClassName="w-full h-full"
+                  className="w-full h-auto object-contain transition-transform duration-500 ease-in-out group-hover:scale-110"
+                  containerClassName="w-full"
                 />
                 {/* Always visible gradient and tags */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent">
