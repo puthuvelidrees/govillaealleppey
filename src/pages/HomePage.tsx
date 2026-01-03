@@ -1,4 +1,4 @@
-import {} from "react";
+import { useEffect } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -45,6 +45,50 @@ import tourEaglePoint from "@/assets/tour-eagle-point.jpg";
 import tourSunset from "@/assets/tour-sunset.jpg";
 import tourBackwaters from "@/assets/tour-backwaters.jpg";
 const packages = homePackages;
+
+// FAQ Data for Schema and Accordion
+const faqData = [
+  {
+    question: "What should I bring on the tour?",
+    answer: "Light and comfortable clothes, sunglasses, camera, and sunscreen. We provide lifejackets for all guests. You can also bring snacks and drinking water.",
+    icon: "HelpCircle"
+  },
+  {
+    question: "Can we customize the timing?",
+    answer: "Yes! We offer flexible departure times based on your preference. Early morning tours (6-8 AM) are perfect for bird watching, while evening tours (4-6 PM) offer beautiful sunsets.",
+    icon: "Calendar"
+  },
+  {
+    question: "Is it safe for children and elderly?",
+    answer: "Absolutely! Our shikara boats are stable and comfortable. Lifejackets are provided for all ages, and our experienced guides ensure everyone's safety throughout the journey.",
+    icon: "Baby"
+  },
+  {
+    question: "What's the best time for the tour?",
+    answer: "Early morning (6-8 AM) is ideal for bird watching and cooler weather. Evening (4-6 PM) offers stunning golden sunsets over the backwaters. Both times are equally magical!",
+    icon: "Sun"
+  },
+  {
+    question: "Is food included in the tour?",
+    answer: "We can arrange authentic Kerala meals at excellent local restaurants. We highly recommend trying Pearl Spot (Karimeen) fry – a local delicacy! Food cost is separate from the tour package.",
+    icon: "Utensils"
+  },
+  {
+    question: "What if it rains?",
+    answer: "Our unique foldable roof shikara protects you from light rain, making your journey comfortable. For heavy rain, we can reschedule your tour at no extra cost.",
+    icon: "CloudRain"
+  }
+];
+
+const faqIcons = {
+  HelpCircle,
+  Calendar,
+  Baby,
+  Sun,
+  Utensils,
+  CloudRain
+} as const;
+
 const testimonials = [
   {
     name: "Asif Khan",
@@ -57,7 +101,37 @@ const testimonials = [
     rating: 5,
   },
 ];
+
 export default function HomePage() {
+  // FAQ Schema JSON-LD for rich snippets
+  useEffect(() => {
+    const faqSchema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": faqData.map(faq => ({
+        "@type": "Question",
+        "name": faq.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": faq.answer
+        }
+      }))
+    };
+
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.id = 'faq-schema';
+    script.textContent = JSON.stringify(faqSchema);
+    document.head.appendChild(script);
+
+    return () => {
+      const existingScript = document.getElementById('faq-schema');
+      if (existingScript) {
+        existingScript.remove();
+      }
+    };
+  }, []);
+
   return (
     <Layout>
       {/* Hero Section - Video Only */}
@@ -391,99 +465,24 @@ export default function HomePage() {
 
           <div className="max-w-3xl mx-auto">
             <Accordion type="single" collapsible className="space-y-4">
-              <AccordionItem value="item-1" className="bg-card border-0 shadow-luxury rounded-xl px-6">
-                <AccordionTrigger className="hover:no-underline py-6">
-                  <div className="flex items-center gap-3 text-left">
-                    <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                      <HelpCircle className="text-primary" size={20} />
-                    </div>
-                    <span className="font-display font-semibold text-foreground">What should I bring on the tour?</span>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground pb-6 pl-14">
-                  Light and comfortable clothes, sunglasses, camera, and sunscreen. We provide lifejackets for all
-                  guests. You can also bring snacks and drinking water.
-                </AccordionContent>
-              </AccordionItem>
-
-              <AccordionItem value="item-2" className="bg-card border-0 shadow-luxury rounded-xl px-6">
-                <AccordionTrigger className="hover:no-underline py-6">
-                  <div className="flex items-center gap-3 text-left">
-                    <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                      <Calendar className="text-primary" size={20} />
-                    </div>
-                    <span className="font-display font-semibold text-foreground">Can we customize the timing?</span>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground pb-6 pl-14">
-                  Yes! We offer flexible departure times based on your preference. Early morning tours (6-8 AM) are
-                  perfect for bird watching, while evening tours (4-6 PM) offer beautiful sunsets.
-                </AccordionContent>
-              </AccordionItem>
-
-              <AccordionItem value="item-3" className="bg-card border-0 shadow-luxury rounded-xl px-6">
-                <AccordionTrigger className="hover:no-underline py-6">
-                  <div className="flex items-center gap-3 text-left">
-                    <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                      <Baby className="text-primary" size={20} />
-                    </div>
-                    <span className="font-display font-semibold text-foreground">
-                      Is it safe for children and elderly?
-                    </span>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground pb-6 pl-14">
-                  Absolutely! Our shikara boats are stable and comfortable. Lifejackets are provided for all ages, and
-                  our experienced guides ensure everyone's safety throughout the journey.
-                </AccordionContent>
-              </AccordionItem>
-
-              <AccordionItem value="item-4" className="bg-card border-0 shadow-luxury rounded-xl px-6">
-                <AccordionTrigger className="hover:no-underline py-6">
-                  <div className="flex items-center gap-3 text-left">
-                    <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                      <Sun className="text-primary" size={20} />
-                    </div>
-                    <span className="font-display font-semibold text-foreground">
-                      What's the best time for the tour?
-                    </span>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground pb-6 pl-14">
-                  Early morning (6-8 AM) is ideal for bird watching and cooler weather. Evening (4-6 PM) offers stunning
-                  golden sunsets over the backwaters. Both times are equally magical!
-                </AccordionContent>
-              </AccordionItem>
-
-              <AccordionItem value="item-5" className="bg-card border-0 shadow-luxury rounded-xl px-6">
-                <AccordionTrigger className="hover:no-underline py-6">
-                  <div className="flex items-center gap-3 text-left">
-                    <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                      <Utensils className="text-primary" size={20} />
-                    </div>
-                    <span className="font-display font-semibold text-foreground">Is food included in the tour?</span>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground pb-6 pl-14">
-                  We can arrange authentic Kerala meals at excellent local restaurants. We highly recommend trying Pearl
-                  Spot (Karimeen) fry – a local delicacy! Food cost is separate from the tour package.
-                </AccordionContent>
-              </AccordionItem>
-
-              <AccordionItem value="item-6" className="bg-card border-0 shadow-luxury rounded-xl px-6">
-                <AccordionTrigger className="hover:no-underline py-6">
-                  <div className="flex items-center gap-3 text-left">
-                    <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
-                      <CloudRain className="text-primary" size={20} />
-                    </div>
-                    <span className="font-display font-semibold text-foreground">What if it rains?</span>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground pb-6 pl-14">
-                  Our unique foldable roof shikara protects you from light rain, making your journey comfortable. For
-                  heavy rain, we can reschedule your tour at no extra cost.
-                </AccordionContent>
-              </AccordionItem>
+              {faqData.map((faq, index) => {
+                const IconComponent = faqIcons[faq.icon as keyof typeof faqIcons];
+                return (
+                  <AccordionItem key={index} value={`item-${index + 1}`} className="bg-card border-0 shadow-luxury rounded-xl px-6">
+                    <AccordionTrigger className="hover:no-underline py-6">
+                      <div className="flex items-center gap-3 text-left">
+                        <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                          <IconComponent className="text-primary" size={20} />
+                        </div>
+                        <span className="font-display font-semibold text-foreground">{faq.question}</span>
+                      </div>
+                    </AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground pb-6 pl-14">
+                      {faq.answer}
+                    </AccordionContent>
+                  </AccordionItem>
+                );
+              })}
             </Accordion>
           </div>
         </div>
