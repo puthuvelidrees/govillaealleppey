@@ -199,7 +199,7 @@ export default function HomePage() {
       </section>
 
       {/* About Preview */}
-      <section className="relative py-24 bg-secondary">
+      <section className="relative py-24 bg-white">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <ScrollReveal animation="slideLeft">
@@ -268,7 +268,7 @@ export default function HomePage() {
       </section>
 
       {/* Why Choose Us */}
-      <section className="py-24 grain-overlay">
+      <section className="py-24 bg-white">
         <div className="container mx-auto px-4">
           <ScrollReveal>
             <div className="text-center max-w-2xl mx-auto mb-16">
@@ -401,16 +401,15 @@ export default function HomePage() {
       </section>
 
       {/* Gallery Preview - Carousel */}
-      <section className="relative py-24 bg-emerald-dark grain-overlay">
-        <WaveDivider color="card" flip height="md" className="opacity-20" />
+      <section className="relative py-24 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">Gallery</p>
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-4 heading-premium">
+            <h2 className="text-3xl md:text-4xl font-display font-bold mb-4 heading-premium" style={{ color: '#1B4D3E' }}>
               Glimpses of <span className="text-gradient-gold">Paradise</span>
             </h2>
             <div className="divider-gold mt-6 mb-4" />
-            <p className="text-white/70 body-refined">Explore the beauty that awaits you on our Shikara boat tours.</p>
+            <p className="text-[#333333] body-refined">Explore the beauty that awaits you on our Shikara boat tours.</p>
           </div>
 
           {/* Auto-scrolling Carousel */}
@@ -450,8 +449,8 @@ export default function HomePage() {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="left-2 bg-white/10 border-white/20 text-white hover:bg-white/20" />
-            <CarouselNext className="right-2 bg-white/10 border-white/20 text-white hover:bg-white/20" />
+            <CarouselPrevious className="left-2 bg-[#1B4D3E]/10 border-[#1B4D3E]/20 text-[#1B4D3E] hover:bg-[#1B4D3E]/20" />
+            <CarouselNext className="right-2 bg-[#1B4D3E]/10 border-[#1B4D3E]/20 text-[#1B4D3E] hover:bg-[#1B4D3E]/20" />
           </Carousel>
 
           {/* Dot indicators */}
@@ -459,7 +458,7 @@ export default function HomePage() {
             {galleryImages.slice(0, 5).map((_, index) => (
               <div
                 key={index}
-                className="w-2 h-2 rounded-full bg-white/30 transition-colors"
+                className="w-2 h-2 rounded-full bg-[#1B4D3E]/30 transition-colors"
               />
             ))}
           </div>
@@ -472,7 +471,6 @@ export default function HomePage() {
             </Button>
           </div>
         </div>
-        <WaveDivider color="background" height="md" />
       </section>
 
       {/* Testimonials with Google Reviews Badge */}
@@ -548,7 +546,7 @@ export default function HomePage() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-24 bg-secondary">
+      <section className="py-24 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">FAQ</p>
@@ -585,14 +583,12 @@ export default function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="relative py-24 bg-gradient-to-r from-primary to-emerald-light overflow-hidden">
-        {/* Water shimmer overlay */}
-        <div className="absolute inset-0 water-shimmer pointer-events-none opacity-30" />
+      <section className="relative py-24 bg-[#F8F9FA] overflow-hidden">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-6">
+          <h2 className="text-3xl md:text-4xl font-display font-bold mb-6" style={{ color: '#1B4D3E' }}>
             Ready to Explore Alleppey's Backwaters?
           </h2>
-          <p className="text-white/80 text-lg mb-8 max-w-2xl mx-auto">
+          <p className="text-[#333333] text-lg mb-8 max-w-2xl mx-auto">
             Book your Shikara boat experience today and create unforgettable memories on the serene waters of Kerala.
           </p>
           <BookingModal
@@ -606,7 +602,7 @@ export default function HomePage() {
       </section>
 
       {/* Location */}
-      <section className="py-24 bg-secondary">
+      <section className="py-24 bg-white">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>

@@ -119,8 +119,7 @@ export default function PackagesPage() {
       </section>
 
       {/* Add-ons */}
-      <section className="py-24 bg-secondary relative">
-        <div className="grain-overlay" />
+      <section className="py-24 relative" style={{ backgroundColor: '#F8F9FA' }}>
         <div className="container mx-auto px-4">
           <ScrollReveal>
             <div className="text-center max-w-2xl mx-auto mb-16">
@@ -175,13 +174,12 @@ export default function PackagesPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 bg-primary relative overflow-hidden">
-        <div className="grain-overlay" />
+      <section className="py-24 bg-white relative overflow-hidden">
         <ScrollReveal className="container mx-auto px-4 text-center relative z-10">
-          <h2 className="heading-display text-3xl md:text-4xl text-white mb-6">
+          <h2 className="heading-display text-3xl md:text-4xl mb-6" style={{ color: '#1B4D3E' }}>
             Need a Custom Package?
           </h2>
-          <p className="body-refined text-white/80 text-lg mb-8 max-w-2xl mx-auto">
+          <p className="body-refined text-[#333333] text-lg mb-8 max-w-2xl mx-auto">
             We can create personalized tours based on your preferences, group size, and schedule.
           </p>
           <BookingModal

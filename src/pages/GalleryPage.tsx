@@ -133,17 +133,16 @@ export default function GalleryPage() {
 
   return (
     <Layout>
-      {/* Hero Section - Solid Dark Background */}
-      <section className="bg-primary py-32 md:py-40 relative">
-        <div className="grain-overlay" />
+      {/* Hero Section */}
+      <section className="bg-white py-32 md:py-40 relative">
         <ScrollReveal className="container mx-auto px-4 text-center relative z-10">
-          <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">
+          <p className="font-medium tracking-widest uppercase text-sm mb-4" style={{ color: '#C5A059' }}>
             Our Gallery
           </p>
-          <h1 className="heading-display text-white mb-6">
+          <h1 className="heading-display mb-6" style={{ color: '#1B4D3E' }}>
             Alleppey Backwater Tour <span className="text-gradient-gold">Gallery</span>
           </h1>
-          <p className="body-refined text-white/70 text-lg max-w-2xl mx-auto">
+          <p className="body-refined text-[#333333] text-lg max-w-2xl mx-auto">
             Explore stunning visuals from our Kuttanadu Shikara boat tours - see why we're the best Alleppey backwater cruise.
           </p>
           <div className="divider-gold mx-auto mt-8" />
@@ -172,8 +171,7 @@ export default function GalleryPage() {
       </section>
 
       {/* Masonry Gallery Grid */}
-      <section className="py-16 relative">
-        <div className="grain-overlay" />
+      <section className="py-16 bg-white relative">
         <div className="container mx-auto px-4">
           <Masonry
             breakpointCols={breakpointColumnsObj}
@@ -263,13 +261,12 @@ export default function GalleryPage() {
       )}
 
       {/* CTA */}
-      <section className="py-24 bg-primary relative overflow-hidden">
-        <div className="grain-overlay" />
+      <section className="py-24 relative overflow-hidden" style={{ backgroundColor: '#F8F9FA' }}>
         <ScrollReveal className="container mx-auto px-4 text-center relative z-10">
-          <h2 className="heading-display text-3xl md:text-4xl text-white mb-6">
+          <h2 className="heading-display text-3xl md:text-4xl mb-6" style={{ color: '#1B4D3E' }}>
             Ready to Create Your Own Memories?
           </h2>
-          <p className="body-refined text-white/80 text-lg mb-8 max-w-2xl mx-auto">
+          <p className="body-refined text-[#333333] text-lg mb-8 max-w-2xl mx-auto">
             Book your Shikara boat tour today and experience the beauty of Alleppey firsthand.
           </p>
           <a

@@ -67,8 +67,7 @@ Message: ${formData.message}`;
       </ParallaxHero>
 
       {/* Contact Section */}
-      <section className="py-24 relative">
-        <div className="grain-overlay" />
+      <section className="py-24 bg-white relative">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16">
             {/* Contact Info */}
@@ -243,8 +242,7 @@ Message: ${formData.message}`;
       </section>
 
       {/* Map Section */}
-      <section className="py-24 bg-secondary relative">
-        <div className="grain-overlay" />
+      <section className="py-24 relative" style={{ backgroundColor: '#F8F9FA' }}>
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">

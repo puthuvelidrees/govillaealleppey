@@ -66,7 +66,7 @@ export default function AboutPage() {
       </ParallaxHero>
 
       {/* Story Section */}
-      <section className="py-24 grain-overlay">
+      <section className="py-24 bg-white">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="relative">
@@ -144,7 +144,7 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
-      <section className="py-24 bg-secondary">
+      <section className="py-24" style={{ backgroundColor: '#F8F9FA' }}>
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">Our Values</p>
@@ -209,31 +209,32 @@ export default function AboutPage() {
       </section>
 
       {/* Testimonials */}
-      <section className="py-24 bg-emerald-dark">
+      <section className="py-24" style={{ backgroundColor: '#F8F9FA' }}>
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">Guest Reviews</p>
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-white">
-              What Our <span className="text-gold">Guests Say</span>
+            <p className="font-medium tracking-widest uppercase text-sm mb-4" style={{ color: '#C5A059' }}>Guest Reviews</p>
+            <h2 className="text-3xl md:text-4xl font-display font-bold" style={{ color: '#1B4D3E' }}>
+              What Our <span style={{ color: '#C5A059' }}>Guests Say</span>
             </h2>
+            <div className="divider-gold mt-6" />
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {testimonials.map((review, index) => (
-              <Card key={index} className="p-8 bg-white/5 backdrop-blur-sm border-white/10">
+              <Card key={index} className="p-8 bg-white border shadow-lg">
                 <div className="flex gap-1 mb-4">
                   {[...Array(review.rating)].map((_, i) => (
-                    <Star key={i} size={20} className="text-gold fill-gold" />
+                    <Star key={i} size={20} className="fill-[#C5A059] text-[#C5A059]" />
                   ))}
                 </div>
-                <p className="text-white/90 leading-relaxed mb-6 italic">"{review.text}"</p>
+                <p className="text-[#333333] leading-relaxed mb-6 italic">"{review.text}"</p>
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-gold/20 flex items-center justify-center">
-                    <span className="text-gold font-semibold text-lg">{review.name.charAt(0)}</span>
+                  <div className="w-12 h-12 rounded-full bg-[#C5A059]/20 flex items-center justify-center">
+                    <span className="font-semibold text-lg" style={{ color: '#C5A059' }}>{review.name.charAt(0)}</span>
                   </div>
                   <div>
-                    <p className="font-semibold text-white">{review.name}</p>
-                    <p className="text-sm text-white/60">Google Review</p>
+                    <p className="font-semibold" style={{ color: '#1B4D3E' }}>{review.name}</p>
+                    <p className="text-sm text-[#666666]">Google Review</p>
                   </div>
                 </div>
               </Card>
