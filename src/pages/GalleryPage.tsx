@@ -1,8 +1,10 @@
 import { Layout } from "@/components/layout/Layout";
 import { useState, useEffect, useCallback } from "react";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
-import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { ImageWithSkeleton } from "@/components/ui/image-skeleton";
+import Masonry from "react-masonry-css";
+
 // Tour images
 const tourFamilyBoat = "/images/tour-family-boat.jpg";
 const tourSunsetBaby = "/images/tour-sunset-baby.jpg";
@@ -15,60 +17,101 @@ const tourEaglePoint = "/images/tour-eagle-point.jpg";
 const tourHappyGroup = "/images/tour-happy-group.jpg";
 const tourSunset = "/images/tour-sunset.jpg";
 
-const galleryImages = [
+// Image size types for masonry
+type ImageSize = "tall" | "wide" | "square";
+
+interface GalleryImage {
+  src: string;
+  alt: string;
+  category: string;
+  size: ImageSize;
+}
+
+const galleryImages: GalleryImage[] = [
   {
     src: tourFamilyBoat,
     alt: "Family enjoying foldable roof Shikara boat ride in Kuttanadu narrow canals",
     category: "Guests",
+    size: "wide",
   },
   {
     src: tourSunsetBaby,
     alt: "Sunset boat ride Alleppey backwaters with family",
     category: "Sunset",
+    size: "tall",
   },
   {
     src: tourFamilySunset,
     alt: "Family watching sunset on Alleppey backwater cruise",
     category: "Guests",
+    size: "square",
   },
   {
     src: tourBackwaters,
     alt: "Shikara vs Houseboat - foldable roof boat in narrow Kuttanadu canal",
     category: "Scenery",
+    size: "tall",
   },
   {
     src: tourShikara,
     alt: "Best Alleppey Shikara ride - scenic Kuttanadu backwaters panorama",
     category: "Scenery",
+    size: "wide",
   },
   {
     src: tourHappyGuest,
     alt: "Guest enjoying bird watching on Alleppey backwater cruise",
     category: "Guests",
+    size: "square",
   },
   {
     src: tourSunset2,
     alt: "Romantic sunset cruise on Alleppey Shikara boat",
     category: "Sunset",
+    size: "tall",
   },
   {
     src: tourEaglePoint,
     alt: "Eagle Point feeding experience during Kuttanadu boat tour",
     category: "Eagle Point",
+    size: "wide",
   },
   {
     src: tourHappyGroup,
     alt: "Happy group on best Alleppey Shikara tour",
     category: "Guests",
+    size: "square",
   },
   {
     src: tourSunset,
     alt: "Golden sunset with palm silhouettes on Alleppey backwaters",
     category: "Sunset",
+    size: "tall",
   },
 ];
 
 const categories = ["All", "Sunset", "Guests", "Scenery", "Eagle Point"];
+
+// Masonry breakpoint columns
+const breakpointColumnsObj = {
+  default: 3,
+  1024: 3,
+  768: 2,
+  640: 1,
+};
+
+// Get aspect ratio class based on size
+const getAspectRatio = (size: ImageSize) => {
+  switch (size) {
+    case "tall":
+      return "aspect-[3/4]";
+    case "wide":
+      return "aspect-[16/9]";
+    case "square":
+    default:
+      return "aspect-[4/3]";
+  }
+};
 
 export default function GalleryPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -155,35 +198,39 @@ export default function GalleryPage() {
         </div>
       </section>
 
-      {/* Gallery Grid */}
+      {/* Masonry Gallery Grid */}
       <section className="py-16 relative">
         <div className="grain-overlay" />
         <div className="container mx-auto px-4">
-          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <Masonry
+            breakpointCols={breakpointColumnsObj}
+            className="flex -ml-6 w-auto"
+            columnClassName="pl-6 bg-clip-padding"
+          >
             {filteredImages.map((image, index) => (
-              <StaggerItem key={index}>
-                <div
-                  className="group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer card-glass-premium img-hover-zoom"
-                  onClick={() => setLightboxIndex(index)}
-                >
-                  <ImageWithSkeleton
-                    src={image.src}
-                    alt={image.alt}
-                    className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
-                    containerClassName="w-full h-full"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <div className="absolute bottom-4 left-4 right-4">
-                      <span className="inline-block px-3 py-1 bg-gold text-jet-black text-xs font-medium rounded-full mb-2">
-                        {image.category}
-                      </span>
-                      <p className="body-refined text-white text-sm">{image.alt}</p>
-                    </div>
+              <div
+                key={index}
+                className={`mb-6 group relative overflow-hidden rounded-2xl cursor-pointer card-glass-premium img-hover-zoom ${getAspectRatio(image.size)}`}
+                onClick={() => setLightboxIndex(index)}
+              >
+                <ImageWithSkeleton
+                  src={image.src}
+                  alt={image.alt}
+                  className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
+                  containerClassName="w-full h-full"
+                />
+                {/* Always visible gradient and tags */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent">
+                  <div className="absolute bottom-4 left-4 right-4">
+                    <span className="inline-block px-3 py-1 bg-gold text-jet-black text-xs font-medium rounded-full mb-2">
+                      {image.category}
+                    </span>
+                    <p className="body-refined text-white text-sm line-clamp-2">{image.alt}</p>
                   </div>
                 </div>
-              </StaggerItem>
+              </div>
             ))}
-          </StaggerContainer>
+          </Masonry>
         </div>
       </section>
 
