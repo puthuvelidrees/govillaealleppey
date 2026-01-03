@@ -31,7 +31,7 @@ export function Footer() {
               className="h-16 w-auto rounded-lg"
             />
             <p className="text-gold-light/80 text-sm leading-relaxed">
-              Experience the serene beauty of Alleppey's backwaters aboard our traditional Shikara boats. A journey through Kerala's enchanting waterways.
+              Book the best Alleppey Shikara ride with our unique foldable roof boat. Explore narrow Kuttanadu canals, hidden villages, and stunning sunset cruises that large boats cannot access - Kerala's most authentic backwater tour experience.
             </p>
           </div>
 

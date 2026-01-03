@@ -57,10 +57,10 @@ export default function AboutPage() {
             About Us
           </p>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white mb-6">
-            Our <span className="text-gold">Story</span>
+            Why Choose <span className="text-gold">Shikara Over Houseboat</span>
           </h1>
           <p className="text-white/70 text-lg max-w-2xl mx-auto">
-            Sharing the magic of Alleppey's backwaters with the world, one boat ride at a time.
+            Discover why our foldable roof Shikara offers the best Alleppey backwater experience - accessing narrow Kuttanadu canals that houseboats cannot reach.
           </p>
         </div>
       </ParallaxHero>
@@ -182,14 +182,12 @@ export default function AboutPage() {
               />
             </div>
             <div className="lg:order-1">
-              <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">Why Shikara?</p>
+              <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">Shikara vs Houseboat Alleppey</p>
               <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-6">
-                The Perfect Way to <span className="text-primary">Explore Backwaters</span>
+                Access <span className="text-primary">Narrow Kuttanadu Canals</span>
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                While houseboats are popular, they're limited to main waterways. Our Shikara boats can navigate narrow
-                canals, giving you access to hidden gems and authentic village experiences that larger boats simply
-                cannot reach.
+                Unlike crowded houseboats limited to main waterways, our unique foldable roof Shikara navigates narrow canals of Kuttanadu, revealing hidden villages and unseen backwater routes that make this the best boat tour in Alleppey.
               </p>
               <ul className="space-y-4">
                 {[

@@ -106,14 +106,14 @@ export default function HomePage() {
                 <div className="grid grid-cols-2 gap-4">
                   <ParallaxImage
                     src={tourFamilyBoat}
-                    alt="Happy family on Shikara Boat"
+                    alt="Family enjoying foldable roof Shikara boat ride in Kuttanadu narrow canals"
                     className="rounded-2xl shadow-luxury w-full h-64 object-cover"
                     containerClassName="rounded-2xl"
                     speed={20}
                   />
                   <ParallaxImage
                     src={tourSunsetBaby}
-                    alt="Sunset on backwaters"
+                    alt="Sunset cruise on Alleppey backwaters with baby"
                     className="rounded-2xl shadow-luxury w-full h-64 object-cover"
                     containerClassName="rounded-2xl mt-8"
                     speed={35}
@@ -173,11 +173,11 @@ export default function HomePage() {
             <div className="text-center max-w-2xl mx-auto mb-16">
               <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">Why Choose Us</p>
               <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4 heading-premium">
-                Experience <span className="text-gradient-gold">Kuttanadu</span> with Confidence
+                Why Choose Our <span className="text-gradient-gold">Foldable Roof Shikara</span> Tours
               </h2>
               <div className="divider-gold mt-6 mb-4" />
               <p className="text-muted-foreground body-refined">
-                Trust your journey to the experts who know these waters best.
+                Best boat tours in Alleppey - access narrow canals that houseboats cannot reach.
               </p>
             </div>
           </ScrollReveal>
@@ -226,13 +226,13 @@ export default function HomePage() {
         <WaveDivider color="secondary" flip height="sm" />
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">Our Packages</p>
+            <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">Alleppey Shikara Boat Tour Packages</p>
             <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4 heading-premium">
-              Discover <span className="text-gradient-gold">Kuttanadu</span> Your Way
+              Best <span className="text-gradient-gold">Kuttanadu Boat Tour</span> Packages
             </h2>
             <div className="divider-gold mt-6 mb-4" />
             <p className="text-muted-foreground body-refined">
-              Experience Kuttanadu's hidden beauty with our unique foldable roof shikara.
+              From 2-hour Shikara rides to full-day backwater cruises with our unique foldable roof boat.
             </p>
           </div>
 
@@ -313,12 +313,16 @@ export default function HomePage() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
-            {[tourEaglePoint, tourSunset, tourBackwaters].map((img, index) => (
+            {[
+              { img: tourEaglePoint, alt: "Eagle Point feeding experience during Alleppey boat tour" },
+              { img: tourSunset, alt: "Sunset cruise on Alleppey backwaters with palm silhouettes" },
+              { img: tourBackwaters, alt: "Foldable roof Shikara in narrow Kuttanadu canal" }
+            ].map((item, index) => (
               <ParallaxSection key={index} offset={15 + index * 10}>
                 <div className="group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 hover:ring-2 hover:ring-[#B78628]/50 hover:shadow-[0_0_20px_rgba(183,134,40,0.3)]">
                   <img
-                    src={img}
-                    alt={`Tour ${index + 1}`}
+                    src={item.img}
+                    alt={item.alt}
                     className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
