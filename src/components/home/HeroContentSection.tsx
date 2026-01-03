@@ -62,15 +62,16 @@ export function HeroContentSection() {
         </motion.p>
         <motion.h1
           variants={itemVariants}
-          className="text-3xl md:text-5xl lg:text-6xl font-display font-bold leading-tight mb-6 text-foreground heading-display"
+          className="text-3xl md:text-5xl lg:text-6xl font-display font-bold leading-tight mb-6 heading-display"
+          style={{ color: '#1B4D3E' }}
         >
-          Best <span className="text-gradient-gold">Alleppey Shikara Ride</span> - Explore Hidden Canals
+          Explore Hidden Canals: The Best <span className="text-gradient-gold">Alleppey Shikara Ride</span>
         </motion.h1>
         <motion.p
           variants={itemVariants}
-          className="text-lg md:text-xl text-muted-foreground mb-8 body-refined max-w-2xl mx-auto"
+          className="text-lg md:text-xl text-muted-foreground mb-8 body-refined max-w-3xl mx-auto"
         >
-          Book the best Kuttanadu boat tour with our unique foldable roof Shikara. Explore narrow canals and unseen villages that large boats cannot reach - the most authentic Kerala backwater experience.
+          Experience the authentic Kuttanadu with our unique foldable-roof Shikara. Unlike large houseboats, we take you deep into narrow canals and unseen villages to unfold the true beauty of the backwaters.
         </motion.p>
         <motion.div
           variants={itemVariants}
