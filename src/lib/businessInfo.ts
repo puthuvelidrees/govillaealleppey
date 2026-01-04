@@ -44,7 +44,7 @@ export const BUSINESS_INFO = {
 
   // Statistics - Single source of truth for all counters
   stats: {
-    happyGuests: 2512,
+    happyGuests: 2519,
     yearsExperience: 7,
     googleRating: 5,
     uniqueRoutes: 10,
