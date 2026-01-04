@@ -355,27 +355,22 @@ export default function HomePage() {
                   </div>
                   <p className="text-muted-foreground mb-4">{pkg.description}</p>
 
-                  {/* Icon-based features */}
-                  <div className="flex flex-wrap gap-3 mb-6">
-                    <div className="flex items-center gap-1.5 text-xs text-muted-foreground bg-muted px-2 py-1 rounded-full">
-                      <Snowflake size={14} className="text-bamboo-green" />
-                      <span>AC Covered</span>
-                    </div>
-                    <div className="flex items-center gap-1.5 text-xs text-muted-foreground bg-muted px-2 py-1 rounded-full">
-                      <UtensilsCrossed size={14} className="text-bamboo-green" />
-                      <span>Welcome Drink</span>
-                    </div>
-                    <div className="flex items-center gap-1.5 text-xs text-muted-foreground bg-muted px-2 py-1 rounded-full">
-                      <Sailboat size={14} className="text-bamboo-green" />
-                      <span>Canoe Ride</span>
-                    </div>
-                  </div>
+                  {/* Icon-based features - REMOVE THIS ENTIRE BLOCK */}
+<div className="flex flex-wrap gap-3 mb-6">
+  <div className="flex items-center gap-1.5 text-xs text-muted-foreground bg-muted px-2 py-1 rounded-full">
+    <Snowflake size={14} className="text-bamboo-green" />
+    <span>AC Covered</span>
+  </div>
+  <div className="flex items-center gap-1.5 text-xs text-muted-foreground bg-muted px-2 py-1 rounded-full">
+    <UtensilsCrossed size={14} className="text-bamboo-green" />
+    <span>Welcome Drink</span>
+  </div>
+  <div className="flex items-center gap-1.5 text-xs text-muted-foreground bg-muted px-2 py-1 rounded-full">
+    <Sailboat size={14} className="text-bamboo-green" />
+    <span>Canoe Ride</span>
+  </div>
+</div>
 
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-xs text-muted-foreground">Starts from</p>
-                      <p className="text-2xl font-display font-bold text-gold">{pkg.price}</p>
-                    </div>
                     <BookingModal
                       trigger={
                         <Button variant="gold" className="font-semibold">
