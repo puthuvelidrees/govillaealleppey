@@ -355,31 +355,14 @@ export default function HomePage() {
                   </div>
                   <p className="text-muted-foreground mb-4">{pkg.description}</p>
 
-                  {/* Icon-based features - REMOVE THIS ENTIRE BLOCK */}
-<div className="flex flex-wrap gap-3 mb-6">
-  <div className="flex items-center gap-1.5 text-xs text-muted-foreground bg-muted px-2 py-1 rounded-full">
-    <Snowflake size={14} className="text-bamboo-green" />
-    <span>AC Covered</span>
-  </div>
-  <div className="flex items-center gap-1.5 text-xs text-muted-foreground bg-muted px-2 py-1 rounded-full">
-    <UtensilsCrossed size={14} className="text-bamboo-green" />
-    <span>Welcome Drink</span>
-  </div>
-  <div className="flex items-center gap-1.5 text-xs text-muted-foreground bg-muted px-2 py-1 rounded-full">
-    <Sailboat size={14} className="text-bamboo-green" />
-    <span>Canoe Ride</span>
-  </div>
-</div>
-
-                    <BookingModal
-                      trigger={
-                        <Button variant="gold" className="font-semibold">
-                          Book Now
-                        </Button>
-                      }
-                      preSelectedPackage={pkg.name}
-                    />
-                  </div>
+                  <BookingModal
+                    trigger={
+                      <Button variant="gold" className="font-semibold">
+                        Book Now
+                      </Button>
+                    }
+                    preSelectedPackage={pkg.name}
+                  />
                 </div>
               </Card>
             ))}
