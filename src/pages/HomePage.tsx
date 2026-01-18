@@ -45,17 +45,17 @@ import { ImageWithSkeleton } from "@/components/ui/image-skeleton";
 import { ParallaxSection, ParallaxImage, FloatingElement } from "@/components/ui/parallax";
 import { BUSINESS_INFO, getFullAddress } from "@/lib/businessInfo";
 
-// Import tour images
-import tourFamilyBoat from "@/assets/tour-family-boat.jpg";
-import tourSunsetBaby from "@/assets/tour-sunset-baby.jpg";
-import tourEaglePoint from "@/assets/tour-eagle-point.jpg";
-import tourSunset from "@/assets/tour-sunset.jpg";
-import tourBackwaters from "@/assets/tour-backwaters.jpg";
-import tourShikara from "@/assets/tour-shikara.jpg";
-import tourHappyGuest from "@/assets/tour-happy-guest.jpg";
-import tourSunset2 from "@/assets/tour-sunset-2.jpg";
-import tourHappyGroup from "@/assets/tour-happy-group.jpg";
-import tourFamilySunset from "@/assets/tour-family-sunset.jpg";
+// Use direct paths from public folder (not bundled, faster loading)
+const tourFamilyBoat = "/images/tour-family-boat.jpg";
+const tourSunsetBaby = "/images/tour-sunset-baby.jpg";
+const tourEaglePoint = "/images/tour-eagle-point.jpg";
+const tourSunset = "/images/tour-sunset.jpg";
+const tourBackwaters = "/images/tour-backwaters.jpg";
+const tourShikara = "/images/tour-shikara.jpg";
+const tourHappyGuest = "/images/tour-happy-guest.jpg";
+const tourSunset2 = "/images/tour-sunset-2.jpg";
+const tourHappyGroup = "/images/tour-happy-group.jpg";
+const tourFamilySunset = "/images/tour-family-sunset.jpg";
 
 const packages = homePackages;
 
@@ -163,13 +163,15 @@ export default function HomePage() {
     <Layout>
       {/* Hero Section - Video Only */}
       <section className="relative min-h-[70vh] overflow-hidden -mt-20 pt-20">
-        {/* Video Layer - Auto Loop */}
+        {/* Video Layer - Auto Loop with Poster for Fast Loading */}
         <div className="absolute inset-0 flex items-center justify-center">
           <video
             autoPlay
             muted
             playsInline
             loop
+            preload="metadata"
+            poster="/images/tour-sunset.jpg"
             className="w-full h-full object-cover md:object-contain md:max-w-[1440px] md:h-auto md:min-h-full"
             style={{
               willChange: "transform",
