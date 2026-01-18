@@ -1,9 +1,9 @@
-// Import actual tour images
-import tourShikara from "@/assets/tour-shikara.jpg";
-import tourBackwaters from "@/assets/tour-backwaters.jpg";
-import tourSunset from "@/assets/tour-sunset.jpg";
-import tourEaglePoint from "@/assets/tour-eagle-point.jpg";
-import tourHappyGroup from "@/assets/tour-happy-group.jpg";
+// Use direct paths from public folder for faster loading (WebP format)
+const tourShikara = "/images/tour-shikara.webp";
+const tourBackwaters = "/images/tour-backwaters.webp";
+const tourSunset = "/images/tour-sunset.webp";
+const tourEaglePoint = "/images/tour-eagle-point.webp";
+const tourHappyGroup = "/images/tour-happy-group.webp";
 
 export interface Package {
   id: number;
