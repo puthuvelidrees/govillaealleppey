@@ -38,11 +38,12 @@ export function LazyImage({
         src={src}
         alt={alt}
         loading="lazy"
+        decoding="async"
         onLoad={() => setIsLoaded(true)}
         onError={() => setHasError(true)}
         onClick={onClick}
         className={cn(
-          "transition-opacity duration-500",
+          "transition-opacity duration-300",
           isLoaded ? "opacity-100" : "opacity-0",
           className
         )}
