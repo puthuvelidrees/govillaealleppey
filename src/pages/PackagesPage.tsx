@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -70,9 +71,11 @@ export default function PackagesPage() {
                             : `${pkg.minGuests}-${pkg.maxGuests} guests`}
                         </span>
                       </div>
-                      <h2 className="heading-premium text-2xl md:text-3xl mb-4">
-                        {pkg.name}
-                      </h2>
+                      <Link to={`/packages/${pkg.slug}`} className="hover:text-gold transition-colors">
+                        <h2 className="heading-premium text-2xl md:text-3xl mb-4">
+                          {pkg.name}
+                        </h2>
+                      </Link>
                       <p className="body-refined text-muted-foreground mb-6">{pkg.description}</p>
                       
                       <div className="mb-8">
