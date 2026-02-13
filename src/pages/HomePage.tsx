@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -130,30 +130,6 @@ const testimonials = [
 ];
 
 export default function HomePage() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [videoReady, setVideoReady] = useState(false);
-
-  // Lazy load video when section is visible
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          video.preload = "auto";
-          video.load();
-          video.play().catch(() => {});
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    observer.observe(video);
-    return () => observer.disconnect();
-  }, []);
-
   // FAQ Schema JSON-LD for rich snippets
   useEffect(() => {
     const faqSchema = {
@@ -187,30 +163,21 @@ export default function HomePage() {
     <Layout>
       {/* Hero Section - Video Only */}
       <section className="relative min-h-[70vh] overflow-hidden -mt-20 pt-20">
-        {/* Video Layer - Lazy loaded with poster fallback */}
+        {/* Video Layer - Auto Loop with Poster for Fast Loading */}
         <div className="absolute inset-0 flex items-center justify-center">
-          {/* Poster image shown immediately */}
-          <img
-            src="/images/tour-sunset.jpg"
-            alt="GoVillage Alleppey Shikara Boat Sunset Cruise"
-            className={`absolute inset-0 w-full h-full object-cover md:object-contain md:max-w-[1440px] md:h-auto md:min-h-full transition-opacity duration-700 ${videoReady ? 'opacity-0' : 'opacity-100'}`}
-            loading="eager"
-            fetchPriority="high"
-          />
-          {/* Video loads in background */}
           <video
-            ref={videoRef}
+            autoPlay
             muted
             playsInline
             loop
-            preload="none"
-            className={`w-full h-full object-cover md:object-contain md:max-w-[1440px] md:h-auto md:min-h-full transition-opacity duration-700 ${videoReady ? 'opacity-100' : 'opacity-0'}`}
+            preload="metadata"
+            poster="/images/tour-sunset.webp"
+            className="w-full h-full object-cover md:object-contain md:max-w-[1440px] md:h-auto md:min-h-full"
             style={{
               willChange: "transform",
               backfaceVisibility: "hidden",
               WebkitBackfaceVisibility: "hidden",
             }}
-            onCanPlayThrough={() => setVideoReady(true)}
           >
             <source src="/videos/sunset_cruise_Govillage_Alleppey_Shikara_boat.mp4" type="video/mp4" />
           </video>
