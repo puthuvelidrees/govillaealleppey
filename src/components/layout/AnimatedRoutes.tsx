@@ -4,6 +4,7 @@ import { PageTransition } from "./PageTransition";
 import HomePage from "@/pages/HomePage";
 import GalleryPage from "@/pages/GalleryPage";
 import PackagesPage from "@/pages/PackagesPage";
+import PackageDetailPage from "@/pages/PackageDetailPage";
 import AboutPage from "@/pages/AboutPage";
 import ContactPage from "@/pages/ContactPage";
 import NotFound from "@/pages/NotFound";
@@ -35,6 +36,14 @@ export function AnimatedRoutes() {
           element={
             <PageTransition>
               <PackagesPage />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/packages/:slug"
+          element={
+            <PageTransition>
+              <PackageDetailPage />
             </PageTransition>
           }
         />
