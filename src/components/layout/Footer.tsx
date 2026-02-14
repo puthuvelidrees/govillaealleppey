@@ -44,6 +44,7 @@ export function Footer() {
                 { name: "Tour Packages", path: "/packages" },
                 { name: "Gallery", path: "/gallery" },
                 { name: "About Us", path: "/about" },
+                { name: "Blog", path: "/blog" },
                 { name: "Contact", path: "/contact" },
               ].map((link) => (
                 <li key={link.path}>

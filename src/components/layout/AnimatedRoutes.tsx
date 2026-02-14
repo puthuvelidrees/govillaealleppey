@@ -8,6 +8,8 @@ import PackageDetailPage from "@/pages/PackageDetailPage";
 import AboutPage from "@/pages/AboutPage";
 import ContactPage from "@/pages/ContactPage";
 import NotFound from "@/pages/NotFound";
+import BlogPage from "@/pages/BlogPage";
+import BlogPostPage from "@/pages/BlogPostPage";
 
 export function AnimatedRoutes() {
   const location = useLocation();
@@ -60,6 +62,22 @@ export function AnimatedRoutes() {
           element={
             <PageTransition>
               <ContactPage />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/blog"
+          element={
+            <PageTransition>
+              <BlogPage />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/blog/:slug"
+          element={
+            <PageTransition>
+              <BlogPostPage />
             </PageTransition>
           }
         />
