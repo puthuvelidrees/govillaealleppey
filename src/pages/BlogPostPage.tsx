@@ -1,0 +1,237 @@
+import { useParams, Link, Navigate } from "react-router-dom";
+import { useEffect } from "react";
+import { Layout } from "@/components/layout/Layout";
+import { blogPosts } from "@/data/blogPosts";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import { ImageWithSkeleton } from "@/components/ui/image-skeleton";
+import { Calendar, Clock, ArrowLeft, ArrowRight, Tag } from "lucide-react";
+import { BUSINESS_INFO } from "@/lib/businessInfo";
+
+export default function BlogPostPage() {
+  const { slug } = useParams<{ slug: string }>();
+  const post = blogPosts.find((p) => p.slug === slug);
+
+  useEffect(() => {
+    if (!post) return;
+
+    document.title = post.metaTitle;
+
+    const setMeta = (name: string, content: string, attr = "name") => {
+      let el = document.querySelector(`meta[${attr}="${name}"]`);
+      if (!el) {
+        el = document.createElement("meta");
+        el.setAttribute(attr, name);
+        document.head.appendChild(el);
+      }
+      el.setAttribute("content", content);
+    };
+
+    setMeta("description", post.metaDescription);
+    setMeta("og:title", post.metaTitle, "property");
+    setMeta("og:description", post.metaDescription, "property");
+    setMeta("og:type", "article", "property");
+    setMeta("og:url", `https://govillagealleppey.com/blog/${post.slug}`, "property");
+    setMeta("og:image", `https://govillagealleppey.com${post.image}`, "property");
+    setMeta("article:published_time", post.date, "property");
+    setMeta("article:author", post.author, "property");
+
+    // JSON-LD Article schema
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: post.title,
+      description: post.metaDescription,
+      image: `https://govillagealleppey.com${post.image}`,
+      datePublished: post.date,
+      author: {
+        "@type": "Organization",
+        name: BUSINESS_INFO.name,
+        url: "https://govillagealleppey.com",
+      },
+      publisher: {
+        "@type": "Organization",
+        name: BUSINESS_INFO.name,
+        logo: {
+          "@type": "ImageObject",
+          url: "https://govillagealleppey.com/favicon.jpeg",
+        },
+      },
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": `https://govillagealleppey.com/blog/${post.slug}`,
+      },
+    };
+
+    let scriptEl = document.querySelector("script[data-blog-jsonld]");
+    if (!scriptEl) {
+      scriptEl = document.createElement("script");
+      scriptEl.setAttribute("type", "application/ld+json");
+      scriptEl.setAttribute("data-blog-jsonld", "true");
+      document.head.appendChild(scriptEl);
+    }
+    scriptEl.textContent = JSON.stringify(jsonLd);
+
+    return () => {
+      document.title = "GoVillage Alleppey - Best Shikara Boat Tours";
+      scriptEl?.remove();
+    };
+  }, [post]);
+
+  if (!post) {
+    return <Navigate to="/blog" replace />;
+  }
+
+  const currentIndex = blogPosts.findIndex((p) => p.id === post.id);
+  const prevPost = currentIndex > 0 ? blogPosts[currentIndex - 1] : null;
+  const nextPost = currentIndex < blogPosts.length - 1 ? blogPosts[currentIndex + 1] : null;
+
+  const renderContent = (block: string) => {
+    const lines = block.split("\n");
+    return lines.map((line, i) => {
+      if (line.startsWith("## ")) {
+        return (
+          <h2 key={i} className="heading-premium text-2xl md:text-3xl mt-10 mb-4">
+            {line.replace("## ", "")}
+          </h2>
+        );
+      }
+      if (line.startsWith("### ")) {
+        return (
+          <h3 key={i} className="heading-premium text-xl mt-8 mb-3">
+            {line.replace("### ", "")}
+          </h3>
+        );
+      }
+      if (line.startsWith("- ")) {
+        return (
+          <li key={i} className="text-muted-foreground body-refined ml-4 list-disc">
+            {line.replace("- ", "")}
+          </li>
+        );
+      }
+      if (line.startsWith("| ")) {
+        return null; // Skip table rows for simplicity
+      }
+      if (line.trim() === "") return null;
+      return (
+        <p key={i} className="text-muted-foreground body-refined text-lg leading-relaxed mb-4">
+          {line.replace(/\*\*(.*?)\*\*/g, (_m, t) => t)}
+        </p>
+      );
+    });
+  };
+
+  return (
+    <Layout>
+      {/* Hero Image */}
+      <div className="relative w-full h-[40vh] md:h-[50vh]">
+        <ImageWithSkeleton
+          src={post.image}
+          alt={post.title}
+          className="w-full h-full object-cover"
+          containerClassName="w-full h-full"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
+      </div>
+
+      {/* Breadcrumb */}
+      <div className="container mx-auto px-4 py-4">
+        <nav className="flex items-center gap-2 text-sm text-muted-foreground">
+          <Link to="/" className="hover:text-primary transition-colors">Home</Link>
+          <span>/</span>
+          <Link to="/blog" className="hover:text-primary transition-colors">Blog</Link>
+          <span>/</span>
+          <span className="text-foreground line-clamp-1">{post.title}</span>
+        </nav>
+      </div>
+
+      {/* Article Content */}
+      <article className="py-8 lg:py-16">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto">
+            <ScrollReveal>
+              <div className="mb-8">
+                <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mb-4">
+                  <span className="bg-gold/10 text-gold px-3 py-1 rounded-full text-xs font-semibold">
+                    {post.category}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Calendar size={14} />
+                    {new Date(post.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Clock size={14} />
+                    {post.readTime}
+                  </span>
+                </div>
+                <h1 className="heading-display text-3xl md:text-4xl lg:text-5xl mb-6">
+                  {post.title}
+                </h1>
+                <div className="divider-gold-left mb-8" />
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal>
+              <div className="prose-content">
+                {post.content.map((block, i) => (
+                  <div key={i}>{renderContent(block)}</div>
+                ))}
+              </div>
+            </ScrollReveal>
+
+            {/* Tags */}
+            <ScrollReveal>
+              <div className="mt-12 pt-8 border-t border-border">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Tag size={16} className="text-muted-foreground" />
+                  {post.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="bg-card text-muted-foreground px-3 py-1 rounded-full text-xs border border-border"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </ScrollReveal>
+
+            {/* Prev/Next Navigation */}
+            <div className="mt-12 pt-8 border-t border-border grid grid-cols-2 gap-4">
+              {prevPost ? (
+                <Link
+                  to={`/blog/${prevPost.slug}`}
+                  className="group flex flex-col items-start p-4 rounded-xl hover:bg-card transition-colors"
+                >
+                  <span className="text-xs text-muted-foreground flex items-center gap-1 mb-2">
+                    <ArrowLeft size={12} /> Previous
+                  </span>
+                  <span className="text-sm font-medium group-hover:text-gold transition-colors line-clamp-2">
+                    {prevPost.title}
+                  </span>
+                </Link>
+              ) : (
+                <div />
+              )}
+              {nextPost ? (
+                <Link
+                  to={`/blog/${nextPost.slug}`}
+                  className="group flex flex-col items-end text-right p-4 rounded-xl hover:bg-card transition-colors"
+                >
+                  <span className="text-xs text-muted-foreground flex items-center gap-1 mb-2">
+                    Next <ArrowRight size={12} />
+                  </span>
+                  <span className="text-sm font-medium group-hover:text-gold transition-colors line-clamp-2">
+                    {nextPost.title}
+                  </span>
+                </Link>
+              ) : (
+                <div />
+              )}
+            </div>
+          </div>
+        </div>
+      </article>
+    </Layout>
+  );
+}
