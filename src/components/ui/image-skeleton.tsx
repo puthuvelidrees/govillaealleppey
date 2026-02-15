@@ -51,7 +51,7 @@ export function ImageWithSkeleton({
         onError={() => setHasError(true)}
         onClick={onClick}
         className={cn(
-          "transition-all duration-700 ease-out",
+          "transition-all duration-700 ease-out block",
           isLoaded ? "opacity-100 scale-100" : "opacity-0 scale-105",
           className
         )}
