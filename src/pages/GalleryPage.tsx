@@ -5,17 +5,17 @@ import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { ImageWithSkeleton } from "@/components/ui/image-skeleton";
 import Masonry from "react-masonry-css";
 
-// Tour images
-const tourFamilyBoat = "/images/tour-family-boat.jpg";
-const tourSunsetBaby = "/images/tour-sunset-baby.jpg";
-const tourFamilySunset = "/images/tour-family-sunset.jpg";
-const tourBackwaters = "/images/tour-backwaters.jpg";
-const tourShikara = "/images/tour-shikara.jpg";
-const tourHappyGuest = "/images/tour-happy-guest.jpg";
-const tourSunset2 = "/images/tour-sunset-2.jpg";
-const tourEaglePoint = "/images/tour-eagle-point.jpg";
-const tourHappyGroup = "/images/tour-happy-group.jpg";
-const tourSunset = "/images/tour-sunset.jpg";
+// Tour images (WebP format for faster loading)
+const tourFamilyBoat = "/images/tour-family-boat.webp";
+const tourSunsetBaby = "/images/tour-sunset-baby.webp";
+const tourFamilySunset = "/images/tour-family-sunset.webp";
+const tourBackwaters = "/images/tour-backwaters.webp";
+const tourShikara = "/images/tour-shikara.webp";
+const tourHappyGuest = "/images/tour-happy-guest.webp";
+const tourSunset2 = "/images/tour-sunset-2.webp";
+const tourEaglePoint = "/images/tour-eagle-point.webp";
+const tourHappyGroup = "/images/tour-happy-group.webp";
+const tourSunset = "/images/tour-sunset.webp";
 
 interface GalleryImage {
   src: string;

@@ -1,9 +1,9 @@
-// Use direct paths from public folder
-const tourShikara = "/images/tour-shikara.jpg";
-const tourBackwaters = "/images/tour-backwaters.jpg";
-const tourSunset = "/images/tour-sunset.jpg";
-const tourEaglePoint = "/images/tour-eagle-point.jpg";
-const tourHappyGroup = "/images/tour-happy-group.jpg";
+// Use direct paths from public folder (WebP format for faster loading)
+const tourShikara = "/images/tour-shikara.webp";
+const tourBackwaters = "/images/tour-backwaters.webp";
+const tourSunset = "/images/tour-sunset.webp";
+const tourEaglePoint = "/images/tour-eagle-point.webp";
+const tourHappyGroup = "/images/tour-happy-group.webp";
 
 export interface Package {
   id: number;
