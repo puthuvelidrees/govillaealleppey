@@ -2,8 +2,6 @@ import { Layout } from "@/components/layout/Layout";
 import { useState, useEffect, useCallback } from "react";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import { ImageWithSkeleton } from "@/components/ui/image-skeleton";
-import Masonry from "react-masonry-css";
 
 // Tour images (WebP format for faster loading)
 const tourFamilyBoat = "/images/tour-family-boat.webp";
@@ -78,13 +76,6 @@ const galleryImages: GalleryImage[] = [
 
 const categories = ["All", "Sunset", "Guests", "Scenery", "Eagle Point"];
 
-// Masonry breakpoint columns
-const breakpointColumnsObj = {
-  default: 3,
-  1024: 3,
-  768: 2,
-  640: 1,
-};
 
 export default function GalleryPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -170,27 +161,20 @@ export default function GalleryPage() {
         </div>
       </section>
 
-      {/* Masonry Gallery Grid */}
       <section className="py-16 bg-white relative">
         <div className="container mx-auto px-4">
-          <Masonry
-            breakpointCols={breakpointColumnsObj}
-            className="flex -ml-6 w-auto"
-            columnClassName="pl-6 bg-clip-padding"
-          >
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredImages.map((image, index) => (
               <div
-                key={index}
-                className="mb-6 group relative overflow-hidden rounded-2xl cursor-pointer card-glass-premium img-hover-zoom"
+                key={`${image.src}-${index}`}
+                className="group relative overflow-hidden rounded-2xl cursor-pointer"
                 onClick={() => setLightboxIndex(index)}
               >
-                <ImageWithSkeleton
+                <img
                   src={image.src}
                   alt={image.alt}
-                  className="w-full h-auto object-contain transition-transform duration-500 ease-in-out group-hover:scale-110"
-                  containerClassName="w-full"
+                  className="w-full aspect-[4/3] object-cover block transition-transform duration-500 ease-in-out group-hover:scale-110"
                 />
-                {/* Always visible gradient and tags */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent">
                   <div className="absolute bottom-4 left-4 right-4">
                     <span className="inline-block px-3 py-1 bg-gold text-jet-black text-xs font-medium rounded-full mb-2">
@@ -201,7 +185,7 @@ export default function GalleryPage() {
                 </div>
               </div>
             ))}
-          </Masonry>
+          </div>
         </div>
       </section>
 
