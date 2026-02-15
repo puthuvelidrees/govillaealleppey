@@ -45,17 +45,17 @@ import { ImageWithSkeleton } from "@/components/ui/image-skeleton";
 import { ParallaxSection, ParallaxImage, FloatingElement } from "@/components/ui/parallax";
 import { BUSINESS_INFO, getFullAddress } from "@/lib/businessInfo";
 
-// Use direct paths from public folder (WebP format for faster loading)
-const tourFamilyBoat = "/images/tour-family-boat.webp";
-const tourSunsetBaby = "/images/tour-sunset-baby.webp";
-const tourEaglePoint = "/images/tour-eagle-point.webp";
-const tourSunset = "/images/tour-sunset.webp";
-const tourBackwaters = "/images/tour-backwaters.webp";
-const tourShikara = "/images/tour-shikara.webp";
-const tourHappyGuest = "/images/tour-happy-guest.webp";
-const tourSunset2 = "/images/tour-sunset-2.webp";
-const tourHappyGroup = "/images/tour-happy-group.webp";
-const tourFamilySunset = "/images/tour-family-sunset.webp";
+// Use direct paths from public folder
+const tourFamilyBoat = "/images/tour-family-boat.jpg";
+const tourSunsetBaby = "/images/tour-sunset-baby.jpg";
+const tourEaglePoint = "/images/tour-eagle-point.jpg";
+const tourSunset = "/images/tour-sunset.jpg";
+const tourBackwaters = "/images/tour-backwaters.jpg";
+const tourShikara = "/images/tour-shikara.jpg";
+const tourHappyGuest = "/images/tour-happy-guest.jpg";
+const tourSunset2 = "/images/tour-sunset-2.jpg";
+const tourHappyGroup = "/images/tour-happy-group.jpg";
+const tourFamilySunset = "/images/tour-family-sunset.jpg";
 
 const packages = homePackages;
 
@@ -171,7 +171,7 @@ export default function HomePage() {
             playsInline
             loop
             preload="metadata"
-            poster="/images/tour-sunset.webp"
+            poster="/images/tour-sunset.jpg"
             className="w-full h-full object-cover md:object-contain md:max-w-[1440px] md:h-auto md:min-h-full"
             style={{
               willChange: "transform",
