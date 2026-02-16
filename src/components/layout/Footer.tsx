@@ -28,6 +28,8 @@ export function Footer() {
             <img
               src={logo}
               alt="GoVillage Alleppey"
+              width={64}
+              height={64}
               className="h-16 w-auto rounded-lg"
             />
             <p className="text-gold-light/80 text-sm leading-relaxed">
