@@ -52,6 +52,8 @@ export function Navbar() {
             <img
               src={logo}
               alt="GoVillage Alleppey"
+              width={56}
+              height={56}
               className="h-14 w-auto rounded-lg"
             />
           </Link>
