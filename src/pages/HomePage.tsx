@@ -172,6 +172,8 @@ export default function HomePage() {
             loop
             preload="metadata"
             poster="/images/tour-sunset.webp"
+            // @ts-ignore
+            fetchpriority="high"
             className="w-full h-full object-cover md:object-contain md:max-w-[1440px] md:h-auto md:min-h-full"
             style={{
               willChange: "transform",
