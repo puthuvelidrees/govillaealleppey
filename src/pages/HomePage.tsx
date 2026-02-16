@@ -414,6 +414,11 @@ export default function HomePage() {
                     <img
                       src={item.img}
                       alt={item.alt}
+                      loading="lazy"
+                      decoding="async"
+                      width={864}
+                      height={649}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
                     />
                     {/* Always visible category tag */}
