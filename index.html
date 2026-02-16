@@ -41,13 +41,18 @@
     <meta name="geo.position" content="9.4815;76.3371" />
     <meta name="ICBM" content="9.4815, 76.3371" />
     
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RK53G16MS2"></script>
+    <!-- Google Analytics (deferred) -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-RK53G16MS2');
+      window.addEventListener('load', function() {
+        var s = document.createElement('script');
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-RK53G16MS2';
+        s.async = true;
+        document.head.appendChild(s);
+      });
     </script>
 
     <!-- Preload LCP image (hero video poster) -->
