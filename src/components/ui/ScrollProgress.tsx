@@ -6,10 +6,17 @@ export function ScrollProgress() {
   const scaleX = useSpring(scrollProgress, { stiffness: 100, damping: 30 });
 
   useEffect(() => {
+    let ticking = false;
     const handleScroll = () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = totalHeight > 0 ? window.scrollY / totalHeight : 0;
-      setScrollProgress(progress);
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(() => {
+          const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const progress = totalHeight > 0 ? window.scrollY / totalHeight : 0;
+          setScrollProgress(progress);
+          ticking = false;
+        });
+      }
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
