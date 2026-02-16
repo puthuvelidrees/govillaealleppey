@@ -2,8 +2,7 @@ import { lazy, Suspense } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import { PageTransition } from "./PageTransition";
-
-const HomePage = lazy(() => import("@/pages/HomePage"));
+import HomePage from "@/pages/HomePage";
 const GalleryPage = lazy(() => import("@/pages/GalleryPage"));
 const PackagesPage = lazy(() => import("@/pages/PackagesPage"));
 const PackageDetailPage = lazy(() => import("@/pages/PackageDetailPage"));

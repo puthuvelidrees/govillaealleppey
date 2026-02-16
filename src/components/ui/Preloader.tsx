@@ -14,12 +14,12 @@ export function Preloader({ onComplete }: PreloaderProps) {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
-          setTimeout(onComplete, 100);
+          setTimeout(onComplete, 50);
           return 100;
         }
-        return prev + 5; // Faster progress (5% instead of 2%)
+        return prev + 10; // Fast progress
       });
-    }, 15); // Faster interval (15ms instead of 30ms)
+    }, 10); // Fast interval
 
     return () => clearInterval(interval);
   }, [onComplete]);
