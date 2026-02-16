@@ -12,15 +12,12 @@ const queryClient = new QueryClient();
 const App = () => {
   const [loading, setLoading] = useState(true);
 
-  if (loading) {
-    return <Preloader onComplete={() => setLoading(false)} />;
-  }
-
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
         <Sonner />
+        {loading && <Preloader onComplete={() => setLoading(false)} />}
         <BrowserRouter>
           <AnimatedRoutes />
         </BrowserRouter>
