@@ -184,6 +184,8 @@ export const ParallaxImage = forwardRef<HTMLDivElement, ParallaxImageProps>(
             src={src} 
             alt={alt} 
             className={imgClasses}
+            loading="lazy"
+            decoding="async"
             onLoad={handleLoad}
             onError={handleError}
           />
@@ -208,6 +210,8 @@ export const ParallaxImage = forwardRef<HTMLDivElement, ParallaxImageProps>(
           alt={alt}
           className={imgClasses}
           style={{ y }}
+          loading="lazy"
+          decoding="async"
           onLoad={handleLoad}
           onError={handleError}
         />
