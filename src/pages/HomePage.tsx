@@ -161,10 +161,10 @@ export default function HomePage() {
 
   return (
     <Layout>
-      {/* Hero Section - Video Only */}
-      <section className="relative min-h-[70vh] overflow-hidden -mt-20 pt-20">
-        {/* Video Layer - Auto Loop with Poster for Fast Loading */}
-        <div className="absolute inset-0 flex items-center justify-center">
+      {/* Hero Section - Video Only. Container matches 16:9 video aspect so the
+          poster image renders without cover-zoom cropping during initial load. */}
+      <section className="relative overflow-hidden -mt-20 bg-secondary">
+        <div className="relative w-full aspect-video max-h-[85vh] mx-auto md:max-w-[1440px]">
           <video
             autoPlay
             muted
@@ -174,7 +174,7 @@ export default function HomePage() {
             poster="/images/tour-sunset.webp"
             // @ts-ignore
             fetchpriority="high"
-            className="w-full h-full object-cover md:object-contain md:max-w-[1440px] md:h-auto md:min-h-full"
+            className="absolute inset-0 w-full h-full object-cover"
             style={{
               willChange: "transform",
               backfaceVisibility: "hidden",
@@ -183,13 +183,13 @@ export default function HomePage() {
           >
             <source src="/videos/sunset_cruise_Govillage_Alleppey_Shikara_boat.mp4" type="video/mp4" />
           </video>
+
+          {/* Dark gradient at top for navbar contrast */}
+          <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-foreground/75 via-foreground/30 to-transparent pointer-events-none" />
+
+          {/* Light gradient for smooth transition into next section */}
+          <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-secondary to-transparent pointer-events-none" />
         </div>
-
-        {/* Dark gradient at top for navbar contrast */}
-        <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-foreground/75 via-foreground/30 to-transparent pointer-events-none" />
-
-        {/* Light gradient for smooth transition - reduced height */}
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-secondary to-transparent" />
       </section>
 
       {/* Hero Content Section with Scroll Animation */}
@@ -203,7 +203,7 @@ export default function HomePage() {
       </section>
 
       {/* About Preview */}
-      <section className="relative py-24 bg-white">
+      <section className="relative pt-10 pb-24 bg-white">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <ScrollReveal animation="slideLeft">
@@ -275,7 +275,7 @@ export default function HomePage() {
       <section className="py-24 bg-white">
         <div className="container mx-auto px-4">
           <ScrollReveal>
-            <div className="text-center max-w-2xl mx-auto mb-16">
+            <div className="text-center max-w-2xl mx-auto mb-8">
               <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">Why Choose Us</p>
               <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4 heading-premium">
                 Why Choose Our <span className="text-gradient-gold">Foldable Roof Shikara</span> Tours
