@@ -45,7 +45,7 @@ export const packages: Package[] = [
     minGuests: 1,
     maxGuests: 7,
     metaTitle: "2-Hour Shikara Ride in Alleppey | GoVillage Alleppey",
-    metaDescription: "Book a 2-hour Shikara boat ride in Alleppey backwaters. Explore Kuttanadu narrow canals with our foldable roof Shikara. ₹1,500 per boat for up to 7 guests.",
+    metaDescription: "Book a 2-hour Shikara boat ride in Alleppey backwaters. Explore Kuttanadu narrow canals with our foldable roof Shikara. ₹2,000 (₹1,000 per hour) for up to 7 guests.",
   },
   {
     id: 2,
@@ -69,7 +69,7 @@ export const packages: Package[] = [
     minGuests: 1,
     maxGuests: 7,
     metaTitle: "Kuttanadu Village Backwater Tour | 4 Hours | GoVillage Alleppey",
-    metaDescription: "Explore hidden Kuttanadu villages on a 4-hour backwater tour in Alleppey. Visit narrow canals, see coir-making, and experience authentic Kerala life. ₹2,500 per boat.",
+    metaDescription: "Explore hidden Kuttanadu villages on a 4-hour backwater tour in Alleppey. Visit narrow canals, see coir-making, and experience authentic Kerala life. ₹4,000 (₹1,000 per hour).",
   },
   {
     id: 3,
@@ -92,7 +92,7 @@ export const packages: Package[] = [
     minGuests: 2,
     maxGuests: 7,
     metaTitle: "Sunset Boat Ride in Alleppey Backwaters | GoVillage Alleppey",
-    metaDescription: "Experience a magical sunset boat ride on Alleppey backwaters. Golden hour photography, light snacks included. ₹600 per person, minimum 2 guests.",
+    metaDescription: "Experience a magical sunset boat ride on Alleppey backwaters. Golden hour photography, light snacks included. ₹1,500 (₹1,000 per hour), minimum 2 guests.",
   },
   {
     id: 4,
@@ -117,7 +117,7 @@ export const packages: Package[] = [
     minGuests: 1,
     maxGuests: 7,
     metaTitle: "Full Day Alleppey Backwater Cruise | 8 Hours | GoVillage Alleppey",
-    metaDescription: "Book a full-day 8-hour backwater cruise in Alleppey with Kerala lunch. Explore Kuttanadu villages, bird watching, sunset views. ₹4,500 per boat for up to 7 guests.",
+    metaDescription: "Book a full-day 8-hour backwater cruise in Alleppey with Kerala lunch. Explore Kuttanadu villages, bird watching, sunset views. ₹8,000 (₹1,000 per hour) for up to 7 guests.",
   },
   {
     id: 5,
@@ -141,7 +141,7 @@ export const packages: Package[] = [
     minGuests: 1,
     maxGuests: 7,
     metaTitle: "Sunrise Photography Tour Alleppey | 3 Hours | GoVillage Alleppey",
-    metaDescription: "Capture stunning sunrise photos on Alleppey backwaters. 3-hour early morning photography tour through Kuttanadu canals. ₹2,200 per boat for up to 7 guests.",
+    metaDescription: "Capture stunning sunrise photos on Alleppey backwaters. 3-hour early morning photography tour through Kuttanadu canals. ₹3,000 (₹1,000 per hour) for up to 7 guests.",
   },
 ];
 
