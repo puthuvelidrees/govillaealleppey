@@ -386,14 +386,13 @@ Please confirm availability!`;
               </SelectTrigger>
               <SelectContent>
                 {packages.map((pkg) => {
-                  const isSunsetCruise = pkg.name === "Sunset Cruise";
                   const recommendedSlot = packageTimeSlots[pkg.name]?.[0];
                   const slotInfo = timeSlots.find(s => s.value === recommendedSlot);
                   return (
                     <SelectItem key={pkg.id} value={pkg.name} className="py-2">
                       <div className="flex flex-col">
                         <span>
-                          {pkg.name} - {isSunsetCruise ? "₹600/person" : pkg.price}
+                          {pkg.name} - {pkg.price} ({pkg.priceNote})
                         </span>
                         {slotInfo && (
                           <span className="text-xs text-muted-foreground">
