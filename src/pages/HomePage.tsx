@@ -337,7 +337,7 @@ export default function HomePage() {
             </h2>
             <div className="divider-gold mt-6 mb-4" />
             <p className="text-muted-foreground body-refined">
-              From 2-hour Shikara rides to full-day backwater cruises with our unique foldable roof boat.
+              From 1-hour Shikara rides to 3-hour backwater tours with our unique foldable roof boat.
             </p>
           </div>
 

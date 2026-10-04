@@ -30,20 +30,20 @@ import { packages } from "@/data/packages";
 
 // Time slots with their associated packages
 const timeSlots = [
-  { value: "morning", label: "☀️ Morning (6:00 AM - 9:00 AM)", suggestedPackage: "Sunrise Tour", bestFor: "Sunrise Tour" },
+  { value: "morning", label: "☀️ Morning (6:00 AM - 9:00 AM)", suggestedPackage: "Sunrise Photography Tour Alleppey", bestFor: "Sunrise Photography Tour" },
   { value: "mid-morning", label: "🌤️ Mid-Morning (9:00 AM - 12:00 PM)", suggestedPackage: null, bestFor: "Shikara, Village Tour" },
-  { value: "afternoon", label: "☀️ Afternoon (12:00 PM - 3:00 PM)", suggestedPackage: null, bestFor: "Shikara, Full Day" },
-  { value: "sunset", label: "🌅 Sunset (5:00 PM - 6:30 PM)", suggestedPackage: "Sunset Cruise", bestFor: "Sunset Cruise" },
+  { value: "afternoon", label: "☀️ Afternoon (12:00 PM - 3:00 PM)", suggestedPackage: null, bestFor: "Shikara, Village Tour" },
+  { value: "sunset", label: "🌅 Sunset (5:00 PM - 6:30 PM)", suggestedPackage: "Sunset Boat Ride Alleppey", bestFor: "Sunset Boat Ride" },
   { value: "custom", label: "⏰ Custom", suggestedPackage: null, bestFor: null },
 ];
 
 // Package to recommended time slots mapping
 const packageTimeSlots: Record<string, string[]> = {
-  "2-Hour Shikara Experience": ["morning", "mid-morning", "afternoon", "custom"],
-  "Half Day Village Tour": ["morning", "mid-morning", "custom"],
-  "Sunset Cruise": ["sunset"],
-  "Full Day Backwater Adventure": ["morning", "custom"],
-  "Sunrise Tour": ["morning"],
+  "1-Hour Alleppey Shikara Ride": ["morning", "mid-morning", "afternoon", "custom"],
+  "2-Hour Alleppey Shikara Ride": ["morning", "mid-morning", "afternoon", "custom"],
+  "Kuttanadu Village Backwater Tour": ["morning", "mid-morning", "afternoon", "custom"],
+  "Sunset Boat Ride Alleppey": ["sunset"],
+  "Sunrise Photography Tour Alleppey": ["morning"],
 };
 
 interface BookingModalProps {
@@ -101,21 +101,14 @@ export function BookingModal({ trigger, preSelectedPackage }: BookingModalProps)
   const packageDetails = packages.find((pkg) => pkg.name === selectedPackage);
   const minGuests = packageDetails?.minGuests || 1;
   const maxGuests = packageDetails?.maxGuests || 7;
-  const isPerPerson = selectedPackage === "Sunset Cruise";
-
-  // Calculate total price
+  // Calculate total price (flat per-boat rate for all packages)
   const calculateTotalPrice = () => {
     if (!packageDetails || !guests) return null;
-    const numGuests = parseInt(guests) || minGuests;
-    
-    if (isPerPerson) {
-      return { unitPrice: 600, total: 600 * numGuests, type: "per person" };
-    } else {
-      // Extract numeric price from string like "₹1,500"
-      const priceMatch = packageDetails.price.match(/[\d,]+/);
-      const price = priceMatch ? parseInt(priceMatch[0].replace(/,/g, "")) : 0;
-      return { unitPrice: price, total: price, type: "per boat" };
-    }
+
+    // Extract numeric price from string like "₹1,500"
+    const priceMatch = packageDetails.price.match(/[\d,]+/);
+    const price = priceMatch ? parseInt(priceMatch[0].replace(/,/g, "")) : 0;
+    return { unitPrice: price, total: price, type: "per boat" };
   };
 
   const priceInfo = calculateTotalPrice();
@@ -444,15 +437,9 @@ Please confirm availability!`;
                 </span>
               </div>
               <div className="space-y-1">
-                {isPerPerson ? (
-                  <p className="text-sm text-foreground">
-                    ₹{priceInfo.unitPrice.toLocaleString()}/person × {guests} guests
-                  </p>
-                ) : (
-                  <p className="text-sm text-foreground">
-                    ₹{priceInfo.unitPrice.toLocaleString()} per boat (up to {maxGuests} guests)
-                  </p>
-                )}
+                <p className="text-sm text-foreground">
+                  ₹{priceInfo.unitPrice.toLocaleString()} per boat (up to {maxGuests} guests)
+                </p>
                 <div className="flex items-center justify-between pt-2 border-t border-primary/10">
                   <span className="text-sm font-medium">Total:</span>
                   <span className="text-lg font-bold text-primary">
@@ -460,11 +447,6 @@ Please confirm availability!`;
                   </span>
                 </div>
               </div>
-              {isPerPerson && (
-                <p className="text-xs text-muted-foreground mt-2">
-                  ⚠️ Minimum 2 guests required
-                </p>
-              )}
             </div>
           )}
 

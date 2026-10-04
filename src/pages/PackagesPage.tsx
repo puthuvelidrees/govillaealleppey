@@ -27,7 +27,7 @@ export default function PackagesPage() {
             Best <span className="text-gradient-gold">Kuttanadu Backwater Cruises</span>
           </h1>
           <p className="body-refined text-white/80 text-lg max-w-2xl mx-auto">
-            From 2-hour Alleppey Shikara rides to full-day backwater adventures with our unique foldable roof boat.
+            From 1-hour Alleppey Shikara rides to 3-hour backwater tours with our unique foldable roof boat.
           </p>
           <div className="divider-gold mx-auto mt-8" />
         </ScrollReveal>
