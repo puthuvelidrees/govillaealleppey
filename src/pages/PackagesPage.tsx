@@ -2,8 +2,9 @@ import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Clock, Users, Check, Star, Utensils, Camera, Anchor } from "lucide-react";
+import { Clock, Users, Check, Star, Utensils, Camera } from "lucide-react";
 import { BookingModal } from "@/components/BookingModal";
+import { PackageAdvisor } from "@/components/packages/PackageAdvisor";
 import { packages } from "@/data/packages";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 import { ImageWithSkeleton } from "@/components/ui/image-skeleton";
@@ -32,6 +33,7 @@ export default function PackagesPage() {
           <div className="divider-gold mx-auto mt-8" />
         </ScrollReveal>
       </ParallaxHero>
+      <PackageAdvisor />
       {/* Packages Grid */}
       <section className="py-24">
         <div className="container mx-auto px-4">
@@ -136,7 +138,7 @@ export default function PackagesPage() {
             </div>
           </ScrollReveal>
 
-          <StaggerContainer className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+          <StaggerContainer className="grid gap-8 md:grid-cols-2 max-w-3xl mx-auto">
             {[
               {
                 icon: Utensils,
@@ -149,12 +151,6 @@ export default function PackagesPage() {
                 title: "Photography Pack",
                 description: "Professional photo spots guide & tripod support",
                 price: "₹300",
-              },
-              {
-                icon: Anchor,
-                title: "Extended Tour",
-                description: "Add extra hour to any package",
-                price: "₹400/hour",
               },
             ].map((addon, index) => (
               <StaggerItem key={index}>
