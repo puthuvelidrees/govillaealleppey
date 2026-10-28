@@ -49,9 +49,10 @@ const packageTimeSlots: Record<string, string[]> = {
 interface BookingModalProps {
   trigger: React.ReactNode;
   preSelectedPackage?: string;
+  preSelectedGuests?: number;
 }
 
-export function BookingModal({ trigger, preSelectedPackage }: BookingModalProps) {
+export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests }: BookingModalProps) {
   const [open, setOpen] = useState(false);
   const [date, setDate] = useState<Date>();
   const [timeSlot, setTimeSlot] = useState("");
@@ -175,7 +176,8 @@ export function BookingModal({ trigger, preSelectedPackage }: BookingModalProps)
       if (preSelectedPackage) {
         const pkg = packages.find((p) => p.name === preSelectedPackage);
         if (pkg) {
-          setGuests(pkg.minGuests.toString());
+          const guestsToSelect = Math.min(pkg.maxGuests, Math.max(pkg.minGuests, preSelectedGuests ?? pkg.minGuests));
+          setGuests(guestsToSelect.toString());
         }
       }
     }
