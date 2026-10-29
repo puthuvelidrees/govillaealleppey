@@ -11,6 +11,7 @@ const ContactPage = lazy(() => import("@/pages/ContactPage"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 const BlogPage = lazy(() => import("@/pages/BlogPage"));
 const BlogPostPage = lazy(() => import("@/pages/BlogPostPage"));
+const ReservedPage = lazy(() => import("@/pages/ReservedPage"));
 
 export function AnimatedRoutes() {
   const location = useLocation();
