@@ -63,6 +63,7 @@ export function PackageAdvisor() {
   const selectedPackage = packages.find((pkg) => pkg.slug === recommendation?.packageSlug);
 
   const toggleInterest = (interest: Interest) => {
+    setRecommendation(null);
     setInterests((current) => current.includes(interest)
       ? current.filter((item) => item !== interest)
       : [...current, interest]);
@@ -133,7 +134,10 @@ export function PackageAdvisor() {
                   type="date"
                   min={getTodayDate()}
                   value={travelDate}
-                  onChange={(event) => setTravelDate(event.target.value)}
+                  onChange={(event) => {
+                    setTravelDate(event.target.value);
+                    setRecommendation(null);
+                  }}
                   required
                 />
               </div>
@@ -141,7 +145,10 @@ export function PackageAdvisor() {
                 <Label htmlFor="advisor-guests" className="flex items-center gap-2">
                   <Users className="h-4 w-4 text-gold" /> People in your group
                 </Label>
-                <Select value={guestCount} onValueChange={setGuestCount}>
+                <Select value={guestCount} onValueChange={(value) => {
+                  setGuestCount(value);
+                  setRecommendation(null);
+                }}>
                   <SelectTrigger id="advisor-guests" aria-label="People in your group">
                     <SelectValue placeholder="Choose group size" />
                   </SelectTrigger>
