@@ -28,10 +28,14 @@ type Interest = (typeof interestOptions)[number]["value"];
 type Recommendation = { packageSlug: string; reason: string };
 
 function getTodayDate() {
-  const today = new Date();
-  const month = String(today.getMonth() + 1).padStart(2, "0");
-  const day = String(today.getDate()).padStart(2, "0");
-  return `${today.getFullYear()}-${month}-${day}`;
+  const parts = new Intl.DateTimeFormat("en", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const part = (type: string) => parts.find((item) => item.type === type)?.value ?? "";
+  return `${part("year")}-${part("month")}-${part("day")}`;
 }
 
 async function readFunctionError(error: { message: string; context?: unknown }) {
@@ -59,6 +63,7 @@ export function PackageAdvisor() {
   const selectedPackage = packages.find((pkg) => pkg.slug === recommendation?.packageSlug);
 
   const toggleInterest = (interest: Interest) => {
+    setRecommendation(null);
     setInterests((current) => current.includes(interest)
       ? current.filter((item) => item !== interest)
       : [...current, interest]);
@@ -72,31 +77,36 @@ export function PackageAdvisor() {
     setErrorMessage("");
     setRecommendation(null);
 
-    const { data, error } = await supabase.functions.invoke("recommend-package", {
-      body: {
-        travelDate,
-        guestCount: Number(guestCount),
-        interests,
-      },
-    });
+    try {
+      const { data, error } = await supabase.functions.invoke("recommend-package", {
+        body: {
+          travelDate,
+          guestCount: Number(guestCount),
+          interests,
+        },
+      });
 
-    setIsSubmitting(false);
-    if (error) {
-      setErrorMessage(await readFunctionError(error));
-      return;
-    }
+      if (error) {
+        setErrorMessage(await readFunctionError(error));
+        return;
+      }
 
-    const result = data as Recommendation | null;
-    if (!result || typeof result.packageSlug !== "string" || typeof result.reason !== "string") {
-      setErrorMessage("We couldn’t create a recommendation just now. Please try again.");
-      return;
-    }
+      const result = data as Recommendation | null;
+      if (!result || typeof result.packageSlug !== "string" || typeof result.reason !== "string") {
+        setErrorMessage("We couldn’t create a recommendation just now. Please try again.");
+        return;
+      }
 
-    if (!packages.some((pkg) => pkg.slug === result.packageSlug)) {
-      setErrorMessage("We couldn’t match that recommendation to a listed package. Please try again.");
-      return;
+      if (!packages.some((pkg) => pkg.slug === result.packageSlug)) {
+        setErrorMessage("We couldn’t match that recommendation to a listed package. Please try again.");
+        return;
+      }
+      setRecommendation({ packageSlug: result.packageSlug, reason: result.reason });
+    } catch {
+      setErrorMessage("We couldn’t connect to the recommendation service. Please try again.");
+    } finally {
+      setIsSubmitting(false);
     }
-    setRecommendation({ packageSlug: result.packageSlug, reason: result.reason });
   };
 
   return (
@@ -124,7 +134,10 @@ export function PackageAdvisor() {
                   type="date"
                   min={getTodayDate()}
                   value={travelDate}
-                  onChange={(event) => setTravelDate(event.target.value)}
+                  onChange={(event) => {
+                    setTravelDate(event.target.value);
+                    setRecommendation(null);
+                  }}
                   required
                 />
               </div>
@@ -132,7 +145,10 @@ export function PackageAdvisor() {
                 <Label htmlFor="advisor-guests" className="flex items-center gap-2">
                   <Users className="h-4 w-4 text-gold" /> People in your group
                 </Label>
-                <Select value={guestCount} onValueChange={setGuestCount}>
+                <Select value={guestCount} onValueChange={(value) => {
+                  setGuestCount(value);
+                  setRecommendation(null);
+                }}>
                   <SelectTrigger id="advisor-guests" aria-label="People in your group">
                     <SelectValue placeholder="Choose group size" />
                   </SelectTrigger>
@@ -194,12 +210,13 @@ export function PackageAdvisor() {
               </div>
               <p className="body-refined mt-4 text-muted-foreground">{recommendation.reason}</p>
               <p className="mt-3 text-sm text-muted-foreground">
-                Availability for {travelDate} is confirmed when you contact us to book.
+                We’ll confirm availability for {travelDate} when you contact us to book.
               </p>
               <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <BookingModal
                   preSelectedPackage={selectedPackage.name}
                   preSelectedGuests={Number(guestCount)}
+                  preSelectedDate={travelDate}
                   trigger={<Button variant="gold">Book this tour</Button>}
                 />
                 <Button variant="outline" asChild>
