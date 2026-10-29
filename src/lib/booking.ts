@@ -1,0 +1,127 @@
+import { supabase } from "@/integrations/supabase/client";
+import { packages } from "@/data/packages";
+
+// 4 boats owned, 2 bookable online at the same time (the rest stay as buffer).
+export const TOTAL_BOOKABLE_BOATS = 2;
+
+export interface BookingReservation {
+  booking_id: string;
+  booking_date: string;
+  start_time: string;
+  duration_minutes: number;
+  package_name: string;
+  guest_name: string;
+  guests_count: number;
+  boat_number: number;
+  status: string;
+  source: string;
+  created_at: string;
+}
+
+export const parseDurationMinutes = (duration: string): number =>
+  Math.round(parseFloat(duration) * 60);
+
+// Departure times offered: 6:00 AM to 5:00 PM, every 30 minutes.
+export const DEPARTURE_TIME_OPTIONS: string[] = (() => {
+  const times: string[] = [];
+  for (let minutes = 6 * 60; minutes <= 17 * 60; minutes += 30) {
+    const h = Math.floor(minutes / 60);
+    const m = minutes % 60;
+    times.push(`${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`);
+  }
+  return times;
+})();
+
+export const formatTimeLabel = (value: string): string => {
+  const [hStr, mStr] = value.split(":");
+  const h = parseInt(hStr, 10);
+  const m = mStr.slice(0, 2);
+  const period = h >= 12 ? "PM" : "AM";
+  const displayHour = h % 12 === 0 ? 12 : h % 12;
+  return `${displayHour}:${m} ${period}`;
+};
+
+export const minutesOfDay = (time: string): number => {
+  const [h, m] = time.split(":").map((part) => parseInt(part, 10));
+  return h * 60 + (m || 0);
+};
+
+export const shortBookingId = (uuid: string): string =>
+  `GV-${uuid.replace(/-/g, "").slice(0, 6).toUpperCase()}`;
+
+// Recommended departure time per package (auto-selected in the booking form).
+export const packageDepartureTimes: Record<string, string> = {
+  "Sunrise Photography Tour Alleppey": "06:00",
+  "Sunset Boat Ride Alleppey": "17:00",
+};
+
+// How many boats are already taken for a given date + time window.
+export function countConflictingBoats(
+  reservations: BookingReservation[],
+  date: string,
+  startTime: string,
+  durationMinutes: number,
+): number {
+  const start = minutesOfDay(startTime);
+  const end = start + durationMinutes;
+  return reservations.filter((r) => {
+    if (r.booking_date !== date) return false;
+    if (r.status === "cancelled") return false;
+    const rStart = minutesOfDay(r.start_time);
+    const rEnd = rStart + r.duration_minutes;
+    return rStart < end && rEnd > start;
+  }).length;
+}
+
+export async function fetchReservations(): Promise<BookingReservation[]> {
+  const { data, error } = await supabase
+    .from("booking_reservations")
+    .select("*")
+    .order("booking_date", { ascending: true })
+    .order("start_time", { ascending: true });
+
+  if (error) throw error;
+  return (data ?? []) as BookingReservation[];
+}
+
+export interface CreateBookingInput {
+  booking_date: string;
+  start_time: string;
+  duration_minutes: number;
+  package_name: string;
+  guest_name: string;
+  guest_phone: string;
+  guests_count: number;
+  source?: string;
+  notes?: string;
+}
+
+// Creates a booking; the database trigger assigns the boat and enforces capacity.
+export async function createBooking(input: CreateBookingInput): Promise<string> {
+  const bookingId = crypto.randomUUID();
+  const { error } = await supabase.from("bookings").insert({
+    id: bookingId,
+    booking_date: input.booking_date,
+    start_time: `${input.start_time}:00`,
+    duration_minutes: input.duration_minutes,
+    package_name: input.package_name,
+    guest_name: input.guest_name.trim(),
+    guest_phone: input.guest_phone.trim(),
+    guests_count: input.guests_count,
+    source: input.source ?? "online",
+    notes: input.notes || null,
+  });
+
+  if (error) {
+    if (error.code === "P0001") {
+      throw new Error(error.message);
+    }
+    throw new Error("Booking could not be saved. Please try again.");
+  }
+  return bookingId;
+}
+
+export const durationForPackage = (packageName: string): number => {
+  const pkg = packages.find((p) => p.name === packageName);
+  return pkg ? parseDurationMinutes(pkg.duration) : 60;
+};
