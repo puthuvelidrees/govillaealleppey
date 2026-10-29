@@ -85,6 +85,14 @@ export function AnimatedRoutes() {
             }
           />
           <Route
+            path="/reserved"
+            element={
+              <PageTransition>
+                <ReservedPage />
+              </PageTransition>
+            }
+          />
+          <Route
             path="*"
             element={
               <PageTransition>
