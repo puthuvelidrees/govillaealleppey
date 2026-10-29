@@ -60,3 +60,7 @@ export const recommendationInterests = [
 ] as const;
 
 export type RecommendationInterest = (typeof recommendationInterests)[number];
+
+export function getPackagesForGuestCount(guestCount: number) {
+  return recommendationPackages.filter((pkg) => pkg.minGuests <= guestCount && pkg.maxGuests >= guestCount);
+}

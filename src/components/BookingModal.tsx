@@ -50,9 +50,10 @@ interface BookingModalProps {
   trigger: React.ReactNode;
   preSelectedPackage?: string;
   preSelectedGuests?: number;
+  preSelectedDate?: string;
 }
 
-export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests }: BookingModalProps) {
+export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, preSelectedDate }: BookingModalProps) {
   const [open, setOpen] = useState(false);
   const [date, setDate] = useState<Date>();
   const [timeSlot, setTimeSlot] = useState("");
@@ -173,6 +174,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests }:
   useEffect(() => {
     if (open) {
       setSelectedPackage(preSelectedPackage || "");
+      setDate(preSelectedDate ? new Date(`${preSelectedDate}T00:00:00`) : undefined);
       if (preSelectedPackage) {
         const pkg = packages.find((p) => p.name === preSelectedPackage);
         if (pkg) {
@@ -181,7 +183,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests }:
         }
       }
     }
-  }, [open, preSelectedPackage]);
+  }, [open, preSelectedPackage, preSelectedGuests, preSelectedDate]);
 
   const generateGuestOptions = () => {
     const options = [];

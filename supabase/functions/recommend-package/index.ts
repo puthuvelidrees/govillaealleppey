@@ -3,7 +3,7 @@ import { createOpenAI } from "npm:@ai-sdk/openai";
 import { Output, streamText } from "npm:ai";
 import { z } from "npm:zod";
 import { getLovableAiGatewayResponseHeaders, getLovableAiGatewayRunId, createLovableAiGatewayRunIdFetch } from "../_shared/run-id.ts";
-import { recommendationInterests, recommendationPackages } from "../_shared/package-catalog.ts";
+import { getPackagesForGuestCount, recommendationInterests } from "../_shared/package-catalog.ts";
 
 const inputSchema = z.object({
   travelDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
@@ -29,6 +29,17 @@ function jsonResponse(body: unknown, status: number, runId?: string) {
 function isValidTravelDate(value: string) {
   const parsed = new Date(`${value}T00:00:00.000Z`);
   return !Number.isNaN(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === value;
+}
+
+function getKeralaDate() {
+  const parts = new Intl.DateTimeFormat("en", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const part = (type: string) => parts.find((item) => item.type === type)?.value ?? "";
+  return `${part("year")}-${part("month")}-${part("day")}`;
 }
 
 function getErrorDetails(error: unknown) {
@@ -67,8 +78,13 @@ Deno.serve(async (request) => {
   }
 
   const { travelDate, guestCount, interests } = parsed.data;
-  if (travelDate < new Date().toISOString().slice(0, 10)) {
+  if (travelDate < getKeralaDate()) {
     return jsonResponse({ error: "Please choose today or a future travel date." }, 400);
+  }
+
+  const eligiblePackages = getPackagesForGuestCount(guestCount);
+  if (eligiblePackages.length === 0) {
+    return jsonResponse({ error: "We couldn’t find a suitable package for that group size. Please contact us." }, 422);
   }
 
   const apiKey = Deno.env.get("LOVABLE_API_KEY");
@@ -98,7 +114,7 @@ Deno.serve(async (request) => {
         travelDate,
         guestCount,
         interests,
-        packages: recommendationPackages,
+        packages: eligiblePackages,
       }),
       output: Output.object({ schema: recommendationSchema }),
       abortSignal: request.signal,
@@ -114,9 +130,7 @@ Deno.serve(async (request) => {
     });
 
     const suggestion = await result.output;
-    const selectedPackage = recommendationPackages.find(
-      (pkg) => pkg.slug === suggestion.packageSlug && pkg.minGuests <= guestCount && pkg.maxGuests >= guestCount,
-    );
+    const selectedPackage = eligiblePackages.find((pkg) => pkg.slug === suggestion.packageSlug);
     if (!selectedPackage) {
       return jsonResponse({ error: "We couldn’t find a suitable package for that group size. Please choose another group size or contact us." }, 422, gateway.getRunId());
     }
