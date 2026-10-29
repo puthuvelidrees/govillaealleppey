@@ -68,6 +68,8 @@ export function HeroBookingBar() {
 
         {/* Check Availability Button */}
         <BookingModal
+          preSelectedDate={date ? format(date, "yyyy-MM-dd") : undefined}
+          preSelectedGuests={guests ? parseInt(guests.split("-")[0], 10) : undefined}
           trigger={
             <Button className="h-12 bg-gold hover:bg-gold-light text-jet-black font-semibold shadow-lg w-full">
               <Search size={18} className="mr-2" />

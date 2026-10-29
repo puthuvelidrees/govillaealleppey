@@ -14,10 +14,98 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      bookings: {
+        Row: {
+          boat_number: number
+          booking_date: string
+          created_at: string
+          duration_minutes: number
+          guest_name: string
+          guest_phone: string
+          guests_count: number
+          id: string
+          notes: string | null
+          package_name: string
+          source: string
+          start_time: string
+          status: string
+        }
+        Insert: {
+          boat_number?: number
+          booking_date: string
+          created_at?: string
+          duration_minutes: number
+          guest_name: string
+          guest_phone: string
+          guests_count: number
+          id: string
+          notes?: string | null
+          package_name: string
+          source?: string
+          start_time: string
+          status?: string
+        }
+        Update: {
+          boat_number?: number
+          booking_date?: string
+          created_at?: string
+          duration_minutes?: number
+          guest_name?: string
+          guest_phone?: string
+          guests_count?: number
+          id?: string
+          notes?: string | null
+          package_name?: string
+          source?: string
+          start_time?: string
+          status?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
-      [_ in never]: never
+      booking_reservations: {
+        Row: {
+          boat_number: number | null
+          booking_date: string | null
+          booking_id: string | null
+          created_at: string | null
+          duration_minutes: number | null
+          guest_name: string | null
+          guests_count: number | null
+          package_name: string | null
+          source: string | null
+          start_time: string | null
+          status: string | null
+        }
+        Insert: {
+          boat_number?: number | null
+          booking_date?: string | null
+          booking_id?: string | null
+          created_at?: string | null
+          duration_minutes?: number | null
+          guest_name?: string | null
+          guests_count?: number | null
+          package_name?: string | null
+          source?: string | null
+          start_time?: string | null
+          status?: string | null
+        }
+        Update: {
+          boat_number?: number | null
+          booking_date?: string | null
+          booking_id?: string | null
+          created_at?: string | null
+          duration_minutes?: number | null
+          guest_name?: string | null
+          guests_count?: number | null
+          package_name?: string | null
+          source?: string | null
+          start_time?: string | null
+          status?: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       [_ in never]: never

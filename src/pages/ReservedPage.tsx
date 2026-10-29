@@ -1,0 +1,426 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { format } from "date-fns";
+import { CalendarPlus, RefreshCw } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
+import { packages } from "@/data/packages";
+import { Layout } from "@/components/layout/Layout";
+import {
+  DEPARTURE_TIME_OPTIONS,
+  durationForPackage,
+  createBooking,
+  fetchReservations,
+  formatTimeLabel,
+  shortBookingId,
+  type BookingReservation,
+} from "@/lib/booking";
+
+const sourceLabels: Record<string, string> = {
+  "online": "Online",
+  "walk-in": "Walk-in",
+  "phone": "Phone",
+  "google-form": "Google Form",
+};
+
+const statusLabels: Record<string, string> = {
+  confirmed: "Confirmed",
+  pending: "Pending",
+  cancelled: "Cancelled",
+};
+
+export default function ReservedPage() {
+  const { toast } = useToast();
+  const [reservations, setReservations] = useState<BookingReservation[] | null>(null);
+  const [loadError, setLoadError] = useState("");
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  const load = useCallback(async () => {
+    setLoadError("");
+    try {
+      const rows = await fetchReservations();
+      setReservations(rows);
+    } catch {
+      setLoadError("Reservations could not be loaded. Please refresh the page.");
+    }
+  }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const today = format(new Date(), "yyyy-MM-dd");
+
+  const { upcoming, past } = useMemo(() => {
+    const rows = reservations ?? [];
+    const active = rows.filter((r) => r.status !== "cancelled");
+    return {
+      upcoming: active.filter((r) => r.booking_date >= today),
+      past: active.filter((r) => r.booking_date < today).reverse(),
+    };
+  }, [reservations, today]);
+
+  return (
+    <Layout>
+      <section className="py-16 md:py-20">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+            <div>
+              <p className="text-gold font-medium tracking-widest uppercase text-sm mb-2">
+                Reservations
+              </p>
+              <h1 className="text-3xl md:text-5xl font-display font-bold text-primary heading-display mb-3">
+                Booking Reservations
+              </h1>
+              <p className="text-muted-foreground max-w-2xl">
+                Live list of every confirmed boat booking — online, walk-in and phone
+                reservations included.
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              <Button variant="outline" onClick={load} className="gap-2">
+                <RefreshCw size={16} />
+                Refresh
+              </Button>
+              <AddBookingDialog
+                open={dialogOpen}
+                onOpenChange={setDialogOpen}
+                saving={saving}
+                onSaved={() => {
+                  setDialogOpen(false);
+                  toast({
+                    title: "Booking added",
+                    description: "The reservation has been saved to the booking sheet.",
+                  });
+                  load();
+                }}
+                onSavingChange={setSaving}
+                onError={(message) =>
+                  toast({
+                    title: "Could not add booking",
+                    description: message,
+                    variant: "destructive",
+                  })
+                }
+              />
+            </div>
+          </div>
+
+          {loadError && (
+            <p className="text-destructive text-sm mb-6">{loadError}</p>
+          )}
+
+          {reservations === null && !loadError && (
+            <p className="text-muted-foreground text-sm">Loading reservations…</p>
+          )}
+
+          {reservations !== null && (
+            <>
+              <ReservationTable title="Upcoming Bookings" rows={upcoming} emptyText="No upcoming bookings yet." />
+
+              {past.length > 0 && (
+                <div className="mt-12">
+                  <ReservationTable title="Past Bookings" rows={past} emptyText="" muted />
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </section>
+    </Layout>
+  );
+}
+
+function ReservationTable({
+  title,
+  rows,
+  emptyText,
+  muted = false,
+}: {
+  title: string;
+  rows: BookingReservation[];
+  emptyText: string;
+  muted?: boolean;
+}) {
+  return (
+    <div>
+      <h2 className="text-xl md:text-2xl font-display font-semibold text-primary mb-4">
+        {title}
+      </h2>
+      {rows.length === 0 ? (
+        emptyText && <p className="text-muted-foreground text-sm">{emptyText}</p>
+      ) : (
+        <div className="overflow-x-auto rounded-xl border border-border bg-card shadow-sm">
+          <table className="w-full text-sm min-w-[760px]">
+            <thead>
+              <tr className="text-left text-muted-foreground border-b border-border bg-secondary/50">
+                <th className="px-4 py-3 font-medium">Date</th>
+                <th className="px-4 py-3 font-medium">Time</th>
+                <th className="px-4 py-3 font-medium">Guest</th>
+                <th className="px-4 py-3 font-medium">Package</th>
+                <th className="px-4 py-3 font-medium">Duration</th>
+                <th className="px-4 py-3 font-medium">Boat</th>
+                <th className="px-4 py-3 font-medium">Booking ID</th>
+                <th className="px-4 py-3 font-medium">Status</th>
+                <th className="px-4 py-3 font-medium">Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.booking_id} className="border-b border-border/60 last:border-0">
+                  <td className="px-4 py-3 whitespace-nowrap">{r.booking_date}</td>
+                  <td className="px-4 py-3 whitespace-nowrap">
+                    {formatTimeLabel(r.start_time)}
+                  </td>
+                  <td className="px-4 py-3">{r.guest_name}</td>
+                  <td className="px-4 py-3">{r.package_name}</td>
+                  <td className="px-4 py-3 whitespace-nowrap">
+                    {(r.duration_minutes / 60).toString().replace(/\.5$/, ".5")} hr
+                  </td>
+                  <td className="px-4 py-3">Boat {r.boat_number}</td>
+                  <td className="px-4 py-3 font-mono text-xs">{shortBookingId(r.booking_id)}</td>
+                  <td className="px-4 py-3">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-primary/10 text-primary text-xs">
+                      {statusLabels[r.status] ?? r.status}
+                    </span>
+                  </td>
+                  <td className={`px-4 py-3 ${muted ? "text-muted-foreground" : ""}`}>
+                    {sourceLabels[r.source] ?? r.source}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function AddBookingDialog({
+  open,
+  onOpenChange,
+  saving,
+  onSaved,
+  onSavingChange,
+  onError,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  saving: boolean;
+  onSaved: () => void;
+  onSavingChange: (saving: boolean) => void;
+  onError: (message: string) => void;
+}) {
+  const [date, setDate] = useState<Date>();
+  const [time, setTime] = useState("");
+  const [packageName, setPackageName] = useState("");
+  const [guestsCount, setGuestsCount] = useState("2");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [source, setSource] = useState("walk-in");
+  const [notes, setNotes] = useState("");
+  const [calendarOpen, setCalendarOpen] = useState(false);
+
+  const reset = () => {
+    setDate(undefined);
+    setTime("");
+    setPackageName("");
+    setGuestsCount("2");
+    setName("");
+    setPhone("");
+    setSource("walk-in");
+    setNotes("");
+  };
+
+  const isValid =
+    date && time && packageName && name.trim() && phone.trim() && parseInt(guestsCount, 10) > 0;
+
+  const handleSave = async () => {
+    if (!date || !isValid) return;
+    onSavingChange(true);
+    try {
+      await createBooking({
+        booking_date: format(date, "yyyy-MM-dd"),
+        start_time: time,
+        duration_minutes: durationForPackage(packageName),
+        package_name: packageName,
+        guest_name: name,
+        guest_phone: phone,
+        guests_count: parseInt(guestsCount, 10),
+        source,
+        notes,
+      });
+      reset();
+      onSaved();
+    } catch (err) {
+      onError(
+        err instanceof Error
+          ? err.message
+          : "Please check the details and try again."
+      );
+    } finally {
+      onSavingChange(false);
+    }
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogTrigger asChild>
+        <Button className="bg-gold hover:bg-gold-light text-jet-black font-semibold gap-2">
+          <CalendarPlus size={16} />
+          Add Booking
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-[425px] max-h-[90vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle className="text-xl font-display">Add Manual Booking</DialogTitle>
+        </DialogHeader>
+        <div className="grid gap-4 py-4">
+          <div className="space-y-2">
+            <Label className="flex items-center gap-2">
+              📅 Date
+            </Label>
+            <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
+              <PopoverTrigger asChild>
+                <Button
+                  variant="outline"
+                  className="w-full justify-start text-left font-normal"
+                >
+                  <CalendarPlus className="mr-2 h-4 w-4" />
+                  {date ? format(date, "PPP") : <span>Pick a date</span>}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="start">
+                <Calendar
+                  mode="single"
+                  selected={date}
+                  onSelect={(d) => {
+                    setDate(d);
+                    setCalendarOpen(false);
+                  }}
+                  initialFocus
+                  className="pointer-events-auto"
+                />
+              </PopoverContent>
+            </Popover>
+          </div>
+
+          <div className="space-y-2">
+            <Label>Departure Time</Label>
+            <Select value={time} onValueChange={setTime}>
+              <SelectTrigger>
+                <SelectValue placeholder="Select departure time" />
+              </SelectTrigger>
+              <SelectContent>
+                {DEPARTURE_TIME_OPTIONS.map((t) => (
+                  <SelectItem key={t} value={t}>
+                    {formatTimeLabel(t)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="space-y-2">
+            <Label>Package</Label>
+            <Select value={packageName} onValueChange={setPackageName}>
+              <SelectTrigger>
+                <SelectValue placeholder="Select package" />
+              </SelectTrigger>
+              <SelectContent>
+                {packages.map((pkg) => (
+                  <SelectItem key={pkg.id} value={pkg.name}>
+                    {pkg.name} — {pkg.duration}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="space-y-2">
+            <Label>Number of Guests</Label>
+            <Input
+              type="number"
+              min={1}
+              max={20}
+              value={guestsCount}
+              onChange={(e) => setGuestsCount(e.target.value)}
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label>Guest Name</Label>
+            <Input
+              placeholder="Enter guest name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label>Phone Number</Label>
+            <Input
+              type="tel"
+              placeholder="e.g., 9876543210"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label>Booking Source</Label>
+            <Select value={source} onValueChange={setSource}>
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="walk-in">Walk-in</SelectItem>
+                <SelectItem value="phone">Phone</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="space-y-2">
+            <Label>Notes (optional)</Label>
+            <Input
+              placeholder="Anything to remember"
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+            />
+          </div>
+
+          <Button
+            onClick={handleSave}
+            disabled={!isValid || saving}
+            className="w-full bg-gold hover:bg-gold-light text-jet-black font-semibold"
+          >
+            {saving ? "Saving..." : "Save Booking"}
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
