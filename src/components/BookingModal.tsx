@@ -288,10 +288,11 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
 
       window.open(buildWhatsAppMessage(bookingId), "_blank");
     } catch (err) {
+      const msg = err instanceof Error ? err.message : "";
       setSubmitError(
-        err instanceof Error
-          ? err.message
-          : "Booking could not be saved. Please try again."
+        /book|capacity|available|boat/i.test(msg)
+          ? "Both boats are already booked for this time slot. Please Contact +919995519860 ."
+          : msg || "Booking could not be saved. Please try again."
       );
     } finally {
       setSubmitting(false);
