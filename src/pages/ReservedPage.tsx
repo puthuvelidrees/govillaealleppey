@@ -28,7 +28,7 @@ import { useToast } from "@/hooks/use-toast";
 import { packages } from "@/data/packages";
 import { Layout } from "@/components/layout/Layout";
 import {
-  DEPARTURE_TIME_OPTIONS,
+  departureTimeOptionsFor,
   durationForPackage,
   createBooking,
   fetchReservations,
@@ -244,6 +244,16 @@ function AddBookingDialog({
   const [notes, setNotes] = useState("");
   const [calendarOpen, setCalendarOpen] = useState(false);
 
+  // Departure times for the chosen date (Fridays skip the 11 AM–2 PM break)
+  const timeOptions = useMemo(() => departureTimeOptionsFor(date), [date]);
+
+  // Clear a chosen time that the selected date no longer offers
+  useEffect(() => {
+    if (time && !timeOptions.includes(time)) {
+      setTime("");
+    }
+  }, [timeOptions, time]);
+
   const reset = () => {
     setDate(undefined);
     setTime("");
@@ -335,7 +345,7 @@ function AddBookingDialog({
                 <SelectValue placeholder="Select departure time" />
               </SelectTrigger>
               <SelectContent>
-                {DEPARTURE_TIME_OPTIONS.map((t) => (
+                {timeOptions.map((t) => (
                   <SelectItem key={t} value={t}>
                     {formatTimeLabel(t)}
                   </SelectItem>

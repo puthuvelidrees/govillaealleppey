@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { format } from "date-fns";
 import confetti from "canvas-confetti";
 import { CalendarIcon, Clock, Users, User, Phone, CheckCircle2, AlertCircle } from "lucide-react";
@@ -29,7 +29,7 @@ import { Label } from "@/components/ui/label";
 import { packages } from "@/data/packages";
 import {
   TOTAL_BOOKABLE_BOATS,
-  DEPARTURE_TIME_OPTIONS,
+  departureTimeOptionsFor,
   formatTimeLabel,
   shortBookingId,
   packageDepartureTimes,
@@ -156,6 +156,16 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
       ? countConflictingBoats(dayReservations, format(date, "yyyy-MM-dd"), departureTime, durationMinutes)
       : 0;
   const boatsLeft = TOTAL_BOOKABLE_BOATS - conflictingBoats;
+
+  // Departure times for the selected date (Fridays skip the 11 AM–2 PM break)
+  const timeOptions = useMemo(() => departureTimeOptionsFor(date), [date]);
+
+  // Clear a chosen time that the selected date no longer offers
+  useEffect(() => {
+    if (departureTime && !timeOptions.includes(departureTime)) {
+      setDepartureTime("");
+    }
+  }, [timeOptions, departureTime]);
 
   // When package changes, auto-select the recommended departure time
   const handlePackageChange = (value: string) => {
@@ -450,7 +460,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
                   <SelectValue placeholder="Select departure time" />
                 </SelectTrigger>
                 <SelectContent>
-                  {DEPARTURE_TIME_OPTIONS.map((time) => (
+                  {timeOptions.map((time) => (
                     <SelectItem key={time} value={time} className="py-2">
                       {formatTimeLabel(time)}
                       {durationMinutes > 0 && (
