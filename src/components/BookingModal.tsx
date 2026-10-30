@@ -310,12 +310,20 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
 
   const availabilityBadge = () => {
     if (!date || !departureTime || !durationMinutes) return null;
-    if (boatsLeft === 0) {
+    if (boatsLeft <= 0) {
+      const waText = `Hi GoVillage, both boats are booked for ${date ? format(date, "MMMM d, yyyy") : ""} at ${formatTimeLabel(departureTime)}${selectedPackage ? ` (${selectedPackage})` : ""}. Is there any other option?`;
       return (
-        <p className="text-xs text-destructive flex items-center gap-1">
-          <AlertCircle size={14} />
-          Fully booked for this time — please choose another time or date
-        </p>
+        <div className="p-3 rounded-lg bg-destructive/10 border border-destructive/30 space-y-2">
+          <p className="text-sm text-destructive flex items-start gap-1">
+            <AlertCircle size={16} className="mt-0.5 shrink-0" />
+            Both boats are already booked for this time slot. Please Contact +919995519860 .
+          </p>
+          <Button asChild size="sm" className="w-full bg-gold hover:bg-gold-light text-jet-black font-semibold">
+            <a href={`https://wa.me/919995519860?text=${encodeURIComponent(waText)}`} target="_blank" rel="noreferrer">
+              Message us on WhatsApp
+            </a>
+          </Button>
+        </div>
       );
     }
     return (
