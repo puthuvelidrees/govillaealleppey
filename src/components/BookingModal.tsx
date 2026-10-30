@@ -221,13 +221,19 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
     return formatTimeLabel(`${String(Math.floor(end / 60) % 24).padStart(2, "0")}:${String(end % 60).padStart(2, "0")}`);
   };
 
-  const buildWhatsAppMessage = (bookingId: string) => {
+  // Labels are passed explicitly: the confirmation state is not yet updated
+  // when the message is first built, which used to show "Date: undefined".
+  const buildWhatsAppMessage = (
+    bookingId: string,
+    dateLabel = confirmation?.dateLabel,
+    timeLabel = confirmation?.timeLabel
+  ) => {
     const message = `🛶 *GoVillage Boat Booking*
 ━━━━━━━━━━━━━━━━━
 🎫 Booking ID: ${shortBookingId(bookingId)}
 📦 Package: ${selectedPackage}
-📅 Date: ${confirmation?.dateLabel}
-⏰ Time: ${confirmation?.timeLabel}
+📅 Date: ${dateLabel}
+⏰ Time: ${timeLabel}
 👥 Guests: ${guests}
 👤 Name: ${name}
 📞 Phone: ${phone}
