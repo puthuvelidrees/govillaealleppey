@@ -14,6 +14,24 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_emails: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+        }
+        Relationships: []
+      }
       bookings: {
         Row: {
           boat_number: number
@@ -62,6 +80,24 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       booking_reservations: {
@@ -72,6 +108,7 @@ export type Database = {
           created_at: string | null
           duration_minutes: number | null
           guest_name: string | null
+          guest_phone: string | null
           guests_count: number | null
           package_name: string | null
           source: string | null
@@ -85,6 +122,7 @@ export type Database = {
           created_at?: string | null
           duration_minutes?: number | null
           guest_name?: string | null
+          guest_phone?: string | null
           guests_count?: number | null
           package_name?: string | null
           source?: string | null
@@ -98,6 +136,7 @@ export type Database = {
           created_at?: string | null
           duration_minutes?: number | null
           guest_name?: string | null
+          guest_phone?: string | null
           guests_count?: number | null
           package_name?: string | null
           source?: string | null
@@ -106,12 +145,39 @@ export type Database = {
         }
         Relationships: []
       }
+      booking_slots: {
+        Row: {
+          boat_number: number | null
+          booking_date: string | null
+          booking_id: string | null
+          duration_minutes: number | null
+          start_time: string | null
+          status: string | null
+        }
+        Insert: {
+          boat_number?: number | null
+          booking_date?: string | null
+          booking_id?: string | null
+          duration_minutes?: number | null
+          start_time?: string | null
+          status?: string | null
+        }
+        Update: {
+          boat_number?: number | null
+          booking_date?: string | null
+          booking_id?: string | null
+          duration_minutes?: number | null
+          start_time?: string | null
+          status?: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
-      [_ in never]: never
+      is_admin: { Args: never; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -238,6 +304,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+    },
   },
 } as const
