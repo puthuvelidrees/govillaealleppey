@@ -595,11 +595,24 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
             </div>
 
             {submitError && (
-              <div className="p-3 rounded-lg bg-destructive/10 border border-destructive/30">
-                <p className="text-xs text-destructive flex items-center gap-1">
-                  <AlertCircle size={14} />
+              <div className="p-3 rounded-lg bg-destructive/10 border border-destructive/30 space-y-2">
+                <p className="text-xs text-destructive flex items-start gap-1">
+                  <AlertCircle size={14} className="mt-0.5 shrink-0" />
                   {submitError}
                 </p>
+                {/book|capacity|available|boat/i.test(submitError) && date && departureTime && (
+                  <Button asChild size="sm" className="w-full bg-gold hover:bg-gold-light text-jet-black font-semibold">
+                    <a
+                      href={`https://wa.me/919995519860?text=${encodeURIComponent(
+                        `Hi GoVillage, both boats are booked for ${format(date, "MMMM d, yyyy")} at ${formatTimeLabel(departureTime)}${selectedPackage ? ` (${selectedPackage})` : ""}. Is there any other option?`
+                      )}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Message us on WhatsApp
+                    </a>
+                  </Button>
+                )}
               </div>
             )}
           </div>
