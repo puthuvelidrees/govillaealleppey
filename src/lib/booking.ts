@@ -21,16 +21,26 @@ export interface BookingReservation {
 export const parseDurationMinutes = (duration: string): number =>
   Math.round(parseFloat(duration) * 60);
 
-// Departure times offered: 6:00 AM to 5:00 PM, every 30 minutes.
-export const DEPARTURE_TIME_OPTIONS: string[] = (() => {
+// Departure times: 6:00 AM to 6:00 PM, every 30 minutes.
+// On Fridays the midday break applies: 6:00–11:00 AM and 2:00–6:00 PM.
+export function departureTimeOptionsFor(date?: Date): string[] {
+  const push = (times: string[], fromMinutes: number, toMinutes: number) => {
+    for (let minutes = fromMinutes; minutes <= toMinutes; minutes += 30) {
+      const h = Math.floor(minutes / 60);
+      const m = minutes % 60;
+      times.push(`${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`);
+    }
+  };
+
   const times: string[] = [];
-  for (let minutes = 6 * 60; minutes <= 17 * 60; minutes += 30) {
-    const h = Math.floor(minutes / 60);
-    const m = minutes % 60;
-    times.push(`${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`);
+  if (date && date.getDay() === 5) {
+    push(times, 6 * 60, 11 * 60);
+    push(times, 14 * 60, 18 * 60);
+  } else {
+    push(times, 6 * 60, 18 * 60);
   }
   return times;
-})();
+}
 
 export const formatTimeLabel = (value: string): string => {
   const [hStr, mStr] = value.split(":");
