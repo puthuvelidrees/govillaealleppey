@@ -90,8 +90,31 @@ export async function fetchReservations(): Promise<BookingReservation[]> {
     .order("booking_date", { ascending: true })
     .order("start_time", { ascending: true });
 
-  if (error) throw error;
-  return (data ?? []) as BookingReservation[];
+  if (!error && (data?.length ?? 0) > 0) {
+    return data as BookingReservation[];
+  }
+
+  // Public visitors cannot read booking_reservations; fall back to the
+  // anonymous slot view so availability badges still show booked slots.
+  const { data: slots, error: slotError } = await supabase
+    .from("booking_slots")
+    .select("*");
+
+  if (slotError) return (data ?? []) as BookingReservation[];
+
+  return ((slots ?? []) as Record<string, unknown>[]).map((s) => ({
+    booking_id: String(s.booking_id ?? ""),
+    booking_date: String(s.booking_date ?? ""),
+    start_time: String(s.start_time ?? "00:00:00").slice(0, 5),
+    duration_minutes: Number(s.duration_minutes ?? 0),
+    package_name: "",
+    guest_name: "",
+    guests_count: 0,
+    boat_number: Number(s.boat_number ?? 0),
+    status: String(s.status ?? ""),
+    source: "online",
+    created_at: "",
+  }));
 }
 
 export interface CreateBookingInput {
