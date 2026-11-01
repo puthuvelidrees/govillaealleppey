@@ -43,6 +43,13 @@
       "when": 1793510103952,
       "tag": "0005_tighten_guest_booking_insert",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793547456208,
+      "tag": "0006_migration",
+      "breakpoints": true
     }
   ]
 }

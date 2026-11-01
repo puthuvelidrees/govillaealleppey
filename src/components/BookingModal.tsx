@@ -328,7 +328,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
       const msg = err instanceof Error ? err.message : "";
       setSubmitError(
         /book|capacity|available|boat/i.test(msg)
-          ? "Both boats are already booked for this time slot. Please Contact +919995519860 ."
+          ? "All boats are already booked for this time slot. Please Contact +919995519860 ."
           : msg || "Booking could not be saved. Please try again."
       );
     } finally {
@@ -354,7 +354,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
         <div className="p-3 rounded-lg bg-destructive/10 border border-destructive/30 space-y-2">
           <p className="text-sm text-destructive flex items-start gap-1">
             <AlertCircle size={16} className="mt-0.5 shrink-0" />
-            Both boats are already booked for this time slot. Please Contact +919995519860 .
+            All boats are already booked for this time slot. Please Contact +919995519860 .
           </p>
           <Button asChild size="sm" className="w-full bg-gold hover:bg-gold-light text-jet-black font-semibold">
             <a href={`https://wa.me/919995519860?text=${encodeURIComponent(waText)}`} target="_blank" rel="noreferrer">
