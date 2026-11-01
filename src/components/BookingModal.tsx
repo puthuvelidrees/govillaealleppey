@@ -32,7 +32,6 @@ import {
   TOTAL_BOOKABLE_BOATS,
   departureTimeOptionsFor,
   formatTimeLabel,
-  shortBookingId,
   packageDepartureTimes,
   countConflictingBoats,
   durationForPackage,
