@@ -41,6 +41,7 @@ import {
   formatTimeLabel,
   shortBookingId,
   setBookingStatus,
+  buildConfirmationWhatsAppUrl,
   type BookingReservation,
 } from "@/lib/booking";
 
@@ -348,6 +349,13 @@ function ReservationTable({
                     {r.status === "pending" && onConfirm && (
                       <Button size="sm" className="mt-1 h-7" onClick={() => onConfirm(r.booking_id)}>
                         Confirm
+                      </Button>
+                    )}
+                    {r.status === "confirmed" && r.guest_phone && (
+                      <Button asChild size="sm" variant="outline" className="mt-1 h-7">
+                        <a href={buildConfirmationWhatsAppUrl(r, shortBookingId(r.booking_id))} target="_blank" rel="noopener noreferrer">
+                          Send WhatsApp
+                        </a>
                       </Button>
                     )}
                   </td>}
