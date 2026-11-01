@@ -387,7 +387,7 @@ function AddBookingDialog({
   const [calendarOpen, setCalendarOpen] = useState(false);
 
   // Departure times for the chosen date (Fridays skip the 11 AM–2 PM break)
-  const timeOptions = useMemo(() => departureTimeOptionsFor(date), [date]);
+  const timeOptions = useMemo(() => departureTimeOptionsFor(date, packageName), [date, packageName]);
 
   // Clear a chosen time that the selected date no longer offers
   useEffect(() => {
