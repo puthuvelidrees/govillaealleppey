@@ -33,6 +33,9 @@ import { Layout } from "@/components/layout/Layout";
 import {
   departureTimeOptionsFor,
   durationForPackage,
+  countConflictingBoats,
+  minutesOfDay,
+  TOTAL_BOOKABLE_BOATS,
   createBooking,
   fetchReservations,
   formatTimeLabel,
@@ -179,6 +182,9 @@ export default function ReservedPage() {
 
           {reservations !== null && (
             <>
+              <SlotAvailability reservations={reservations} />
+
+              <div className="mt-12">
               <ReservationTable title="Upcoming Bookings" rows={upcoming} emptyText="No upcoming bookings yet." admin={isAdmin} onConfirm={async (id) => {
                 try {
                   await setBookingStatus(id, "confirmed");
@@ -188,8 +194,9 @@ export default function ReservedPage() {
                   toast({ title: "Could not confirm", description: e instanceof Error ? e.message : "", variant: "destructive" });
                 }
               }} />
+              </div>
 
-              {past.length > 0 && (
+              {isAdmin && past.length > 0 && (
                 <div className="mt-12">
                   <ReservationTable title="Past Bookings" rows={past} emptyText="" muted admin={isAdmin} />
                 </div>
@@ -199,6 +206,79 @@ export default function ReservedPage() {
         </div>
       </section>
     </Layout>
+  );
+}
+
+function SlotAvailability({ reservations }: { reservations: BookingReservation[] }) {
+  const [day, setDay] = useState<Date>(new Date());
+  const [open, setOpen] = useState(false);
+  const dateStr = format(day, "yyyy-MM-dd");
+  const times = useMemo(() => departureTimeOptionsFor(day), [day]);
+  const now = new Date();
+  const isToday = dateStr === format(now, "yyyy-MM-dd");
+  const nowMinutes = now.getHours() * 60 + now.getMinutes();
+
+  return (
+    <div className="rounded-2xl border border-border bg-card p-5 md:p-6 shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
+        <div>
+          <h2 className="text-xl md:text-2xl font-display font-semibold text-primary">Check Free Slots</h2>
+          <p className="text-muted-foreground text-sm mt-1">
+            We run 2 boats at the same time. Pick a date to see which departure times are still open.
+          </p>
+        </div>
+        <Popover open={open} onOpenChange={setOpen}>
+          <PopoverTrigger asChild>
+            <Button variant="outline" className="gap-2">
+              <CalendarPlus size={16} /> {format(day, "PPP")}
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent className="w-auto p-0" align="end">
+            <Calendar
+              mode="single"
+              selected={day}
+              onSelect={(d) => { if (d) { setDay(d); setOpen(false); } }}
+              disabled={(d) => d < new Date(new Date().setHours(0, 0, 0, 0))}
+              initialFocus
+              className="pointer-events-auto"
+            />
+          </PopoverContent>
+        </Popover>
+      </div>
+
+      <div className="flex flex-wrap gap-4 text-xs text-muted-foreground mb-4">
+        <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full bg-primary" /> Free (2 boats)</span>
+        <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full bg-gold" /> 1 boat left</span>
+        <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full bg-destructive" /> Full</span>
+      </div>
+
+      <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-9 gap-2">
+        {times.map((t) => {
+          const passed = isToday && minutesOfDay(t) <= nowMinutes;
+          // A 1-hour cruise starting at this time
+          const taken = countConflictingBoats(reservations, dateStr, t, 60);
+          const left = Math.max(0, TOTAL_BOOKABLE_BOATS - taken);
+          const cls = passed
+            ? "border-border text-muted-foreground opacity-50"
+            : left === 0
+              ? "border-destructive/40 bg-destructive/10 text-destructive"
+              : left === 1
+                ? "border-gold/50 bg-gold/10 text-foreground"
+                : "border-primary/30 bg-primary/5 text-primary";
+          return (
+            <div key={t} className={`rounded-lg border px-2 py-2 text-center ${cls}`}>
+              <div className="text-sm font-semibold">{formatTimeLabel(t)}</div>
+              <div className="text-[11px]">
+                {passed ? "Passed" : left === 0 ? "Full" : left === 1 ? "1 boat left" : "Free"}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <p className="text-xs text-muted-foreground mt-4">
+        Status shown for a 1-hour cruise. Longer cruises need the following slots free as well.
+      </p>
+    </div>
   );
 }
 
