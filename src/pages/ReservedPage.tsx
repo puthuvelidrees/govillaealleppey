@@ -225,7 +225,7 @@ function SlotAvailability({ reservations }: { reservations: BookingReservation[]
         <div>
           <h2 className="text-xl md:text-2xl font-display font-semibold text-primary">Check Free Slots</h2>
           <p className="text-muted-foreground text-sm mt-1">
-            We run 2 boats at the same time. Pick a date to see which departure times are still open.
+            We run 3 boats at the same time. Pick a date to see which departure times are still open.
           </p>
         </div>
         <Popover open={open} onOpenChange={setOpen}>
@@ -248,7 +248,7 @@ function SlotAvailability({ reservations }: { reservations: BookingReservation[]
       </div>
 
       <div className="flex flex-wrap gap-4 text-xs text-muted-foreground mb-4">
-        <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full bg-primary" /> Free (2 boats)</span>
+        <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full bg-primary" /> Free (3 boats)</span>
         <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full bg-gold" /> 1 boat left</span>
         <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-full bg-destructive" /> Full</span>
       </div>

@@ -1,8 +1,8 @@
 import { supabase } from "@/integrations/supabase/client";
 import { packages } from "@/data/packages";
 
-// 4 boats owned, 2 bookable online at the same time (the rest stay as buffer).
-export const TOTAL_BOOKABLE_BOATS = 2;
+// 4 boats owned, 3 bookable online at the same time (the rest stay as buffer).
+export const TOTAL_BOOKABLE_BOATS = 3;
 
 export interface BookingReservation {
   booking_id: string;
