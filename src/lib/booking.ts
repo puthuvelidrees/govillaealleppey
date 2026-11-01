@@ -17,6 +17,42 @@ export interface BookingReservation {
   source: string;
   created_at: string;
   notes?: string | null;
+  guest_phone?: string | null;
+}
+
+/** WhatsApp link (to the guest) with the confirmed booking details. */
+export function buildConfirmationWhatsAppUrl(r: BookingReservation, bookingId: string): string {
+  const hrs = r.duration_minutes / 60;
+  const [y, m, d] = r.booking_date.split("-");
+  const bookedOn = r.created_at ? new Date(r.created_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "";
+  const msg = [
+    "🚤 *Your Booking Details*",
+    "",
+    `🆔 Booking ID: ${bookingId}`,
+    `👤 Name: ${r.guest_name}`,
+    `📞 Phone: ${r.guest_phone ?? ""}`,
+    `👥 Guests: ${r.guests_count}`,
+    `⏰ Duration: ${hrs} ${hrs === 1 ? "Hour" : "Hours"}`,
+    `📅 Travel Date & Time: ${d}/${m}/${y}, ${formatTimeLabel(r.start_time)}`,
+    `🕒 Booked On: ${bookedOn}`,
+    "",
+    "📍 Location & Car Parking: https://maps.app.goo.gl/s4rotyE9XP5ZgaWZ8",
+    "",
+    "*Thank you for choosing Govillage Alleppey Shikara Boat.* 🙏",
+    "",
+    "Your Booking is Here : https://govillagealleppey.com/booking-status",
+    "",
+    "*Location Address*",
+    "*Chungom Pallathuruthy, Alappuzha*",
+    "*ചുങ്കം പളളാത്തുരുത്തി, ആലപ്പുഴ*",
+    "",
+    "If you have any doubt, please contact us:",
+    "I am always ready to serve you",
+    "https://wa.me/919995519860",
+  ].join("\n");
+  let digits = (r.guest_phone ?? "").replace(/\D/g, "");
+  if (digits.length === 10) digits = "91" + digits;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
 }
 
 export const parseDurationMinutes = (duration: string): number =>
