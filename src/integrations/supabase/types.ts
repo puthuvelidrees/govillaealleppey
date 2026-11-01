@@ -110,6 +110,7 @@ export type Database = {
           guest_name: string | null
           guest_phone: string | null
           guests_count: number | null
+          notes: string | null
           package_name: string | null
           source: string | null
           start_time: string | null
@@ -124,6 +125,7 @@ export type Database = {
           guest_name?: string | null
           guest_phone?: string | null
           guests_count?: number | null
+          notes?: string | null
           package_name?: string | null
           source?: string | null
           start_time?: string | null
@@ -138,6 +140,7 @@ export type Database = {
           guest_name?: string | null
           guest_phone?: string | null
           guests_count?: number | null
+          notes?: string | null
           package_name?: string | null
           source?: string | null
           start_time?: string | null

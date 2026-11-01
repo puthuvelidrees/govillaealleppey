@@ -15,6 +15,13 @@
       "when": 1793321588768,
       "tag": "0001_admin_booking_access",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793507950755,
+      "tag": "0002_booking_payment_pending",
+      "breakpoints": true
     }
   ]
 }
