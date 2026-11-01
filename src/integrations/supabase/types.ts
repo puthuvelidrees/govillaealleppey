@@ -177,6 +177,16 @@ export type Database = {
       }
     }
     Functions: {
+      check_booking_status: {
+        Args: { _phone: string; _utr: string }
+        Returns: {
+          booking_date: string
+          booking_id: string
+          package_name: string
+          start_time: string
+          status: string
+        }[]
+      }
       is_admin: { Args: never; Returns: boolean }
     }
     Enums: {
