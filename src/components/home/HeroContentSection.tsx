@@ -4,7 +4,6 @@ import { Star, Users, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BookingModal } from "@/components/BookingModal";
 import { Link } from "react-router-dom";
-import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { BUSINESS_INFO } from "@/lib/businessInfo";
 
 const containerVariants = {
@@ -109,9 +108,9 @@ export function HeroContentSection() {
             <Star className="w-8 h-8 text-gold" />
             <div className="text-left">
               <p className="font-semibold heading-premium">
-                <AnimatedCounter end={BUSINESS_INFO.stats.googleRating} duration={1500} suffix=".0" /> Rating
+                5.0 ★ Rating
               </p>
-              <p className="text-xs text-muted-foreground">Google Reviews</p>
+              <p className="text-xs text-muted-foreground">60+ Google Reviews</p>
             </div>
           </motion.div>
 
@@ -122,7 +121,7 @@ export function HeroContentSection() {
             <Users className="w-8 h-8 text-gold" />
             <div className="text-left">
               <p className="font-semibold heading-premium">
-                <AnimatedCounter end={BUSINESS_INFO.stats.happyGuests} duration={2000} suffix="+" />
+                {BUSINESS_INFO.stats.happyGuests.toLocaleString("en-IN")}+
               </p>
               <p className="text-xs text-muted-foreground">Happy Guests</p>
             </div>
@@ -135,7 +134,7 @@ export function HeroContentSection() {
             <Clock className="w-8 h-8 text-gold" />
             <div className="text-left">
               <p className="font-semibold heading-premium">
-                <AnimatedCounter end={BUSINESS_INFO.stats.yearsExperience} duration={1500} suffix="+" /> Years
+                {BUSINESS_INFO.stats.yearsExperience}+ Years
               </p>
               <p className="text-xs text-muted-foreground">Experience</p>
             </div>
