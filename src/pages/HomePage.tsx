@@ -358,6 +358,11 @@ export default function HomePage() {
                     <span>{pkg.duration}</span>
                   </div>
                   <p className="text-muted-foreground mb-4">{pkg.description}</p>
+                  <p className="mb-6 text-foreground">
+                    <span className="text-sm text-muted-foreground">Starting from </span>
+                    <span className="text-2xl font-display font-bold text-gold">{pkg.price}</span>
+                    <span className="text-sm text-muted-foreground">/boat (Up to {pkg.maxGuests} Guests)</span>
+                  </p>
 
                   <BookingModal
                     trigger={

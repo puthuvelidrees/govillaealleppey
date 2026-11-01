@@ -149,18 +149,21 @@ export const homePackages = [
     name: "2-Hour Alleppey Shikara Ride",
     duration: "2 Hours",
     price: "₹2,000",
+    maxGuests: 7,
     description: "Best Shikara ride in Alleppey - explore Kuttanadu's narrow canals with our foldable roof boat",
   },
   {
     name: "Kuttanadu Village Backwater Tour",
     duration: "2.5 Hours",
     price: "₹2,500",
+    maxGuests: 7,
     description: "Explore unseen Kuttanadu villages and hidden narrow waterways that large boats cannot reach",
   },
   {
     name: "Sunset Boat Ride Alleppey",
     duration: "1.5 Hours",
     price: "₹1,500",
+    maxGuests: 7,
     description: "Stunning sunset cruise on Alleppey backwaters - best time for backwater photography",
   },
 ];
