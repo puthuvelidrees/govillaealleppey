@@ -34,6 +34,7 @@ import {
   fetchReservations,
   formatTimeLabel,
   shortBookingId,
+  setBookingStatus,
   type BookingReservation,
 } from "@/lib/booking";
 
@@ -138,7 +139,15 @@ export default function ReservedPage() {
 
           {reservations !== null && (
             <>
-              <ReservationTable title="Upcoming Bookings" rows={upcoming} emptyText="No upcoming bookings yet." />
+              <ReservationTable title="Upcoming Bookings" rows={upcoming} emptyText="No upcoming bookings yet." onConfirm={async (id) => {
+                try {
+                  await setBookingStatus(id, "confirmed");
+                  toast({ title: "Booking confirmed" });
+                  load();
+                } catch (e) {
+                  toast({ title: "Could not confirm", description: e instanceof Error ? e.message : "", variant: "destructive" });
+                }
+              }} />
 
               {past.length > 0 && (
                 <div className="mt-12">
@@ -158,7 +167,9 @@ function ReservationTable({
   rows,
   emptyText,
   muted = false,
+  onConfirm,
 }: {
+  onConfirm?: (id: string) => void;
   title: string;
   rows: BookingReservation[];
   emptyText: string;
@@ -185,6 +196,7 @@ function ReservationTable({
                 <th className="px-4 py-3 font-medium">Booking ID</th>
                 <th className="px-4 py-3 font-medium">Status</th>
                 <th className="px-4 py-3 font-medium">Source</th>
+                <th className="px-4 py-3 font-medium">Payment</th>
               </tr>
             </thead>
             <tbody>
@@ -208,6 +220,14 @@ function ReservationTable({
                   </td>
                   <td className={`px-4 py-3 ${muted ? "text-muted-foreground" : ""}`}>
                     {sourceLabels[r.source] ?? r.source}
+                  </td>
+                  <td className="px-4 py-3 text-xs">
+                    <div>{r.notes}</div>
+                    {r.status === "pending" && onConfirm && (
+                      <Button size="sm" className="mt-1 h-7" onClick={() => onConfirm(r.booking_id)}>
+                        Confirm
+                      </Button>
+                    )}
                   </td>
                 </tr>
               ))}

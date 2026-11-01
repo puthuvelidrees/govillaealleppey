@@ -16,6 +16,7 @@ export interface BookingReservation {
   status: string;
   source: string;
   created_at: string;
+  notes?: string | null;
 }
 
 export const parseDurationMinutes = (duration: string): number =>
@@ -158,3 +159,26 @@ export const durationForPackage = (packageName: string): number => {
   const pkg = packages.find((p) => p.name === packageName);
   return pkg ? parseDurationMinutes(pkg.duration) : 60;
 };
+
+// Advance payment: ₹500 per hour of cruise (balance paid at the dock).
+export const ADVANCE_PER_HOUR = 500;
+export const advanceForDuration = (durationMinutes: number): number =>
+  Math.round((durationMinutes / 60) * ADVANCE_PER_HOUR);
+
+export const UPI_ID = "8848851384@cnrb";
+export const UPI_PAYEE = "HANEEFA";
+
+export const upiPayLink = (amount: number, note: string): string =>
+  `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(UPI_PAYEE)}&am=${amount}&cu=INR&tn=${encodeURIComponent(note)}`;
+
+// UPI transaction reference (UTR) is a 12-digit number.
+export const isValidUtr = (value: string): boolean => /^\d{12}$/.test(value.trim());
+
+export async function setBookingStatus(bookingId: string, status: "confirmed" | "cancelled") {
+  const { data, error } = await supabase
+    .from("bookings")
+    .update({ status })
+    .eq("id", bookingId)
+    .select("id");
+  if (error || !data?.length) throw new Error("Only admins can change booking status.");
+}

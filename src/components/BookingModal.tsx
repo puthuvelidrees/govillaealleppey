@@ -27,6 +27,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { packages } from "@/data/packages";
+import { QRCodeSVG } from "qrcode.react";
 import {
   TOTAL_BOOKABLE_BOATS,
   departureTimeOptionsFor,
@@ -37,6 +38,11 @@ import {
   durationForPackage,
   fetchReservations,
   createBooking,
+  advanceForDuration,
+  upiPayLink,
+  isValidUtr,
+  UPI_ID,
+  UPI_PAYEE,
   type BookingReservation,
 } from "@/lib/booking";
 
@@ -56,6 +62,8 @@ interface BookingConfirmation {
   name: string;
   phone: string;
   total: number;
+  advance: number;
+  utr: string;
 }
 
 export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, preSelectedDate }: BookingModalProps) {
@@ -71,6 +79,8 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [confirmation, setConfirmation] = useState<BookingConfirmation | null>(null);
+  const [step, setStep] = useState<"details" | "payment">("details");
+  const [utr, setUtr] = useState("");
   const [dayReservations, setDayReservations] = useState<BookingReservation[]>([]);
 
   // Validate Indian mobile number
@@ -151,6 +161,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
   }, [open, date]);
 
   const durationMinutes = selectedPackage ? durationForPackage(selectedPackage) : 0;
+  const advanceAmount = advanceForDuration(durationMinutes);
   const conflictingBoats =
     date && departureTime && durationMinutes
       ? countConflictingBoats(dayReservations, format(date, "yyyy-MM-dd"), departureTime, durationMinutes)
@@ -188,6 +199,8 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
   useEffect(() => {
     if (open) {
       setConfirmation(null);
+      setStep("details");
+      setUtr("");
       setSubmitError("");
       setSelectedPackage(preSelectedPackage || "");
       setDate(preSelectedDate ? new Date(`${preSelectedDate}T00:00:00`) : undefined);
@@ -226,7 +239,8 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
   const buildWhatsAppMessage = (
     bookingId: string,
     dateLabel = confirmation?.dateLabel,
-    timeLabel = confirmation?.timeLabel
+    timeLabel = confirmation?.timeLabel,
+    utrValue = confirmation?.utr ?? utr
   ) => {
     const message = `🛶 *GoVillage Boat Booking*
 ━━━━━━━━━━━━━━━━━
@@ -237,14 +251,15 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
 👥 Guests: ${guests}
 👤 Name: ${name}
 📞 Phone: ${phone}
-💰 Total: ₹${priceInfo?.total.toLocaleString()} (advance ₹${Math.ceil((priceInfo?.total ?? 0) / 2).toLocaleString()})
+💰 Total: ₹${priceInfo?.total.toLocaleString()} 
+💳 Advance paid: ₹${advanceAmount.toLocaleString()} (UTR: ${utrValue})
 ━━━━━━━━━━━━━━━━━
-✅ Booking confirmed. See you at the dock!`;
+⏳ Advance paid — please verify and confirm my booking.`;
     return `https://wa.me/919995519860?text=${encodeURIComponent(message)}`;
   };
 
   const handleSubmit = async () => {
-    if (!date || !departureTime || !selectedPackage || !guests || !name) {
+    if (!date || !departureTime || !selectedPackage || !guests || !name || !isValidUtr(utr)) {
       return;
     }
 
@@ -261,6 +276,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
         guest_phone: phone,
         guests_count: parseInt(guests, 10),
         source: "online",
+        notes: `UTR: ${utr.trim()} | Advance: ₹${advanceAmount}`,
       });
 
       const dateLabel = format(date, "MMMM d, yyyy");
@@ -275,6 +291,8 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
         name,
         phone,
         total: priceInfo?.total ?? 0,
+        advance: advanceAmount,
+        utr: utr.trim(),
       });
 
       // Trigger confetti celebration
@@ -302,7 +320,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
         });
       }, 150);
 
-      window.open(buildWhatsAppMessage(bookingId), "_blank");
+      window.open(buildWhatsAppMessage(bookingId, dateLabel, timeLabel, utr.trim()), "_blank");
     } catch (err) {
       const msg = err instanceof Error ? err.message : "";
       setSubmitError(
@@ -357,7 +375,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
       <DialogContent className="sm:max-w-[425px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-xl font-display">
-            {confirmation ? "Booking Confirmed!" : "Book Your Journey"}
+            {confirmation ? "Payment Submitted" : step === "payment" ? "Pay Advance" : "Book Your Journey"}
           </DialogTitle>
         </DialogHeader>
 
@@ -369,7 +387,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
                 {shortBookingId(confirmation.id)}
               </p>
               <p className="text-sm text-muted-foreground">
-                Your booking is confirmed and saved. Our booking reference ID:
+                Your booking reference ID. Your slot is held — we will confirm on WhatsApp once your advance is verified.
               </p>
             </div>
 
@@ -396,22 +414,84 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
                   ₹{confirmation.total.toLocaleString()}
                 </span>
               </div>
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-muted-foreground">Advance paid (UTR {confirmation.utr})</span>
+                <span className="text-sm font-medium">₹{confirmation.advance.toLocaleString()}</span>
+              </div>
             </div>
 
             <p className="text-xs text-muted-foreground text-center">
-              A confirmation summary has been sent to WhatsApp. Please pay the advance to lock your slot.
+              Status: Pending payment verification. Send your payment screenshot on WhatsApp for faster confirmation.
             </p>
 
             <div className="flex flex-col gap-2">
               <Button asChild className="bg-gold hover:bg-gold-light text-jet-black font-semibold">
                 <a href={buildWhatsAppMessage(confirmation.id)} target="_blank" rel="noreferrer">
-                  Send Confirmation on WhatsApp
+                  Send Payment Details on WhatsApp
                 </a>
               </Button>
               <Button variant="outline" onClick={() => setOpen(false)}>
                 Done
               </Button>
             </div>
+          </div>
+        ) : step === "payment" ? (
+          <div className="grid gap-4 py-4">
+            <div className="p-4 bg-primary/5 border border-primary/20 rounded-lg space-y-1 text-sm">
+              <p className="font-medium text-primary">{selectedPackage}</p>
+              <p className="text-muted-foreground">
+                {date && format(date, "MMMM d, yyyy")} · {departureTime && formatTimeLabel(departureTime)} · {guests} guests
+              </p>
+              <p className="pt-2">
+                Advance to pay now: <span className="text-lg font-bold text-primary">₹{advanceAmount.toLocaleString()}</span>
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Balance ₹{((priceInfo?.total ?? 0) - advanceAmount).toLocaleString()} payable at the dock.
+              </p>
+            </div>
+
+            <div className="flex flex-col items-center gap-2">
+              <div className="p-3 bg-background border border-border rounded-lg">
+                <QRCodeSVG value={upiPayLink(advanceAmount, "GoVillage boat advance")} size={180} />
+              </div>
+              <p className="text-sm">UPI ID: <span className="font-mono font-medium">{UPI_ID}</span> ({UPI_PAYEE})</p>
+              <Button asChild variant="outline" size="sm" className="sm:hidden w-full">
+                <a href={upiPayLink(advanceAmount, "GoVillage boat advance")}>Pay ₹{advanceAmount.toLocaleString()} with UPI app</a>
+              </Button>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="utr">UPI Transaction ID (UTR, 12 digits)</Label>
+              <Input
+                id="utr"
+                inputMode="numeric"
+                maxLength={12}
+                placeholder="e.g., 412345678901"
+                value={utr}
+                onChange={(e) => setUtr(e.target.value.replace(/\D/g, ""))}
+              />
+              <p className="text-xs text-muted-foreground">
+                Find it in your GPay / PhonePe / Paytm payment details after paying.
+              </p>
+            </div>
+
+            {submitError && (
+              <p className="text-xs text-destructive flex items-start gap-1">
+                <AlertCircle size={14} className="mt-0.5 shrink-0" />
+                {submitError}
+              </p>
+            )}
+
+            <Button
+              onClick={handleSubmit}
+              disabled={!isValidUtr(utr) || submitting}
+              className="w-full bg-gold hover:bg-gold-light text-jet-black font-semibold shadow-lg"
+            >
+              {submitting ? "Submitting..." : "I've Paid — Submit Booking"}
+            </Button>
+            <Button variant="ghost" onClick={() => { setStep("details"); setSubmitError(""); }}>
+              Back
+            </Button>
           </div>
         ) : (
           <div className="grid gap-4 py-4">
@@ -624,14 +704,14 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
           </div>
         )}
 
-        {!confirmation && (
-          /* Submit Button */
+        {!confirmation && step === "details" && (
+          /* Continue to payment */
           <Button
-            onClick={handleSubmit}
+            onClick={() => { setSubmitError(""); setStep("payment"); }}
             disabled={!isFormValid || submitting}
             className="w-full bg-gold hover:bg-gold-light text-jet-black font-semibold shadow-lg"
           >
-            {submitting ? "Confirming your booking..." : "Confirm Booking"}
+            Continue to Pay Advance
           </Button>
         )}
       </DialogContent>
