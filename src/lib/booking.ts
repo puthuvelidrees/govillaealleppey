@@ -24,7 +24,7 @@ export interface BookingReservation {
 export function buildConfirmationWhatsAppUrl(r: BookingReservation, bookingId: string): string {
   const hrs = r.duration_minutes / 60;
   const [y, m, d] = r.booking_date.split("-");
-  const bookedOn = r.created_at ? new Date(r.created_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "";
+  const bookedOn = r.created_at ? new Date(r.created_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" }) : "";
   const msg = [
     "🚤 *Your Booking Details*",
     "",
@@ -51,6 +51,7 @@ export function buildConfirmationWhatsAppUrl(r: BookingReservation, bookingId: s
     "https://wa.me/919995519860",
   ].join("\n");
   let digits = (r.guest_phone ?? "").replace(/\D/g, "");
+  digits = digits.replace(/^0+/, "");
   if (digits.length === 10) digits = "91" + digits;
   return `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
 }
