@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { format } from "date-fns";
-import { CalendarPlus, RefreshCw } from "lucide-react";
+import { CalendarPlus, LogOut, RefreshCw } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { lovable } from "@/integrations/lovable/index";
+import "@lovable.dev/cloud-auth-js/styles.css";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -57,6 +60,28 @@ export default function ReservedPage() {
   const [loadError, setLoadError] = useState("");
   const [dialogOpen, setDialogOpen] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
+
+  useEffect(() => {
+    const check = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      setSignedIn(!!user);
+      if (!user) { setIsAdmin(false); return; }
+      const { data } = await supabase.rpc("is_admin");
+      setIsAdmin(data === true);
+    };
+    check();
+    const { data: sub } = supabase.auth.onAuthStateChange(() => { setTimeout(check, 0); });
+    return () => sub.subscription.unsubscribe();
+  }, []);
+
+  useEffect(() => { if (reservations !== null) load(); }, [isAdmin]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const signIn = async (provider: "google" | "lovable") => {
+    const result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: `${window.location.origin}/reserved` });
+    if (result.error) toast({ title: "Sign-in failed", description: String(result.error.message ?? result.error), variant: "destructive" });
+  };
 
   const load = useCallback(async () => {
     setLoadError("");
@@ -100,12 +125,23 @@ export default function ReservedPage() {
                 reservations included.
               </p>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <Button variant="outline" onClick={load} className="gap-2">
                 <RefreshCw size={16} />
                 Refresh
               </Button>
-              <AddBookingDialog
+              {signedIn && (
+                <Button variant="ghost" onClick={() => supabase.auth.signOut()} className="gap-2">
+                  <LogOut size={16} /> Sign out
+                </Button>
+              )}
+              {!isAdmin && !signedIn && (
+                <>
+                  <Button variant="outline" onClick={() => signIn("google")}>Admin sign in with Google</Button>
+                  <button type="button" className="lovable-auth-button" onClick={() => signIn("lovable")}>Sign in with Lovable</button>
+                </>
+              )}
+              {isAdmin && <AddBookingDialog
                 open={dialogOpen}
                 onOpenChange={setDialogOpen}
                 saving={saving}
@@ -125,9 +161,13 @@ export default function ReservedPage() {
                     variant: "destructive",
                   })
                 }
-              />
+              />}
             </div>
           </div>
+
+          {signedIn && !isAdmin && (
+            <p className="text-destructive text-sm mb-6">This account is not an admin. Sign out and sign in with the admin email.</p>
+          )}
 
           {loadError && (
             <p className="text-destructive text-sm mb-6">{loadError}</p>
@@ -139,7 +179,7 @@ export default function ReservedPage() {
 
           {reservations !== null && (
             <>
-              <ReservationTable title="Upcoming Bookings" rows={upcoming} emptyText="No upcoming bookings yet." onConfirm={async (id) => {
+              <ReservationTable title="Upcoming Bookings" rows={upcoming} emptyText="No upcoming bookings yet." admin={isAdmin} onConfirm={async (id) => {
                 try {
                   await setBookingStatus(id, "confirmed");
                   toast({ title: "Booking confirmed" });
@@ -151,7 +191,7 @@ export default function ReservedPage() {
 
               {past.length > 0 && (
                 <div className="mt-12">
-                  <ReservationTable title="Past Bookings" rows={past} emptyText="" muted />
+                  <ReservationTable title="Past Bookings" rows={past} emptyText="" muted admin={isAdmin} />
                 </div>
               )}
             </>
@@ -168,7 +208,9 @@ function ReservationTable({
   emptyText,
   muted = false,
   onConfirm,
+  admin = false,
 }: {
+  admin?: boolean;
   onConfirm?: (id: string) => void;
   title: string;
   rows: BookingReservation[];
@@ -189,14 +231,14 @@ function ReservationTable({
               <tr className="text-left text-muted-foreground border-b border-border bg-secondary/50">
                 <th className="px-4 py-3 font-medium">Date</th>
                 <th className="px-4 py-3 font-medium">Time</th>
-                <th className="px-4 py-3 font-medium">Guest</th>
-                <th className="px-4 py-3 font-medium">Package</th>
+                {admin && <th className="px-4 py-3 font-medium">Guest</th>}
+                {admin && <th className="px-4 py-3 font-medium">Package</th>}
                 <th className="px-4 py-3 font-medium">Duration</th>
                 <th className="px-4 py-3 font-medium">Boat</th>
-                <th className="px-4 py-3 font-medium">Booking ID</th>
+                {admin && <th className="px-4 py-3 font-medium">Booking ID</th>}
                 <th className="px-4 py-3 font-medium">Status</th>
                 <th className="px-4 py-3 font-medium">Source</th>
-                <th className="px-4 py-3 font-medium">Payment</th>
+                {admin && <th className="px-4 py-3 font-medium">Payment</th>}
               </tr>
             </thead>
             <tbody>
@@ -206,13 +248,13 @@ function ReservationTable({
                   <td className="px-4 py-3 whitespace-nowrap">
                     {formatTimeLabel(r.start_time)}
                   </td>
-                  <td className="px-4 py-3">{r.guest_name}</td>
-                  <td className="px-4 py-3">{r.package_name}</td>
+                  {admin && <td className="px-4 py-3">{r.guest_name}</td>}
+                  {admin && <td className="px-4 py-3">{r.package_name}</td>}
                   <td className="px-4 py-3 whitespace-nowrap">
                     {(r.duration_minutes / 60).toString().replace(/\.5$/, ".5")} hr
                   </td>
                   <td className="px-4 py-3">Boat {r.boat_number}</td>
-                  <td className="px-4 py-3 font-mono text-xs">{shortBookingId(r.booking_id)}</td>
+                  {admin && <td className="px-4 py-3 font-mono text-xs">{shortBookingId(r.booking_id)}</td>}
                   <td className="px-4 py-3">
                     <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-primary/10 text-primary text-xs">
                       {statusLabels[r.status] ?? r.status}
@@ -221,14 +263,14 @@ function ReservationTable({
                   <td className={`px-4 py-3 ${muted ? "text-muted-foreground" : ""}`}>
                     {sourceLabels[r.source] ?? r.source}
                   </td>
-                  <td className="px-4 py-3 text-xs">
+                  {admin && <td className="px-4 py-3 text-xs">
                     <div>{r.notes}</div>
                     {r.status === "pending" && onConfirm && (
                       <Button size="sm" className="mt-1 h-7" onClick={() => onConfirm(r.booking_id)}>
                         Confirm
                       </Button>
                     )}
-                  </td>
+                  </td>}
                 </tr>
               ))}
             </tbody>
