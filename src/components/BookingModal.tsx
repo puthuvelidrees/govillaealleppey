@@ -32,7 +32,6 @@ import {
   TOTAL_BOOKABLE_BOATS,
   departureTimeOptionsFor,
   formatTimeLabel,
-  shortBookingId,
   packageDepartureTimes,
   countConflictingBoats,
   durationForPackage,
@@ -244,7 +243,6 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
   ) => {
     const message = `🛶 *GoVillage Boat Booking*
 ━━━━━━━━━━━━━━━━━
-🎫 Booking ID: ${shortBookingId(bookingId)}
 📦 Package: ${selectedPackage}
 📅 Date: ${dateLabel}
 ⏰ Time: ${timeLabel}
@@ -384,10 +382,11 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
             <div className="flex flex-col items-center text-center gap-3 py-4">
               <CheckCircle2 className="w-16 h-16 text-primary" />
               <p className="text-2xl font-display font-bold text-primary">
-                {shortBookingId(confirmation.id)}
+                Awaiting Verification
               </p>
               <p className="text-sm text-muted-foreground">
-                Your booking reference ID. Your slot is held — we will confirm on WhatsApp once your advance is verified.
+                Your slot is held. Your booking ID will be issued once we verify the advance in our bank. Check anytime on the{" "}
+                <a href="/booking-status" className="underline text-primary">Booking Status</a> page using your phone number and UTR.
               </p>
             </div>
 

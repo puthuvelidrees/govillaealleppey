@@ -11,6 +11,7 @@ const ContactPage = lazy(() => import("@/pages/ContactPage"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 const BlogPage = lazy(() => import("@/pages/BlogPage"));
 const BlogPostPage = lazy(() => import("@/pages/BlogPostPage"));
+const BookingStatusPage = lazy(() => import("@/pages/BookingStatusPage"));
 const ReservedPage = lazy(() => import("@/pages/ReservedPage"));
 
 export function AnimatedRoutes() {
@@ -89,6 +90,14 @@ export function AnimatedRoutes() {
             element={
               <PageTransition>
                 <ReservedPage />
+              </PageTransition>
+            }
+          />
+          <Route
+            path="/booking-status"
+            element={
+              <PageTransition>
+                <BookingStatusPage />
               </PageTransition>
             }
           />
