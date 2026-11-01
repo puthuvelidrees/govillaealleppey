@@ -24,7 +24,18 @@ export const parseDurationMinutes = (duration: string): number =>
 
 // Departure times: 6:00 AM to 6:00 PM, every 30 minutes.
 // On Fridays the midday break applies: 6:00–11:00 AM and 2:00–6:00 PM.
-export function departureTimeOptionsFor(date?: Date): string[] {
+// Sunrise and Sunset tours only depart at their fixed times.
+export const fixedPackageTimes: Record<string, string[]> = {
+  "Sunrise Photography Tour Alleppey": ["06:00"],
+  "Sunset Boat Ride Alleppey": ["16:30", "17:00"],
+};
+
+export function departureTimeOptionsFor(date?: Date, packageName?: string): string[] {
+  const fixed = packageName ? fixedPackageTimes[packageName] : undefined;
+  if (fixed) {
+    if (date && date.getDay() === 5) return fixed.filter((t) => t <= "11:00" || t >= "14:00");
+    return fixed;
+  }
   const push = (times: string[], fromMinutes: number, toMinutes: number) => {
     for (let minutes = fromMinutes; minutes <= toMinutes; minutes += 30) {
       const h = Math.floor(minutes / 60);

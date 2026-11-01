@@ -167,13 +167,18 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
       : 0;
   const boatsLeft = TOTAL_BOOKABLE_BOATS - conflictingBoats;
 
-  // Departure times for the selected date (Fridays skip the 11 AM–2 PM break)
-  const timeOptions = useMemo(() => departureTimeOptionsFor(date), [date]);
+  // Departure times for the selected date and package (Sunrise/Sunset are fixed)
+  const timeOptions = useMemo(
+    () => departureTimeOptionsFor(date, selectedPackage),
+    [date, selectedPackage]
+  );
 
-  // Clear a chosen time that the selected date no longer offers
+  // Clear a chosen time that is no longer offered; auto-pick when only one fits
   useEffect(() => {
     if (departureTime && !timeOptions.includes(departureTime)) {
-      setDepartureTime("");
+      setDepartureTime(timeOptions.length === 1 ? timeOptions[0] : "");
+    } else if (!departureTime && timeOptions.length === 1) {
+      setDepartureTime(timeOptions[0]);
     }
   }, [timeOptions, departureTime]);
 
@@ -182,7 +187,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
     setSelectedPackage(value);
     setPriceKey(prev => prev + 1);
     const recommended = packageDepartureTimes[value];
-    if (recommended && !departureTime) {
+    if (recommended) {
       setDepartureTime(recommended);
       setTimeAutoSelected(true);
       setTimeout(() => setTimeAutoSelected(false), 2000);
