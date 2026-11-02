@@ -116,7 +116,7 @@ export function HeroContentSection() {
         >
           <Zap size={16} className="text-gold shrink-0" />
           Sunrise rides depart at 6:00 AM and sunset rides at 4:30 or 5:00 PM — check today's live slot availability
-          below or lock your slot instantly on <a href={BUSINESS_INFO.links.whatsapp} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-gold">WhatsApp</a>.
+          below or lock your slot instantly on <a href={BUSINESS_INFO.social.whatsapp} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-gold">WhatsApp</a>.
         </motion.p>
 
         {/* Stats with animated counters */}
