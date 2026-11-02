@@ -1,6 +1,6 @@
 import React, { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { Star, Users, Clock } from "lucide-react";
+import { Star, Users, Clock, Sailboat, ShieldCheck, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BookingModal } from "@/components/BookingModal";
 import { Link } from "react-router-dom";
@@ -53,6 +53,12 @@ export function HeroContentSection() {
         initial="hidden"
         animate={isInView ? "visible" : "hidden"}
       >
+        <motion.div variants={itemVariants} className="flex justify-center mb-5">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/15 border border-gold/40 text-gold text-[11px] font-semibold tracking-widest uppercase">
+            <Sailboat size={14} />
+            Alappuzha · Kuttanadu's Only Foldable-Roof Village Shikara
+          </span>
+        </motion.div>
         <motion.p
           variants={itemVariants}
           className="text-gold font-medium tracking-widest uppercase text-sm mb-4"
@@ -68,10 +74,19 @@ export function HeroContentSection() {
         </motion.h1>
         <motion.p
           variants={itemVariants}
-          className="text-lg md:text-xl mb-8 body-refined max-w-3xl mx-auto"
+          className="text-lg md:text-xl mb-4 body-refined max-w-3xl mx-auto"
           style={{ color: '#333333' }}
         >
-          Experience the authentic Kuttanadu with our unique foldable-roof Shikara. Unlike large houseboats, we take you deep into narrow canals and unseen villages to unfold the true beauty of the backwaters.
+          90% of boats in Alleppey are blocked by low village bridges — so most visitors only ever circle the crowded
+          main lake. Our unique foldable-roof Shikara ducks under those bridges into narrow canals and unseen villages
+          houseboats can never reach.
+        </motion.p>
+        <motion.p
+          variants={itemVariants}
+          className="text-sm md:text-base mb-8 font-medium max-w-2xl mx-auto"
+          style={{ color: '#1B4D3E' }}
+        >
+          Don't leave Alleppey having only seen the crowded main lake — the real Kuttanadu is waiting behind the bridges.
         </motion.p>
         <motion.div
           variants={itemVariants}
