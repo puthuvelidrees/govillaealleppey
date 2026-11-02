@@ -130,19 +130,19 @@ export function Navbar() {
         {isOpen && (
           <div className="md:hidden fixed inset-0 top-20 z-40 bg-[#141414] animate-fade-in overflow-y-auto">
             <div className="flex flex-col items-center text-center gap-6 px-6 py-8">
-              {navLinks.map((link) => (
+              {(isHomePage ? homeAnchors : navLinks).map((link) => (
                 <Link
-                  key={link.path}
-                  to={link.path}
+                  key={isHomePage ? link.name : link.path}
+                  to={isHomePage ? (link.hash ? `/#${link.hash}` : "/") : link.path}
                   onClick={() => setIsOpen(false)}
                   className={cn(
                     "text-lg font-medium py-3 transition-colors",
-                    location.pathname === link.path
+                    !isHomePage && location.pathname === link.path
                       ? "text-gold"
                       : "text-white/80 hover:text-white"
                   )}
                 >
-                  {link.name}
+                  {isHomePage ? link.name : link.name}
                 </Link>
               ))}
               <BookingModal
