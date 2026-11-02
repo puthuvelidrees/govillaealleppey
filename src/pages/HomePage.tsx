@@ -225,6 +225,9 @@ export default function HomePage() {
       {/* What You Will See on the Route */}
       <RouteHighlights />
 
+      {/* Curated Route Blueprints (Stop 01 → 07) */}
+      <RouteBlueprints />
+
       {/* About Preview */}
       <section className="relative pt-10 pb-24 bg-white">
         <div className="container mx-auto px-4">
@@ -410,8 +413,20 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Curated Journeys with Vibe Pills */}
+      <CuratedJourneys />
+
+      {/* Kerala Food Section */}
+      <KeralaFood />
+
+      {/* Transparent Per-Boat Rates */}
+      <TransparentRates />
+
+      {/* Complete Backwater Experience Grid */}
+      <ExperienceGrid />
+
       {/* Gallery Preview - Carousel */}
-      <section className="relative py-24 bg-white">
+      <section id="gallery" className="relative py-24 bg-white scroll-mt-24">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">Gallery</p>
