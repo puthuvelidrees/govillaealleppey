@@ -6,7 +6,7 @@ import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { BUSINESS_INFO } from "@/lib/businessInfo";
 
 const recommendedRoute = {
-  badge: "MOST POPULAR · 2.5 HOURS · DEEP VILLAGE & LAKE CRUISE",
+  badge: "RECOMMENDED · 2.5 HOURS · DEEP VILLAGE & LAKE CRUISE",
   title: "Kuttanadu Hidden Canal & Vembanad Experience",
   price: "₹2,500",
   priceNote: "for the entire private boat · up to 7 guests",

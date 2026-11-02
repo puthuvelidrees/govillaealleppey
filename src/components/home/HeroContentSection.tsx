@@ -56,7 +56,7 @@ export function HeroContentSection() {
         <motion.div variants={itemVariants} className="flex justify-center mb-5">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/15 border border-gold/40 text-gold text-[11px] font-semibold tracking-widest uppercase">
             <Sailboat size={14} />
-            Alappuzha · Kuttanadu's Only Foldable-Roof Village Shikara
+            Alappuzha · Foldable-Roof Village Shikara
           </span>
         </motion.div>
         <motion.p
@@ -77,9 +77,9 @@ export function HeroContentSection() {
           className="text-lg md:text-xl mb-4 body-refined max-w-3xl mx-auto"
           style={{ color: '#333333' }}
         >
-          90% of boats in Alleppey are blocked by low village bridges — so most visitors only ever circle the crowded
-          main lake. Our unique foldable-roof Shikara ducks under those bridges into narrow canals and unseen villages
-          houseboats can never reach.
+          Large houseboats and tall fixed-roof boats are blocked by low village bridges — so their cruises stay on the
+          wide, busy main waterways. Our foldable-roof Shikara ducks under those bridges into narrow canals and quiet
+          villages houseboats can't reach.
         </motion.p>
         <motion.p
           variants={itemVariants}
@@ -115,7 +115,8 @@ export function HeroContentSection() {
           className="flex items-center justify-center gap-2 text-sm font-medium text-foreground/80 mb-10 px-4"
         >
           <Zap size={16} className="text-gold shrink-0" />
-          Only one Sunrise (6:00 AM) and one Golden Sunset slot per boat each day — they sell out first.
+          Sunrise rides depart at 6:00 AM and sunset rides at 4:30 or 5:00 PM — check today's live slot availability on
+          our <Link to="/reserved" className="underline underline-offset-2 hover:text-gold">Reserved page</Link>.
         </motion.p>
 
         {/* Stats with animated counters */}

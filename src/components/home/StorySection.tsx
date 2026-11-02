@@ -22,13 +22,13 @@ export function StorySection() {
                 Village Immersion · Beyond the Tourist Crowd
               </p>
               <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-6 heading-premium">
-                What 90% of Tourists Miss in Alleppey{" "}
+                The Side of Alleppey Large Boats Can't Reach{" "}
                 <span className="text-gradient-gold">(And How You Can See It All)</span>
               </h2>
               <p className="text-muted-foreground body-refined mb-6">
                 Massive houseboats and tall fixed-roof boats are physically restricted to wide, busy commercial
                 waterways — they simply cannot pass under the low stone bridges of Pallathuruthy and inner Kuttanadu.
-                So most visitors circle the crowded main lake and never see the real Venice of the East.
+                So their cruises stay on the wide, busy main waterways.
               </p>
               <p className="text-muted-foreground body-refined mb-8">
                 Right behind those low bridges lie mirror-calm narrow canals, locals fishing from their front yards,
@@ -39,8 +39,8 @@ export function StorySection() {
 
               <div className="bg-gold/5 border-l-2 border-gold rounded-r-xl p-5 mb-8">
                 <p className="text-foreground/90 leading-relaxed font-medium">
-                  "If you visit Alleppey and only cruise the wide main river, you've only seen 20% of the backwaters.
-                  Come see the hidden 80% with us."
+                  "If you visit Alleppey and only cruise the wide main river, you'll miss the village canals that make
+                  Kuttanadu special. Cross the low bridges with us and see the other side of the backwaters."
                 </p>
               </div>
 
@@ -48,7 +48,7 @@ export function StorySection() {
                 <BookingModal
                   trigger={
                     <Button variant="gold" className="font-semibold group">
-                      See the Hidden 80% — Book Your Ride
+                      See the Village Canals — Book Your Ride
                       <ArrowRight size={18} className="arrow-slide" />
                     </Button>
                   }
