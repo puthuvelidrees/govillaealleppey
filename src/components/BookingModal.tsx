@@ -288,6 +288,14 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
     setSubmitting(true);
     setSubmitError("");
 
+    // Recheck live boat availability before confirming the booking.
+    const stillFree = await recheckAvailability();
+    if (!stillFree) {
+      setSubmitting(false);
+      setSubmitError("All boats are already booked for this time slot. Please Contact +919995519860 .");
+      return;
+    }
+
     try {
       const bookingId = await createBooking({
         booking_date: format(date, "yyyy-MM-dd"),
@@ -499,10 +507,25 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
             </div>
 
             {submitError && (
-              <p className="text-xs text-destructive flex items-start gap-1">
-                <AlertCircle size={14} className="mt-0.5 shrink-0" />
-                {submitError}
-              </p>
+              <div className="p-3 rounded-lg bg-destructive/10 border border-destructive/30 space-y-2">
+                <p className="text-xs text-destructive flex items-start gap-1">
+                  <AlertCircle size={14} className="mt-0.5 shrink-0" />
+                  {submitError}
+                </p>
+                {/book|capacity|available|boat/i.test(submitError) && date && departureTime && (
+                  <Button asChild size="sm" className="w-full bg-gold hover:bg-gold-light text-jet-black font-semibold">
+                    <a
+                      href={`https://wa.me/919995519860?text=${encodeURIComponent(
+                        `Hi GoVillage, all boats are booked for ${format(date, "MMMM d, yyyy")} at ${formatTimeLabel(departureTime)}${selectedPackage ? ` (${selectedPackage})` : ""}. Is there any other option?`
+                      )}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Message us on WhatsApp
+                    </a>
+                  </Button>
+                )}
+              </div>
             )}
 
             <Button
@@ -730,11 +753,20 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
         {!confirmation && step === "details" && (
           /* Continue to payment */
           <Button
-            onClick={() => { setSubmitError(""); setStep("payment"); }}
-            disabled={!isFormValid || submitting}
+            onClick={async () => {
+              setSubmitError("");
+              // Recheck live availability before showing the payment step.
+              const stillFree = await recheckAvailability();
+              if (!stillFree) {
+                setSubmitError("All boats are already booked for this time slot. Please Contact +919995519860 .");
+                return;
+              }
+              setStep("payment");
+            }}
+            disabled={!isFormValid || submitting || checking}
             className="w-full bg-gold hover:bg-gold-light text-jet-black font-semibold shadow-lg"
           >
-            Continue to Pay Advance
+            {checking ? "Checking availability…" : "Continue to Pay Advance"}
           </Button>
         )}
       </DialogContent>
