@@ -23,6 +23,7 @@ const journeys = [
     title: "Kuttanadu Village & Narrow Canal Cruise",
     badge: "FLEXIBLE DAY SLOTS · 2.5 HOURS · FOLDABLE-ROOF SHIKARA",
     copy: "Fold the roof down to pass under low bridges into narrow canals, emerald paddy fields, and authentic Kuttanadu villages.",
+    fomo: "Go where houseboats can't — this is the hidden 80% of Alleppey that most visitors never see.",
     vibes: ["Foldable Roof Pass", "Narrow Canals", "Kuttanad Fields", "Eagle Point"],
     image: villageImg,
     alt: "Foldable-roof Shikara entering a narrow Kuttanadu canal",
