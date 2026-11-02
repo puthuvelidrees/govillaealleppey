@@ -15,6 +15,18 @@ const navLinks = [
   { name: "Contact", path: "/contact" },
 ];
 
+// Quick scroll anchors shown on the homepage
+const homeAnchors = [
+  { name: "Home", hash: "" },
+  { name: "Routes", hash: "routes" },
+  { name: "Experiences", hash: "experiences" },
+  { name: "Food", hash: "food" },
+  { name: "Pricing", hash: "pricing" },
+  { name: "Reviews", hash: "reviews" },
+  { name: "Gallery", hash: "gallery" },
+  { name: "Location", hash: "location" },
+];
+
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -59,30 +71,43 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={cn(
-                  "text-sm font-medium tracking-wide transition-colors relative",
-                  scrolled || !isHomePage ? "text-foreground/80 hover:text-primary" : "text-white/90 hover:text-white",
-                  location.pathname === link.path
-                    ? scrolled || !isHomePage ? "text-primary" : "text-white"
-                    : "",
-                  "after:absolute after:bottom-[-4px] after:left-0 after:h-0.5 after:bg-gold after:transition-all after:duration-300",
-                  location.pathname === link.path
-                    ? "after:w-full"
-                    : "after:w-0 hover:after:w-full"
-                )}
-              >
-                {link.name}
-              </Link>
-            ))}
+          <div className={cn("hidden md:flex items-center", isHomePage ? "gap-6" : "gap-8")}>
+            {(isHomePage ? homeAnchors : navLinks).map((link) =>
+              isHomePage ? (
+                <Link
+                  key={link.name}
+                  to={link.hash ? `/#${link.hash}` : "/"}
+                  className={cn(
+                    "text-[13px] font-medium tracking-wide transition-colors relative text-white/90 hover:text-white",
+                    "after:absolute after:bottom-[-4px] after:left-0 after:h-0.5 after:bg-gold after:transition-all after:duration-300 after:w-0 hover:after:w-full"
+                  )}
+                >
+                  {link.name}
+                </Link>
+              ) : (
+                <Link
+                  key={link.name}
+                  to={link.path}
+                  className={cn(
+                    "text-sm font-medium tracking-wide transition-colors relative",
+                    scrolled || !isHomePage ? "text-foreground/80 hover:text-primary" : "text-white/90 hover:text-white",
+                    location.pathname === link.path
+                      ? scrolled || !isHomePage ? "text-primary" : "text-white"
+                      : "",
+                    "after:absolute after:bottom-[-4px] after:left-0 after:h-0.5 after:bg-gold after:transition-all after:duration-300",
+                    location.pathname === link.path
+                      ? "after:w-full"
+                      : "after:w-0 hover:after:w-full"
+                  )}
+                >
+                  {link.name}
+                </Link>
+              )
+            )}
             <BookingModal
               trigger={
                 <Button variant="gold" className="font-semibold shadow-lg">
-                  Book Now
+                  {isHomePage ? "Book Your Ride" : "Book Now"}
                 </Button>
               }
             />
