@@ -91,7 +91,8 @@ export function Navbar() {
                   key={link.name}
                   to={link.hash ? `/#${link.hash}` : "/"}
                   className={cn(
-                    "text-[13px] font-medium tracking-wide transition-colors relative text-white/90 hover:text-white",
+                    "text-[13px] font-medium tracking-wide transition-colors relative",
+                    scrolled ? "text-foreground/80 hover:text-primary" : "text-white/90 hover:text-white",
                     "after:absolute after:bottom-[-4px] after:left-0 after:h-0.5 after:bg-gold after:transition-all after:duration-300 after:w-0 hover:after:w-full"
                   )}
                 >
