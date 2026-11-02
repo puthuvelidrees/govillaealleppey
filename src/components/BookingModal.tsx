@@ -74,6 +74,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [phoneError, setPhoneError] = useState("");
+  const [checking, setChecking] = useState(false);
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
@@ -143,21 +144,6 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
     }
   }, [selectedPackage, minGuests, guests, packageDetails]);
 
-  // Live boat availability for the chosen date + time window
-  useEffect(() => {
-    if (!open || !date) return;
-    let active = true;
-    fetchReservations()
-      .then((rows) => {
-        if (active) setDayReservations(rows);
-      })
-      .catch(() => {
-        if (active) setDayReservations([]);
-      });
-    return () => {
-      active = false;
-    };
-  }, [open, date]);
 
   const durationMinutes = selectedPackage ? durationForPackage(selectedPackage) : 0;
   const advanceAmount = advanceForDuration(durationMinutes);
@@ -166,6 +152,39 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
       ? countConflictingBoats(dayReservations, format(date, "yyyy-MM-dd"), departureTime, durationMinutes)
       : 0;
   const boatsLeft = TOTAL_BOOKABLE_BOATS - conflictingBoats;
+
+  // Live boat availability for the chosen date + time window
+  const refreshAvailability = async () => {
+    try {
+      const rows = await fetchReservations();
+      setDayReservations(rows);
+    } catch {
+      setDayReservations([]);
+    }
+  };
+
+  // Recheck live availability right before confirming: true when a boat is still free.
+  const recheckAvailability = async (): Promise<boolean> => {
+    if (!date || !departureTime || !durationMinutes) return true;
+    setChecking(true);
+    let fresh: BookingReservation[] = [];
+    try {
+      fresh = await fetchReservations();
+    } catch {
+      fresh = [];
+    }
+    setDayReservations(fresh);
+    setChecking(false);
+    return (
+      countConflictingBoats(fresh, format(date, "yyyy-MM-dd"), departureTime, durationMinutes) <
+      TOTAL_BOOKABLE_BOATS
+    );
+  };
+
+  useEffect(() => {
+    if (!open || !date) return;
+    refreshAvailability();
+  }, [open, date]);
 
   // Departure times for the selected date and package (Sunrise/Sunset are fixed)
   const timeOptions = useMemo(
