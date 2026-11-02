@@ -1,4 +1,5 @@
-import { Check, ChevronRight } from "lucide-react";
+import { Check, ChevronRight, Ban } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { BookingModal } from "@/components/BookingModal";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
@@ -10,6 +11,7 @@ const recommendedRoute = {
   price: "₹2,500",
   priceNote: "for the entire private boat · up to 7 guests",
   package: "Kuttanadu Village Backwater Tour",
+  lowBridgeStop: 1,
   stops: [
     "Pallathuruthy Boarding (Near Raja Tea Shop)",
     "Low-Bridge Foldable Roof Pass",
@@ -29,6 +31,7 @@ const loopRoute = {
   price: "₹2,000",
   priceNote: "for the entire private boat · up to 7 guests",
   package: "2-Hour Alleppey Shikara Ride",
+  lowBridgeStop: 2,
   stops: [
     "Pallathuruthy Starting Point",
     "Shaded Palm-Lined Village Canals",
@@ -66,10 +69,23 @@ function RouteCard({
           <ol className="space-y-3 mb-6">
             {route.stops.map((stop, i) => (
               <li key={i} className="flex items-start gap-3">
-                <span className="shrink-0 w-6 h-6 rounded-full bg-primary/10 text-primary text-xs font-semibold flex items-center justify-center">
+                <span className={cn(
+                  "shrink-0 w-6 h-6 rounded-full text-xs font-semibold flex items-center justify-center",
+                  i === route.lowBridgeStop ? "bg-gold text-jet-black" : "bg-primary/10 text-primary"
+                )}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="text-sm text-muted-foreground leading-snug pt-0.5">{stop}</span>
+                <span className="text-sm leading-snug pt-0.5">
+                  <span className={i === route.lowBridgeStop ? "text-foreground font-semibold" : "text-muted-foreground"}>
+                    {stop}
+                  </span>
+                  {i === route.lowBridgeStop && (
+                    <span className="mt-1 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gold/15 text-gold text-[10px] font-semibold tracking-wider uppercase w-fit">
+                      <Ban size={11} />
+                      Houseboats can't enter — our roof folds down here
+                    </span>
+                  )}
+                </span>
               </li>
             ))}
           </ol>

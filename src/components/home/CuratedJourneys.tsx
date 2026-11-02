@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { BookingModal } from "@/components/BookingModal";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
+import { Zap } from "lucide-react";
 
 const sunriseImg = "/images/tour-backwaters.webp";
 const villageImg = "/images/tour-shikara.webp";
@@ -11,6 +12,7 @@ const journeys = [
     title: "Sunrise Cruise",
     badge: "6:00 AM · 3 HOURS · PRIVATE SHIKARA",
     copy: "Start your day on mirror-calm backwaters, surrounded by waking village life, kingfishers, and golden morning light.",
+    fomo: "The most peaceful hours in Kerala — mirror-calm water and zero boat traffic before the crowds wake up.",
     vibes: ["Morning Mist", "Bird Watching", "Quiet Waters", "Morning Tea Stop"],
     image: sunriseImg,
     alt: "Mirror-calm Kuttanadu backwaters at sunrise",
@@ -22,6 +24,7 @@ const journeys = [
     title: "Kuttanadu Village & Narrow Canal Cruise",
     badge: "FLEXIBLE DAY SLOTS · 2.5 HOURS · FOLDABLE-ROOF SHIKARA",
     copy: "Fold the roof down to pass under low bridges into narrow canals, emerald paddy fields, and authentic Kuttanadu villages.",
+    fomo: "Go where houseboats can't — this is the hidden 80% of Alleppey that most visitors never see.",
     vibes: ["Foldable Roof Pass", "Narrow Canals", "Kuttanad Fields", "Eagle Point"],
     image: villageImg,
     alt: "Foldable-roof Shikara entering a narrow Kuttanadu canal",
@@ -33,6 +36,7 @@ const journeys = [
     title: "Golden Sunset Cruise",
     badge: "4:30 PM / 5:00 PM · 1.5 HOURS · PRIVATE SHIKARA",
     copy: "Watch the backwaters turn golden as the sun slowly dips below Kerala's palm-lined horizon — our best slot for family & couple photography.",
+    fomo: "Only one golden-sunset slot per boat each day — our fastest-selling experience for couples & families!",
     vibes: ["Golden Reflections", "Cool Breeze", "Open Roof View", "Sunset Photography"],
     image: sunsetImg,
     alt: "Golden sunset over the Alleppey backwaters",
@@ -78,7 +82,11 @@ export function CuratedJourneys() {
                 </div>
                 <div className="p-6 flex flex-col flex-1">
                   <h3 className="text-xl font-display font-semibold text-foreground mb-3 heading-premium">{j.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-5">{j.copy}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-3">{j.copy}</p>
+                  <p className="flex items-start gap-1.5 text-xs font-medium text-gold bg-gold/5 border border-gold/20 rounded-lg px-3 py-2 mb-5">
+                    <Zap size={13} className="shrink-0 mt-0.5" />
+                    {j.fomo}
+                  </p>
                   <div className="flex flex-wrap gap-2 mb-6">
                     {j.vibes.map((vibe) => (
                       <span
