@@ -142,7 +142,7 @@ export function Navbar() {
                       : "text-white/80 hover:text-white"
                   )}
                 >
-                  {isHomePage ? link.name : link.name}
+                  {link.name}
                 </Link>
               ))}
               <BookingModal
