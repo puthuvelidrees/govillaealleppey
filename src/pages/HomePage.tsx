@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -40,6 +41,12 @@ import WaveDivider from "@/components/ui/WaveDivider";
 import { HeroContentSection } from "@/components/home/HeroContentSection";
 import { HeroBookingBar } from "@/components/home/HeroBookingBar";
 import { RouteHighlights } from "@/components/home/RouteHighlights";
+import { RouteBlueprints } from "@/components/home/RouteBlueprints";
+import { CuratedJourneys } from "@/components/home/CuratedJourneys";
+import { KeralaFood } from "@/components/home/KeralaFood";
+import { TransparentRates } from "@/components/home/TransparentRates";
+import { ExperienceGrid } from "@/components/home/ExperienceGrid";
+import { EditorialGallery } from "@/components/home/EditorialGallery";
 
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 import { ImageWithSkeleton } from "@/components/ui/image-skeleton";
@@ -131,6 +138,18 @@ const testimonials = [
 ];
 
 export default function HomePage() {
+  const location = useLocation();
+
+  // Smooth-scroll to #hash anchors (Routes, Food, Pricing, ...) from the navbar
+  useEffect(() => {
+    if (!location.hash) return;
+    const el = document.getElementById(location.hash.slice(1));
+    if (el) {
+      // slight delay so lazy route content is mounted before scrolling
+      window.setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+    }
+  }, [location]);
+
   // FAQ Schema JSON-LD for rich snippets
   useEffect(() => {
     const faqSchema = {
