@@ -17,6 +17,7 @@ const routeStops = [
     icon: ArrowDownToLine,
     title: "Low Bridges (Foldable Roof)",
     description: "Watch us fold the roof down to slip under low bridges.",
+    withVideo: true,
   },
   {
     icon: Bird,
@@ -72,6 +73,7 @@ export function RouteHighlights() {
                     <p className="text-muted-foreground text-xs lg:text-sm leading-relaxed">
                       {stop.description}
                     </p>
+                    {"withVideo" in stop && stop.withVideo && <LowBridgeVideo />}
                   </div>
                 </div>
               </StaggerItem>
