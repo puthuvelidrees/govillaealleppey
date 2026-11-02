@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { BookingModal } from "@/components/BookingModal";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
-import { ImageWithSkeleton } from "@/components/ui/image-skeleton";
 
 const sunriseImg = "/images/tour-backwaters.webp";
 const villageImg = "/images/tour-shikara.webp";
@@ -15,6 +14,7 @@ const journeys = [
     vibes: ["Morning Mist", "Bird Watching", "Quiet Waters", "Morning Tea Stop"],
     image: sunriseImg,
     alt: "Mirror-calm Kuttanadu backwaters at sunrise",
+    imgPosition: "50% 45%",
     pkg: "Sunrise Photography Tour Alleppey",
     cta: "Explore Sunrise Cruise",
   },
@@ -25,6 +25,7 @@ const journeys = [
     vibes: ["Foldable Roof Pass", "Narrow Canals", "Kuttanad Fields", "Eagle Point"],
     image: villageImg,
     alt: "Foldable-roof Shikara entering a narrow Kuttanadu canal",
+    imgPosition: "50% 78%",
     pkg: "Kuttanadu Village Backwater Tour",
     cta: "Explore Village Cruise",
   },
@@ -35,6 +36,7 @@ const journeys = [
     vibes: ["Golden Reflections", "Cool Breeze", "Open Roof View", "Sunset Photography"],
     image: sunsetImg,
     alt: "Golden sunset over the Alleppey backwaters",
+    imgPosition: "50% 40%",
     pkg: "Sunset Boat Ride Alleppey",
     cta: "Explore Sunset Cruise",
   },
@@ -62,9 +64,12 @@ export function CuratedJourneys() {
             <StaggerItem key={index}>
               <div className="group h-full flex flex-col bg-background border-0 rounded-2xl shadow-luxury overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:ring-2 hover:ring-gold/40 hover:shadow-[0_0_20px_rgba(183,134,40,0.3)]">
                 <div className="relative aspect-[4/3] overflow-hidden">
-                  <ImageWithSkeleton
+                  <img
                     src={j.image}
                     alt={j.alt}
+                    loading="lazy"
+                    decoding="async"
+                    style={{ objectPosition: j.imgPosition }}
                     className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
                   />
                   <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-gold text-jet-black text-[11px] font-semibold tracking-wider shadow-md">

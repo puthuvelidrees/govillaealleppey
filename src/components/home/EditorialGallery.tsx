@@ -45,9 +45,14 @@ export function EditorialGallery() {
               to="/gallery"
               className="group block relative overflow-hidden rounded-2xl aspect-[4/3] shadow-luxury transition-all duration-500 hover:-translate-y-1 hover:ring-2 hover:ring-gold/50 hover:shadow-[0_0_20px_rgba(183,134,40,0.3)]"
             >
-              <ImageWithSkeleton
+              <img
                 src={m.img}
                 alt={m.alt}
+                loading="lazy"
+                decoding="async"
+                width={864}
+                height={649}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-jet-black/80 via-jet-black/10 to-transparent" />
