@@ -35,6 +35,7 @@ const journeys = [
     title: "Golden Sunset Cruise",
     badge: "4:30 PM / 5:00 PM · 1.5 HOURS · PRIVATE SHIKARA",
     copy: "Watch the backwaters turn golden as the sun slowly dips below Kerala's palm-lined horizon — our best slot for family & couple photography.",
+    fomo: "Only one golden-sunset slot per boat each day — our fastest-selling experience for couples & families!",
     vibes: ["Golden Reflections", "Cool Breeze", "Open Roof View", "Sunset Photography"],
     image: sunsetImg,
     alt: "Golden sunset over the Alleppey backwaters",
@@ -80,7 +81,11 @@ export function CuratedJourneys() {
                 </div>
                 <div className="p-6 flex flex-col flex-1">
                   <h3 className="text-xl font-display font-semibold text-foreground mb-3 heading-premium">{j.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-5">{j.copy}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-3">{j.copy}</p>
+                  <p className="flex items-start gap-1.5 text-xs font-medium text-gold bg-gold/5 border border-gold/20 rounded-lg px-3 py-2 mb-5">
+                    <Zap size={13} className="shrink-0 mt-0.5" />
+                    {j.fomo}
+                  </p>
                   <div className="flex flex-wrap gap-2 mb-6">
                     {j.vibes.map((vibe) => (
                       <span
