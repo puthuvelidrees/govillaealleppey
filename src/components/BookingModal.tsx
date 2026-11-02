@@ -566,6 +566,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
                     selected={date}
                     onSelect={(selectedDate) => {
                       setDate(selectedDate);
+                      setSubmitError("");
                       setCalendarOpen(false);
                     }}
                     disabled={(date) => date < new Date(new Date().setHours(0, 0, 0, 0))}
