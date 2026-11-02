@@ -1,13 +1,13 @@
 import { LandingShell } from "@/components/seo/LandingShell";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { Link } from "react-router-dom";
-import { ArrowRight, Camera, Heart, MoonStar, Snacks, Users, Clock, Waves } from "lucide-react";
+import { ArrowRight, Camera, Heart, MoonStar, Cookie, Users, Clock } from "lucide-react";
 
 const highlights = [
   { icon: MoonStar, title: "Golden hour on the water", text: "Depart at 4:30 or 5:00 PM and watch the sky turn orange, pink and violet — perfectly mirrored on calm Kuttanadu waters." },
   { icon: Camera, title: "Sunset photography", text: "Silhouetted coconut palms, fishermen casting nets at dusk, and reflections that need no filter. Your guide knows the best vantage points." },
   { icon: Heart, title: "Made for couples", text: "A private boat for just the two of you — the most romantic way to end a day in Alleppey. Minimum 2 guests." },
-  { icon: Snacks, title: "Light snacks included", text: "Evening snacks served on board while you drift past the village banks as the light fades." },
+  { icon: Cookie, title: "Light snacks included", text: "Evening snacks served on board while you drift past the village banks as the light fades." },
   { icon: Users, title: "Perfect for families too", text: "Up to 7 guests on one private boat. Lifejackets for all ages and a calm, sheltered route." },
   { icon: Clock, title: "Just 1.5 hours", text: "A short, sweet cruise that fits any itinerary — ₹1,500 per boat, or extend it for ₹1,000 per extra hour." },
 ];

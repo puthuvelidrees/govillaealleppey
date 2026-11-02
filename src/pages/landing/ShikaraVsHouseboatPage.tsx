@@ -1,7 +1,7 @@
 import { LandingShell } from "@/components/seo/LandingShell";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { Link } from "react-router-dom";
-import { ArrowRight, Anchor, Clock, IndianRupee, Users, Waves, X } from "lucide-react";
+import { ArrowRight, Anchor, Clock, IndianRupee, Users } from "lucide-react";
 import { Check } from "lucide-react";
 
 const comparison = [
