@@ -41,6 +41,7 @@ import WaveDivider from "@/components/ui/WaveDivider";
 import { HeroContentSection } from "@/components/home/HeroContentSection";
 import { HeroBookingBar } from "@/components/home/HeroBookingBar";
 import { RouteHighlights } from "@/components/home/RouteHighlights";
+import { StorySection } from "@/components/home/StorySection";
 import { RouteBlueprints } from "@/components/home/RouteBlueprints";
 import { CuratedJourneys } from "@/components/home/CuratedJourneys";
 import { KeralaFood } from "@/components/home/KeralaFood";
@@ -226,6 +227,7 @@ export default function HomePage() {
       <RouteHighlights />
 
       {/* Curated Route Blueprints (Stop 01 → 07) */}
+      <StorySection />
       <RouteBlueprints />
 
       {/* About Preview */}
