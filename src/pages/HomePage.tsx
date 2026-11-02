@@ -437,6 +437,9 @@ export default function HomePage() {
             <p className="text-[#333333] body-refined">Explore the beauty that awaits you on our Shikara boat tours.</p>
           </div>
 
+          {/* Numbered editorial story cards (01–04) */}
+          <EditorialGallery />
+
           {/* Auto-scrolling Carousel */}
           <Carousel
             opts={{
@@ -504,7 +507,7 @@ export default function HomePage() {
       </section>
 
       {/* Testimonials with Google Reviews Badge */}
-      <section className="relative py-24 grain-overlay" style={{ backgroundColor: '#1B4D3E' }}>
+      <section id="reviews" className="relative py-24 grain-overlay scroll-mt-24" style={{ backgroundColor: '#1B4D3E' }}>
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <p className="font-medium tracking-widest uppercase text-sm mb-4" style={{ color: '#C5A059' }}>Testimonials</p>
@@ -632,7 +635,7 @@ export default function HomePage() {
       </section>
 
       {/* Location */}
-      <section className="py-24 bg-white">
+      <section id="location" className="py-24 bg-white scroll-mt-24">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
