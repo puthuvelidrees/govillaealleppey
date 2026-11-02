@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { BookingModal } from "@/components/BookingModal";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
+import { Zap } from "lucide-react";
 
 const sunriseImg = "/images/tour-backwaters.webp";
 const villageImg = "/images/tour-shikara.webp";
