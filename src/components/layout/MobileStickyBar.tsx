@@ -5,7 +5,7 @@ import { BUSINESS_INFO } from "@/lib/businessInfo";
 export function MobileStickyBar() {
   const msg = "Hi GoVillage, I want to book a Shikara boat tour.";
   return (
-    <div className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-background/95 backdrop-blur-md border-t border-border shadow-[0_-4px_20px_rgba(0,0,0,0.12)]" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
+    <div className="mobile-overlay-hide fixed bottom-0 inset-x-0 z-40 md:hidden bg-background/95 backdrop-blur-md border-t border-border shadow-[0_-4px_20px_rgba(0,0,0,0.12)]" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
       <div className="flex items-center justify-between gap-3 px-4 pt-3 pb-3">
         <div>
           <p className="text-xs text-muted-foreground leading-tight">Starting</p>

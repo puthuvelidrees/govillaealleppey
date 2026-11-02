@@ -48,13 +48,15 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Lock background scrolling while the mobile menu is open
+  // Lock background scrolling and hide overlay bars while the mobile menu is open
   useEffect(() => {
     if (!isOpen) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    document.body.dataset.menuOpen = "1";
     return () => {
       document.body.style.overflow = prev;
+      delete document.body.dataset.menuOpen;
     };
   }, [isOpen]);
 
