@@ -53,7 +53,7 @@ export function ContactFAB() {
   ];
 
   return (
-    <div className="fixed bottom-24 right-6 md:bottom-6 z-50 flex flex-col items-end gap-2">
+    <div className="fixed bottom-24 right-6 md:bottom-6 z-50 flex flex-col items-end gap-2" style={{ bottom: "calc(6.5rem + env(safe-area-inset-bottom))" }}>
       <AnimatePresence>
         {isOpen && (
           <motion.div
