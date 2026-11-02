@@ -1,5 +1,6 @@
 import { Anchor, Waves, ArrowDownToLine, Bird, Wheat, UtensilsCrossed } from "lucide-react";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
+import { LowBridgeVideo } from "./LowBridgeVideo";
 
 const routeStops = [
   {
