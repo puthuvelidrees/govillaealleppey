@@ -1,4 +1,4 @@
-import { Check, ArrowRight } from "lucide-react";
+import { Check, ArrowRight, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BookingModal } from "@/components/BookingModal";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
@@ -51,6 +51,13 @@ export function TransparentRates() {
                 <span className="text-lg text-muted-foreground"> / hour</span>
               </p>
 
+              <div className="bg-gold/5 border border-gold/20 rounded-xl px-5 py-4 mb-8 max-w-sm mx-auto">
+                <p className="text-sm text-foreground/90 leading-relaxed">
+                  <span className="font-semibold text-foreground">Less than ₹170 per person per hour</span> when a
+                  family of 6 shares — for your own 100% private boat and a local Kuttanadu guide!
+                </p>
+              </div>
+
               <ul className="space-y-3 text-left max-w-sm mx-auto mb-10">
                 {included.map((item) => (
                   <li key={item} className="flex items-start gap-3">
@@ -74,9 +81,12 @@ export function TransparentRates() {
                   </a>
                 </Button>
               </div>
-              <p className="text-xs text-muted-foreground mt-6">
-                Advance is ₹{RATE_PER_HOUR.toLocaleString("en-IN")} per hour to lock your slot · pay the rest at
-                boarding · free rescheduling on request.
+              <p className="flex items-start justify-center gap-2 text-sm font-medium text-foreground/90 mt-6 mb-3">
+                <Zap size={16} className="text-gold shrink-0 mt-0.5" />
+                Sunrise & Sunset slots fill up fast — only one of each per boat each day.
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Advance is ₹500 per hour to lock your slot · pay the rest at boarding · free rescheduling on request.
               </p>
             </div>
           </div>

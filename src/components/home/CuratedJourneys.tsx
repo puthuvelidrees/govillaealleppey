@@ -11,6 +11,7 @@ const journeys = [
     title: "Sunrise Cruise",
     badge: "6:00 AM · 3 HOURS · PRIVATE SHIKARA",
     copy: "Start your day on mirror-calm backwaters, surrounded by waking village life, kingfishers, and golden morning light.",
+    fomo: "The most peaceful hours in Kerala — mirror-calm water and zero boat traffic before the crowds wake up.",
     vibes: ["Morning Mist", "Bird Watching", "Quiet Waters", "Morning Tea Stop"],
     image: sunriseImg,
     alt: "Mirror-calm Kuttanadu backwaters at sunrise",
