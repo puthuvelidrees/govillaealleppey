@@ -90,7 +90,7 @@ export function HeroContentSection() {
         </motion.p>
         <motion.div
           variants={itemVariants}
-          className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
+          className="flex flex-col sm:flex-row gap-4 justify-center mb-6"
         >
           <BookingModal
             trigger={
@@ -110,6 +110,13 @@ export function HeroContentSection() {
             <Link to="/packages">View Packages</Link>
           </Button>
         </motion.div>
+        <motion.p
+          variants={itemVariants}
+          className="flex items-center justify-center gap-2 text-sm font-medium text-foreground/80 mb-10 px-4"
+        >
+          <Zap size={16} className="text-gold shrink-0" />
+          Only one Sunrise (6:00 AM) and one Golden Sunset slot per boat each day — they sell out first.
+        </motion.p>
 
         {/* Stats with animated counters */}
         <motion.div
@@ -152,6 +159,17 @@ export function HeroContentSection() {
                 {BUSINESS_INFO.stats.yearsExperience}+ Years
               </p>
               <p className="text-xs text-muted-foreground">Experience</p>
+            </div>
+          </motion.div>
+
+          <motion.div
+            variants={statsVariants}
+            className="flex items-center gap-3 text-foreground glass-card px-5 py-3 rounded-xl"
+          >
+            <ShieldCheck className="w-8 h-8 text-gold" />
+            <div className="text-left">
+              <p className="font-semibold heading-premium">100% Private</p>
+              <p className="text-xs text-muted-foreground">Charged Per Boat, Never Per Person</p>
             </div>
           </motion.div>
         </motion.div>
