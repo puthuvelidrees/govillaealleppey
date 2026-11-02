@@ -83,7 +83,7 @@ export function TransparentRates() {
               </div>
               <p className="flex items-start justify-center gap-2 text-sm font-medium text-foreground/90 mt-6 mb-3">
                 <Zap size={16} className="text-gold shrink-0 mt-0.5" />
-                Sunrise & Sunset slots fill up fast — only one of each per boat each day.
+                Sunrise departs at 6:00 AM; sunset at 4:30 or 5:00 PM. Live slot availability is shown on our Reserved page.
               </p>
               <p className="text-xs text-muted-foreground">
                 Advance is ₹500 per hour to lock your slot · pay the rest at boarding · free rescheduling on request.

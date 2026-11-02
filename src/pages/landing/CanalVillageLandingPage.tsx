@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Anchor, Bird, Leaf, Users, Utensils, Waves } from "lucide-react";
 
 const highlights = [
-  { icon: Anchor, title: "Foldable roof = narrow canals", text: "Our roof folds down at every low bridge, so we enter canals no houseboat or motorboat can reach — the hidden Kuttanadu most visitors never see." },
+  { icon: Anchor, title: "Foldable roof = narrow canals", text: "Our roof folds down at every low bridge, so we enter canals no houseboat or motorboat can reach — the quiet Kuttanadu behind the bridges." },
   { icon: Users, title: "Real village life", text: "Watch coir being woven by hand, kids waving from the banks, and fishermen at work — unscripted, unhurried, just a few metres away." },
   { icon: Leaf, title: "Paddy fields below sea level", text: "Kuttanadu is the 'Rice Bowl of Kerala' — emerald paddies farmed below sea level, ringed by coconut palms and backwater channels." },
   { icon: Bird, title: "Eagle Point feeding", text: "Stop at Eagle Point, where brahminy kites and cormorants swoop down to feed — a highlight children never forget." },
@@ -15,7 +15,7 @@ const highlights = [
 const pricing = [
   { duration: "1.5 Hours", price: "₹1,500", note: "Short village canal loop" },
   { duration: "2 Hours", price: "₹2,000", note: "Village canals + Eagle Point" },
-  { duration: "2.5 Hours", price: "₹2,500", note: "Our most popular village tour" },
+  { duration: "2.5 Hours", price: "₹2,500", note: "Full village immersion at a relaxed pace" },
   { duration: "3 Hours", price: "₹3,000", note: "Deepest into hidden canals" },
 ];
 
