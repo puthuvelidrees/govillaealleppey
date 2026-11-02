@@ -128,9 +128,13 @@
 
   html {
     scroll-behavior: smooth;
+    /* Prevent entrance animations / decorative overhangs from widening the
+       mobile layout viewport (clip avoids becoming a scroll container). */
+    overflow-x: clip;
   }
 
   body {
+    overflow-x: clip;
     @apply bg-background text-foreground font-sans antialiased;
   }
 
