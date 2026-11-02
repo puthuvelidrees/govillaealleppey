@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Clock, Users, Check, Star, Utensils, Camera } from "lucide-react";
+import { Clock, Users, Check, Star, Utensils, Camera, Zap } from "lucide-react";
 import { BookingModal } from "@/components/BookingModal";
 import { PackageAdvisor } from "@/components/packages/PackageAdvisor";
 import { packages } from "@/data/packages";
@@ -78,6 +78,12 @@ export default function PackagesPage() {
                           {pkg.name}
                         </h2>
                       </Link>
+                      {"valueOffer" in pkg && pkg.valueOffer && (
+                        <div className="flex items-start gap-3 bg-gold/10 border border-gold/30 rounded-xl px-4 py-3 mb-6">
+                          <Zap size={18} className="text-gold shrink-0 mt-0.5" />
+                          <p className="text-sm font-semibold text-foreground">{pkg.valueOffer}</p>
+                        </div>
+                      )}
                       <p className="body-refined text-muted-foreground mb-6">{pkg.description}</p>
                       
                       <div className="mb-8">
