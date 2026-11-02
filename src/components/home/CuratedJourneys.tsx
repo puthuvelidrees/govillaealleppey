@@ -66,8 +66,6 @@ export function CuratedJourneys() {
                     src={j.image}
                     alt={j.alt}
                     className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
-                    width={864}
-                    height={649}
                   />
                   <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-gold text-jet-black text-[11px] font-semibold tracking-wider shadow-md">
                     {j.badge}

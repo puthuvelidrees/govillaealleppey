@@ -49,9 +49,6 @@ export function EditorialGallery() {
                 src={m.img}
                 alt={m.alt}
                 className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
-                width={864}
-                height={649}
-                loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-jet-black/80 via-jet-black/10 to-transparent" />
               <div className="absolute bottom-4 left-4 right-4">
