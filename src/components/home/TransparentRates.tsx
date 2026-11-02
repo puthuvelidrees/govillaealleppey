@@ -53,12 +53,8 @@ export function TransparentRates() {
 
               <div className="bg-gold/5 border border-gold/20 rounded-xl px-5 py-4 mb-8 max-w-sm mx-auto">
                 <p className="text-sm text-foreground/90 leading-relaxed">
-                  <span className="font-semibold text-foreground">Less than ₹170 per person per hour</span> when a
-                  family of 6 shares — for your own 100% private boat and a local Kuttanadu guide!
-                </p>
-                <p className="text-sm text-foreground/90 leading-relaxed mt-2 pt-2 border-t border-gold/20">
-                  <span className="font-semibold text-foreground">Group of 7? That's just ₹143 per person per hour!</span>{" "}
-                  The whole boat at the same ₹1,000/hour rate.
+                  <span className="font-semibold text-foreground">Just ~₹143 per person/hr when shared by 7 guests</span>{" "}
+                  — 100% private boat, never shared with strangers!
                 </p>
               </div>
 

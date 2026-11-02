@@ -57,7 +57,7 @@ export const packages: Package[] = [
     priceNote: "₹1,000 per hour (up to 7 guests)",
     description: "Explore unseen Kuttanadu villages on our 2.5-hour narrow canal boat tour. Our foldable roof Shikara accesses hidden waterways for a true Kerala backwater experience.",
     longDescription: "Dive deep into the heart of Kuttanadu with our 2.5-hour village backwater tour. This immersive experience takes you far beyond the main waterways into authentic Kerala village life. Watch local artisans demonstrate traditional coir-making, observe daily life along the waterways, and discover why Kuttanadu is called the 'Rice Bowl of Kerala'. Our foldable roof Shikara navigates through the narrowest canals where palm fronds brush the water's edge, giving you access to sights the bigger boats can't reach. Refreshments are included to keep you energized throughout this unforgettable journey.",
-    valueOffer: "Includes Exclusive Low-Bridge Canal Pass + Eagle Point + Optional Karimeen Lunch Docking",
+    valueOffer: "Includes Low-Bridge Foldable Roof Pass + Eagle Point + Optional Karimeen Lunch Docking",
     highlights: [
       "Foldable roof Shikara for narrow canal access",
       "Traditional Kuttanadu village visits",
@@ -160,7 +160,7 @@ export const homePackages = [
     price: "₹2,500",
     maxGuests: 7,
     description: "Explore unseen Kuttanadu villages and hidden narrow waterways that large boats cannot reach",
-    valueOffer: "Includes Exclusive Low-Bridge Canal Pass + Eagle Point + Optional Karimeen Lunch Docking",
+    valueOffer: "Includes Low-Bridge Foldable Roof Pass + Eagle Point + Optional Karimeen Lunch Docking",
   },
   {
     name: "Sunset Boat Ride Alleppey",
