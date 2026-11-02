@@ -86,7 +86,7 @@ export default function PackageDetailPage() {
           {pkg.popular && (
             <div className="inline-flex items-center gap-1 bg-gold text-emerald-dark px-4 py-1 rounded-full text-sm font-semibold mb-6">
               <Star size={14} className="fill-current" />
-              Most Popular
+              Recommended
             </div>
           )}
           <h1 className="heading-display text-white text-4xl md:text-5xl lg:text-6xl mb-4">

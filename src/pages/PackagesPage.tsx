@@ -56,7 +56,7 @@ export default function PackagesPage() {
                       {pkg.popular && (
                         <div className="absolute top-4 left-4 bg-gold text-emerald-dark px-4 py-1 rounded-full text-sm font-semibold flex items-center gap-1">
                           <Star size={14} className="fill-current" />
-                          Most Popular
+                          Recommended
                         </div>
                       )}
                     </div>
