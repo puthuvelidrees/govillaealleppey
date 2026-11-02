@@ -24,6 +24,7 @@ import {
   UtensilsCrossed,
   Sailboat,
   ExternalLink,
+  Zap,
 } from "lucide-react";
 import {
   Carousel,
