@@ -1,8 +1,5 @@
 import { useEffect, useRef } from "react";
 
-import bridgeVideo from "@/assets/low-bridge-pass.mp4.asset.json";
-import bridgePoster from "@/assets/low-bridge-poster.jpg.asset.json";
-
 export function LowBridgeVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -32,9 +29,8 @@ export function LowBridgeVideo() {
       <video
         ref={videoRef}
         className="w-full aspect-[9/16] object-cover rounded-2xl border border-gold/30 shadow-lg"
-        src={bridgeVideo.url}
-        poster={bridgePoster.url}
-        autoPlay
+        src="/videos/low-bridge-pass.mp4"
+        poster="/videos/low-bridge-poster.jpg"
         muted
         loop
         playsInline
@@ -42,7 +38,7 @@ export function LowBridgeVideo() {
         aria-label="Boat with folded roof passing under a low bridge in Alleppey"
       />
       <p className="mt-3 text-xs text-muted-foreground text-center lg:text-center">
-        Our roof folded down as we slip under a low bridge — a moment only a shikara can do.
+        Roof folded down, slipping under a low bridge — a moment only a shikara can do.
       </p>
     </div>
   );
