@@ -136,37 +136,39 @@ export function Navbar() {
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
+      </nav>
 
-        {/* Mobile Navigation */}
-        {isOpen && (
-          <div className="md:hidden fixed inset-0 top-20 z-40 bg-[#141414] animate-fade-in overflow-y-auto">
-            <div className="flex flex-col items-center text-center gap-6 px-6 py-8">
-              {(isHomePage ? homeAnchors : navLinks).map((link) => (
-                <Link
-                  key={isHomePage ? link.name : link.path}
-                  to={isHomePage ? (link.hash ? `/#${link.hash}` : "/") : link.path}
-                  onClick={() => setIsOpen(false)}
-                  className={cn(
-                    "text-lg font-medium py-3 transition-colors",
-                    !isHomePage && location.pathname === link.path
-                      ? "text-gold"
-                      : "text-white/80 hover:text-white"
-                  )}
-                >
-                  {link.name}
-                </Link>
-              ))}
-              <BookingModal
-                trigger={
-                  <Button variant="gold" className="font-semibold mt-4 px-8 py-3">
-                    Book Now
-                  </Button>
-                }
-              />
-            </div>
+      {/* Mobile Navigation — rendered as a sibling of <nav> so the navbar's
+          backdrop-filter can't create a containing block that breaks the
+          drawer's fixed positioning once the page is scrolled */}
+      {isOpen && (
+        <div className="md:hidden fixed inset-x-0 top-20 bottom-0 z-40 bg-[#141414] animate-fade-in overflow-y-auto overscroll-contain">
+          <div className="flex flex-col items-center text-center gap-6 px-6 py-8 pb-28">
+            {(isHomePage ? homeAnchors : navLinks).map((link) => (
+              <Link
+                key={isHomePage ? link.name : link.path}
+                to={isHomePage ? (link.hash ? `/#${link.hash}` : "/") : link.path}
+                onClick={() => setIsOpen(false)}
+                className={cn(
+                  "text-lg font-medium py-3 transition-colors",
+                  !isHomePage && location.pathname === link.path
+                    ? "text-gold"
+                    : "text-white/80 hover:text-white"
+                )}
+              >
+                {link.name}
+              </Link>
+            ))}
+            <BookingModal
+              trigger={
+                <Button variant="gold" className="font-semibold mt-4 px-8 py-3">
+                  Book Now
+                </Button>
+              }
+            />
           </div>
-        )}
-      </div>
-    </nav>
+        </div>
+      )}
+    </>
   );
 }
