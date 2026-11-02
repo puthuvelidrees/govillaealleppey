@@ -250,7 +250,7 @@ export default function HomePage() {
                     speed={35}
                   />
                 </div>
-                <FloatingElement speed={15} direction="up" className="absolute -bottom-6 -right-6">
+                <FloatingElement speed={15} direction="up" className="absolute -bottom-6 right-0 sm:-right-6">
                   <div className="bg-gold text-emerald-dark p-6 rounded-2xl shadow-luxury">
                     <p className="text-3xl font-display font-bold">7+</p>
                     <p className="text-sm font-medium">Years of Service</p>
