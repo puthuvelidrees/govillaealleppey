@@ -13,6 +13,10 @@ const BlogPage = lazy(() => import("@/pages/BlogPage"));
 const BlogPostPage = lazy(() => import("@/pages/BlogPostPage"));
 const BookingStatusPage = lazy(() => import("@/pages/BookingStatusPage"));
 const ReservedPage = lazy(() => import("@/pages/ReservedPage"));
+const SunriseLandingPage = lazy(() => import("@/pages/landing/SunriseLandingPage"));
+const SunsetLandingPage = lazy(() => import("@/pages/landing/SunsetLandingPage"));
+const CanalVillageLandingPage = lazy(() => import("@/pages/landing/CanalVillageLandingPage"));
+const ShikaraVsHouseboatPage = lazy(() => import("@/pages/landing/ShikaraVsHouseboatPage"));
 
 export function AnimatedRoutes() {
   const location = useLocation();
@@ -90,6 +94,38 @@ export function AnimatedRoutes() {
             element={
               <PageTransition>
                 <ReservedPage />
+              </PageTransition>
+            }
+          />
+          <Route
+            path="/alleppey-sunrise-shikara-ride"
+            element={
+              <PageTransition>
+                <SunriseLandingPage />
+              </PageTransition>
+            }
+          />
+          <Route
+            path="/alleppey-sunset-boat-cruise"
+            element={
+              <PageTransition>
+                <SunsetLandingPage />
+              </PageTransition>
+            }
+          />
+          <Route
+            path="/kuttanadu-narrow-canal-village-tour"
+            element={
+              <PageTransition>
+                <CanalVillageLandingPage />
+              </PageTransition>
+            }
+          />
+          <Route
+            path="/shikara-vs-houseboat-alleppey-price-guide"
+            element={
+              <PageTransition>
+                <ShikaraVsHouseboatPage />
               </PageTransition>
             }
           />

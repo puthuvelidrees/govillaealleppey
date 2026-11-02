@@ -59,6 +59,24 @@ export function Footer() {
                 </li>
               ))}
             </ul>
+            <h4 className="text-gold font-display text-lg mt-8 mb-4">Popular Tours</h4>
+            <ul className="space-y-3">
+              {[
+                { name: "Alleppey Sunrise Shikara Ride", path: "/alleppey-sunrise-shikara-ride" },
+                { name: "Sunset Boat Cruise", path: "/alleppey-sunset-boat-cruise" },
+                { name: "Kuttanadu Narrow Canal Village Tour", path: "/kuttanadu-narrow-canal-village-tour" },
+                { name: "Shikara vs Houseboat Price Guide", path: "/shikara-vs-houseboat-alleppey-price-guide" },
+              ].map((link) => (
+                <li key={link.path}>
+                  <Link
+                    to={link.path}
+                    className="text-gold-light/80 hover:text-gold transition-colors text-sm"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Contact */}
