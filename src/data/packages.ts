@@ -14,6 +14,7 @@ export interface Package {
   priceNote: string;
   description: string;
   longDescription: string;
+  valueOffer?: string;
   highlights: string[];
   image: string;
   popular: boolean;

@@ -387,10 +387,10 @@ export default function HomePage() {
                     <span>{pkg.duration}</span>
                   </div>
                   <p className="text-muted-foreground mb-4">{pkg.description}</p>
-                  {"valueOffer" in pkg && pkg.valueOffer && (
+                  {"valueOffer" in pkg && !!pkg.valueOffer && (
                     <div className="flex items-start gap-2 bg-gold/10 border border-gold/30 rounded-xl px-3 py-2.5 mb-4">
                       <Zap size={16} className="text-gold shrink-0 mt-0.5" />
-                      <p className="text-xs font-semibold text-foreground leading-relaxed">{pkg.valueOffer}</p>
+                      <p className="text-xs font-semibold text-foreground leading-relaxed">{pkg.valueOffer as string}</p>
                     </div>
                   )}
                   <p className="mb-6 text-foreground">

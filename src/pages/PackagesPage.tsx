@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Clock, Users, Check, Star, Utensils, Camera } from "lucide-react";
+import { Clock, Users, Check, Star, Utensils, Camera, Zap } from "lucide-react";
 import { BookingModal } from "@/components/BookingModal";
 import { PackageAdvisor } from "@/components/packages/PackageAdvisor";
 import { packages } from "@/data/packages";
