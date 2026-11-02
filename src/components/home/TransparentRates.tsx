@@ -31,7 +31,7 @@ export function TransparentRates() {
           </div>
         </ScrollReveal>
 
-        <ScrollReveal animation="slideUp">
+        <ScrollReveal animation="fadeUp">
           <div className="max-w-xl mx-auto bg-background border border-gold/25 rounded-2xl shadow-luxury overflow-hidden">
             <div className="h-1 w-full bg-gradient-to-r from-primary to-gold" />
             <div className="p-10 text-center">

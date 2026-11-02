@@ -58,7 +58,7 @@ export function KeralaFood() {
 
         <div className="text-center mt-12">
           <a
-            href={BUSINESS_INFO.whatsapp}
+            href={BUSINESS_INFO.social.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-3 rounded-full bg-primary text-primary-foreground font-semibold hover:bg-primary/90 hover:ring-2 hover:ring-[#B78628]/50 transition-all"

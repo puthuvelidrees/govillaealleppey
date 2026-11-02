@@ -49,7 +49,7 @@ function RouteCard({
   delay?: number;
 }) {
   return (
-    <ScrollReveal animation="slideUp" delay={delay}>
+    <ScrollReveal animation="fadeUp" delay={delay}>
       <div className="relative h-full bg-background border border-gold/20 rounded-2xl shadow-luxury overflow-hidden flex flex-col">
         {recommended && <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-gold" />}
         <div className="p-8 flex flex-col h-full">
@@ -122,7 +122,7 @@ export function RouteBlueprints() {
 
         <div className="text-center mt-10">
           <a
-            href={BUSINESS_INFO.whatsapp}
+            href={BUSINESS_INFO.social.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-gold transition-colors"
