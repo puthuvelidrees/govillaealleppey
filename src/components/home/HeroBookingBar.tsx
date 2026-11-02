@@ -1,20 +1,51 @@
 import { useState } from "react";
-import { Calendar, Users, Search } from "lucide-react";
+import { Calendar, Users, Sailboat, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
-import { BookingModal } from "@/components/BookingModal";
+import { packages } from "@/data/packages";
+import { BUSINESS_INFO } from "@/lib/businessInfo";
 
 export function HeroBookingBar() {
   const [date, setDate] = useState<Date>();
   const [guests, setGuests] = useState<string>("");
+  const [pkg, setPkg] = useState<string>("");
+
+  // Opens WhatsApp with a pre-filled availability enquiry.
+  const whatsappUrl = () => {
+    const packageLabel = pkg || "a Shikara tour";
+    const dateLabel = date ? format(date, "dd/MM/yyyy") : "a flexible date";
+    const guestLabel = guests ? `${guests} guests` : "our group";
+    const msg = `Hi GoVillage, I want to check availability for ${packageLabel} on ${dateLabel} for ${guestLabel}.`;
+    return `${BUSINESS_INFO.social.whatsapp}?text=${encodeURIComponent(msg)}`;
+  };
 
   return (
     <div className="bg-background/95 backdrop-blur-md rounded-2xl shadow-2xl p-4 md:p-6 border border-border/50">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+        {/* Package Picker */}
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-foreground flex items-center gap-2">
+            <Sailboat size={16} className="text-gold" />
+            Package
+          </label>
+          <Select value={pkg} onValueChange={setPkg}>
+            <SelectTrigger className="h-12 border-border">
+              <SelectValue placeholder="Select package" />
+            </SelectTrigger>
+            <SelectContent>
+              {packages.map((p) => (
+                <SelectItem key={p.slug} value={p.name}>
+                  {p.name} ({p.duration})
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
         {/* Date Picker */}
         <div className="space-y-2">
           <label className="text-sm font-medium text-foreground flex items-center gap-2">
@@ -66,17 +97,13 @@ export function HeroBookingBar() {
           </Select>
         </div>
 
-        {/* Check Availability Button */}
-        <BookingModal
-          preSelectedDate={date ? format(date, "yyyy-MM-dd") : undefined}
-          preSelectedGuests={guests ? parseInt(guests.split("-")[0], 10) : undefined}
-          trigger={
-            <Button className="h-12 bg-gold hover:bg-gold-light text-jet-black font-semibold shadow-lg w-full">
-              <Search size={18} className="mr-2" />
-              Check Availability
-            </Button>
-          }
-        />
+        {/* Check Availability → WhatsApp */}
+        <Button asChild className="h-12 bg-gold hover:bg-gold-light text-jet-black font-semibold shadow-lg w-full">
+          <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
+            <MessageCircle size={18} className="mr-2" />
+            Check Availability
+          </a>
+        </Button>
       </div>
     </div>
   );

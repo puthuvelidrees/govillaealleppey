@@ -39,6 +39,7 @@ import { homePackages } from "@/data/packages";
 import WaveDivider from "@/components/ui/WaveDivider";
 import { HeroContentSection } from "@/components/home/HeroContentSection";
 import { HeroBookingBar } from "@/components/home/HeroBookingBar";
+import { RouteHighlights } from "@/components/home/RouteHighlights";
 
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 import { ImageWithSkeleton } from "@/components/ui/image-skeleton";
@@ -197,10 +198,13 @@ export default function HomePage() {
 
       {/* Hero Booking Bar */}
       <section className="py-8 -mt-8 relative z-10">
-        <div className="container mx-auto px-4 max-w-4xl">
+        <div className="container mx-auto px-4 max-w-6xl">
           <HeroBookingBar />
         </div>
       </section>
+
+      {/* What You Will See on the Route */}
+      <RouteHighlights />
 
       {/* About Preview */}
       <section className="relative pt-10 pb-24 bg-white">
