@@ -1,0 +1,87 @@
+import { Check, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { BookingModal } from "@/components/BookingModal";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import { BUSINESS_INFO } from "@/lib/businessInfo";
+
+/** Base rate per hour for the private boat — change here and the card updates. */
+const RATE_PER_HOUR = 1000;
+
+const included = [
+  "Entire private boat for your family or group",
+  "Unique foldable roof to enter narrow canals + open-air viewing",
+  "Experienced Kuttanadu local guide & lifejackets for all",
+  "Lock your slot instantly through our booking system",
+];
+
+export function TransparentRates() {
+  return (
+    <section id="pricing" className="py-24 scroll-mt-24" style={{ backgroundColor: '#F8F9FA' }}>
+      <div className="container mx-auto px-4">
+        <ScrollReveal>
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">Simple, Transparent Rates</p>
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4 heading-premium">
+              Charged Per Boat, <span className="text-gradient-gold">Never Per Person</span>
+            </h2>
+            <div className="divider-gold mt-6 mb-4" />
+            <p className="text-muted-foreground body-refined">
+              All prices are for the entire 100% private Foldable-Roof Shikara boat — one price for your whole group.
+            </p>
+          </div>
+        </ScrollReveal>
+
+        <ScrollReveal animation="slideUp">
+          <div className="max-w-xl mx-auto bg-background border border-gold/25 rounded-2xl shadow-luxury overflow-hidden">
+            <div className="h-1 w-full bg-gradient-to-r from-primary to-gold" />
+            <div className="p-10 text-center">
+              <span className="inline-flex px-4 py-1.5 rounded-full bg-gold/10 text-gold text-xs font-semibold tracking-wider mb-6">
+                BASE RATE · 100% PRIVATE BOAT
+              </span>
+              <h3 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-2 heading-premium">
+                Private Foldable-Roof Shikara
+              </h3>
+              <p className="text-sm text-muted-foreground mb-6">
+                One Boat · Up to 7 Guests (larger boats for up to 20 guests available on request)
+              </p>
+              <p className="mb-8">
+                <span className="text-4xl md:text-5xl font-display font-bold text-gold">
+                  ₹{RATE_PER_HOUR.toLocaleString("en-IN")}
+                </span>
+                <span className="text-lg text-muted-foreground"> / hour</span>
+              </p>
+
+              <ul className="space-y-3 text-left max-w-sm mx-auto mb-10">
+                {included.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <Check size={18} className="text-gold shrink-0 mt-0.5" />
+                    <span className="text-sm text-foreground/80">{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <BookingModal
+                  trigger={
+                    <Button variant="gold" className="font-semibold">
+                      Book Your Ride
+                    </Button>
+                  }
+                />
+                <Button asChild variant="dark" className="font-semibold group">
+                  <a href="/reserved" className="flex items-center gap-2">
+                    Check Slot Availability <ArrowRight size={18} className="arrow-slide" />
+                  </a>
+                </Button>
+              </div>
+              <p className="text-xs text-muted-foreground mt-6">
+                Advance is ₹{RATE_PER_HOUR.toLocaleString("en-IN")} per hour to lock your slot · pay the rest at
+                boarding · free rescheduling on request.
+              </p>
+            </div>
+          </div>
+        </ScrollReveal>
+      </div>
+    </section>
+  );
+}
