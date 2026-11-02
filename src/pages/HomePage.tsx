@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -40,6 +41,12 @@ import WaveDivider from "@/components/ui/WaveDivider";
 import { HeroContentSection } from "@/components/home/HeroContentSection";
 import { HeroBookingBar } from "@/components/home/HeroBookingBar";
 import { RouteHighlights } from "@/components/home/RouteHighlights";
+import { RouteBlueprints } from "@/components/home/RouteBlueprints";
+import { CuratedJourneys } from "@/components/home/CuratedJourneys";
+import { KeralaFood } from "@/components/home/KeralaFood";
+import { TransparentRates } from "@/components/home/TransparentRates";
+import { ExperienceGrid } from "@/components/home/ExperienceGrid";
+import { EditorialGallery } from "@/components/home/EditorialGallery";
 
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 import { ImageWithSkeleton } from "@/components/ui/image-skeleton";
@@ -131,6 +138,18 @@ const testimonials = [
 ];
 
 export default function HomePage() {
+  const location = useLocation();
+
+  // Smooth-scroll to #hash anchors (Routes, Food, Pricing, ...) from the navbar
+  useEffect(() => {
+    if (!location.hash) return;
+    const el = document.getElementById(location.hash.slice(1));
+    if (el) {
+      // slight delay so lazy route content is mounted before scrolling
+      window.setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+    }
+  }, [location]);
+
   // FAQ Schema JSON-LD for rich snippets
   useEffect(() => {
     const faqSchema = {
@@ -205,6 +224,9 @@ export default function HomePage() {
 
       {/* What You Will See on the Route */}
       <RouteHighlights />
+
+      {/* Curated Route Blueprints (Stop 01 → 07) */}
+      <RouteBlueprints />
 
       {/* About Preview */}
       <section className="relative pt-10 pb-24 bg-white">
@@ -391,8 +413,20 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Curated Journeys with Vibe Pills */}
+      <CuratedJourneys />
+
+      {/* Kerala Food Section */}
+      <KeralaFood />
+
+      {/* Transparent Per-Boat Rates */}
+      <TransparentRates />
+
+      {/* Complete Backwater Experience Grid */}
+      <ExperienceGrid />
+
       {/* Gallery Preview - Carousel */}
-      <section className="relative py-24 bg-white">
+      <section id="gallery" className="relative py-24 bg-white scroll-mt-24">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">Gallery</p>
@@ -402,6 +436,9 @@ export default function HomePage() {
             <div className="divider-gold mt-6 mb-4" />
             <p className="text-[#333333] body-refined">Explore the beauty that awaits you on our Shikara boat tours.</p>
           </div>
+
+          {/* Numbered editorial story cards (01–04) */}
+          <EditorialGallery />
 
           {/* Auto-scrolling Carousel */}
           <Carousel
@@ -470,7 +507,7 @@ export default function HomePage() {
       </section>
 
       {/* Testimonials with Google Reviews Badge */}
-      <section className="relative py-24 grain-overlay" style={{ backgroundColor: '#1B4D3E' }}>
+      <section id="reviews" className="relative py-24 grain-overlay scroll-mt-24" style={{ backgroundColor: '#1B4D3E' }}>
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <p className="font-medium tracking-widest uppercase text-sm mb-4" style={{ color: '#C5A059' }}>Testimonials</p>
@@ -598,7 +635,7 @@ export default function HomePage() {
       </section>
 
       {/* Location */}
-      <section className="py-24 bg-white">
+      <section id="location" className="py-24 bg-white scroll-mt-24">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
