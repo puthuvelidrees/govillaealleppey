@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { format } from "date-fns";
 import confetti from "canvas-confetti";
-import { CalendarIcon, Clock, Users, User, Phone, CheckCircle2, AlertCircle } from "lucide-react";
+import { CalendarIcon, Clock, Users, User, Phone, CheckCircle2, AlertCircle, Copy, Check, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -81,6 +81,23 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
   const [confirmation, setConfirmation] = useState<BookingConfirmation | null>(null);
   const [step, setStep] = useState<"details" | "payment">("details");
   const [utr, setUtr] = useState("");
+  const [upiCopied, setUpiCopied] = useState(false);
+
+  // One-tap copy of the UPI ID so mobile guests don't have to select plain text.
+  const copyUpiId = async () => {
+    try {
+      await navigator.clipboard.writeText(UPI_ID);
+    } catch {
+      const el = document.createElement("textarea");
+      el.value = UPI_ID;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand("copy");
+      document.body.removeChild(el);
+    }
+    setUpiCopied(true);
+    setTimeout(() => setUpiCopied(false), 2000);
+  };
   const [dayReservations, setDayReservations] = useState<BookingReservation[]>([]);
 
   // Validate Indian mobile number
