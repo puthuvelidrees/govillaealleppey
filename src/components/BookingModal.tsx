@@ -82,6 +82,30 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
   const [step, setStep] = useState<"details" | "payment">("details");
   const [utr, setUtr] = useState("");
   const [upiCopied, setUpiCopied] = useState(false);
+  const [foodStop, setFoodStop] = useState("");
+  const qrRef = useRef<HTMLDivElement>(null);
+  // Converts the on-screen QR (SVG) to a PNG so guests can scan it from their gallery.
+  const downloadQr = () => {
+    const svg = qrRef.current?.querySelector("svg");
+    if (!svg) return;
+    const xml = new XMLSerializer().serializeToString(svg);
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 600;
+      canvas.height = 600;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 600, 600);
+      ctx.drawImage(img, 0, 0, 600, 600);
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/png");
+      a.download = "govillage-upi-qr.png";
+      a.click();
+    };
+    img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(xml)}`;
+  };
 
   // One-tap copy of the UPI ID so mobile guests don't have to select plain text.
   const copyUpiId = async () => {
@@ -323,7 +347,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
         guest_phone: phone,
         guests_count: parseInt(guests, 10),
         source: "online",
-        notes: `UTR: ${utr.trim()} | Advance: ₹${advanceAmount}`,
+        notes: `UTR: ${utr.trim()} | Advance: ₹${advanceAmount}${foodStop && foodStop !== FOOD_STOP_OPTIONS[0] ? ` | Food: ${foodStop}` : ""}`,
       });
 
       const dateLabel = format(date, "MMMM d, yyyy");
@@ -499,9 +523,13 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
             </div>
 
             <div className="flex flex-col items-center gap-2">
-              <div className="p-3 bg-background border border-border rounded-lg">
-                <QRCodeSVG value={upiPayLink(advanceAmount, "GoVillage boat advance")} size={180} />
+              <div ref={qrRef} className="p-3 bg-background border border-border rounded-lg">
+                <QRCodeSVG value={upiPayLink(advanceAmount, "GoVillage boat advance")} size={180} includeMargin bgColor="#ffffff" fgColor="#000000" />
               </div>
+              <Button type="button" variant="outline" size="sm" className="h-8" onClick={downloadQr}>
+                <Download size={14} className="mr-1" /> Download / Save QR Code
+              </Button>
+              <p className="text-[11px] text-muted-foreground text-center">Then open GPay / PhonePe / Paytm → Scan → upload from Gallery</p>
               <div className="flex items-center gap-2">
                 <p className="text-sm">UPI ID: <span className="font-mono font-medium">{UPI_ID}</span> ({UPI_PAYEE})</p>
                 <Button
@@ -568,7 +596,17 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
             <Button asChild variant="outline" className="w-full h-auto py-2.5 border-primary/40 text-primary hover:bg-primary/5">
               <a
                 href={`https://wa.me/919995519860?text=${encodeURIComponent(
-                  `Hi GoVillage, I've paid the ₹${advanceAmount.toLocaleString()} advance${selectedPackage ? ` for ${selectedPackage}` : ""} on ${date ? format(date, "dd/MM/yyyy") : ""} at ${departureTime ? formatTimeLabel(departureTime) : ""}. I can't find my 12-digit UTR — sending my payment screenshot here to confirm my booking.`
+                  [
+                    "Hi GoVillage, I've paid the advance but can't find my 12-digit UTR. Sending my payment screenshot here.",
+                    `Name: ${name}`,
+                    `Phone: ${phone}`,
+                    `Date: ${date ? format(date, "dd/MM/yyyy") : ""}`,
+                    `Time: ${departureTime ? formatTimeLabel(departureTime) : ""}`,
+                    `Package: ${selectedPackage}`,
+                    `Guests: ${guests}`,
+                    `Advance: ₹${advanceAmount.toLocaleString()}`,
+                    ...(foodStop && foodStop !== FOOD_STOP_OPTIONS[0] ? [`Food stop: ${foodStop}`] : []),
+                  ].join("\n")
                 )}`}
                 target="_blank"
                 rel="noreferrer"
@@ -576,9 +614,9 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
               >
                 <MessageCircle size={16} className="mt-0.5 shrink-0" />
                 <span>
-                  <span className="font-semibold">Can't find your 12-digit UTR?</span>
+                  <span className="font-semibold">Paid but can't find UTR?</span>
                   <br />
-                  Send Payment Screenshot on WhatsApp to Confirm
+                  Send Payment Screenshot on WhatsApp →
                 </span>
               </a>
             </Button>
@@ -753,9 +791,9 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
 
             {/* Phone Number */}
             <div className="space-y-2">
-              <Label htmlFor="phone" className="flex items-center gap-2">
-                <Phone size={16} className="text-primary" />
-                Phone Number *
+              <Label htmlFor="phone" className="flex items-start gap-2 leading-snug">
+                <Phone size={16} className="text-primary mt-0.5 shrink-0" />
+                WhatsApp Number (For Instant Ticket &amp; Boarding Location Pin) *
               </Label>
               <Input
                 id="phone"
@@ -774,6 +812,21 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
                   ⚠️ {phoneError}
                 </p>
               )}
+            </div>
+
+            {/* Food stop preference */}
+            <div className="space-y-2">
+              <Label>Special Requests / Food Stop Preference (Optional)</Label>
+              <Select value={foodStop} onValueChange={setFoodStop}>
+                <SelectTrigger className="h-auto min-h-10 whitespace-normal text-left">
+                  <SelectValue placeholder="No food stop needed" />
+                </SelectTrigger>
+                <SelectContent className="max-w-[calc(100vw-2rem)]">
+                  {FOOD_STOP_OPTIONS.map((o) => (
+                    <SelectItem key={o} value={o} className="whitespace-normal">{o}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
 
             {submitError && (
