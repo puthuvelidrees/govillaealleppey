@@ -6,6 +6,40 @@ import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { ImageWithSkeleton } from "@/components/ui/image-skeleton";
 import { Calendar, Clock, ArrowLeft, ArrowRight, Tag } from "lucide-react";
 import { BUSINESS_INFO } from "@/lib/businessInfo";
+import { BookingModal } from "@/components/BookingModal";
+import { Button } from "@/components/ui/button";
+import { MessageCircle, Sailboat } from "lucide-react";
+
+function BlogBookingCta() {
+  return (
+    <aside className="my-12 rounded-2xl border border-gold/40 bg-secondary p-6 md:p-8 shadow-sm">
+      <div className="flex items-center gap-2 text-gold text-xs font-semibold tracking-widest uppercase mb-3">
+        <Sailboat size={16} /> Foldable-Roof Shikara
+      </div>
+      <h3 className="heading-premium text-xl md:text-2xl mb-3">
+        Want to Explore the Narrow Kuttanadu Canals Houseboats Can't Reach?
+      </h3>
+      <p className="text-muted-foreground body-refined mb-6">
+        Cruise under low village bridges on our 100% private Foldable-Roof Shikara starting near Raja Tea Shop,
+        Pallathuruthy. Packages from ₹1,000 per boat (up to 7 guests).
+      </p>
+      <div className="flex flex-col sm:flex-row gap-3">
+        <BookingModal
+          trigger={
+            <Button size="lg" className="bg-gold hover:bg-gold-light text-jet-black font-semibold">
+              Book Your Ride Now
+            </Button>
+          }
+        />
+        <Button asChild size="lg" variant="outline" className="border-primary text-primary font-semibold">
+          <a href={`${BUSINESS_INFO.social.whatsapp}?text=${encodeURIComponent("Hi GoVillage, I'd like to know about your Shikara ride.")}`} target="_blank" rel="noopener noreferrer">
+            <MessageCircle size={18} /> Ask on WhatsApp
+          </a>
+        </Button>
+      </div>
+    </aside>
+  );
+}
 
 export default function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -174,8 +208,12 @@ export default function BlogPostPage() {
             <ScrollReveal>
               <div className="prose-content">
                 {post.content.map((block, i) => (
-                  <div key={i}>{renderContent(block)}</div>
+                  <div key={i}>
+                    {renderContent(block)}
+                    {i === Math.floor((post.content.length - 1) / 2) && <BlogBookingCta />}
+                  </div>
                 ))}
+                <BlogBookingCta />
               </div>
             </ScrollReveal>
 
