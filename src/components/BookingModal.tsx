@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { format } from "date-fns";
 import confetti from "canvas-confetti";
-import { CalendarIcon, Clock, Users, User, Phone, CheckCircle2, AlertCircle } from "lucide-react";
+import { CalendarIcon, Clock, Users, User, Phone, CheckCircle2, AlertCircle, Copy, Check, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -81,6 +81,23 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
   const [confirmation, setConfirmation] = useState<BookingConfirmation | null>(null);
   const [step, setStep] = useState<"details" | "payment">("details");
   const [utr, setUtr] = useState("");
+  const [upiCopied, setUpiCopied] = useState(false);
+
+  // One-tap copy of the UPI ID so mobile guests don't have to select plain text.
+  const copyUpiId = async () => {
+    try {
+      await navigator.clipboard.writeText(UPI_ID);
+    } catch {
+      const el = document.createElement("textarea");
+      el.value = UPI_ID;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand("copy");
+      document.body.removeChild(el);
+    }
+    setUpiCopied(true);
+    setTimeout(() => setUpiCopied(false), 2000);
+  };
   const [dayReservations, setDayReservations] = useState<BookingReservation[]>([]);
 
   // Validate Indian mobile number
@@ -485,9 +502,22 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
               <div className="p-3 bg-background border border-border rounded-lg">
                 <QRCodeSVG value={upiPayLink(advanceAmount, "GoVillage boat advance")} size={180} />
               </div>
-              <p className="text-sm">UPI ID: <span className="font-mono font-medium">{UPI_ID}</span> ({UPI_PAYEE})</p>
-              <Button asChild variant="outline" size="sm" className="sm:hidden w-full">
-                <a href={upiPayLink(advanceAmount, "GoVillage boat advance")}>Pay ₹{advanceAmount.toLocaleString()} with UPI app</a>
+              <div className="flex items-center gap-2">
+                <p className="text-sm">UPI ID: <span className="font-mono font-medium">{UPI_ID}</span> ({UPI_PAYEE})</p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="h-8 px-3 shrink-0"
+                  onClick={copyUpiId}
+                  aria-label="Copy UPI ID"
+                >
+                  {upiCopied ? <Check size={14} className="text-green-600" /> : <Copy size={14} />}
+                  {upiCopied ? "Copied" : "Copy UPI ID"}
+                </Button>
+              </div>
+              <Button asChild size="sm" className="sm:hidden w-full bg-gold hover:bg-gold-light text-jet-black font-semibold shadow-lg">
+                <a href={upiPayLink(advanceAmount, "GoVillage boat advance")}>Open GPay / UPI App to Pay ₹{advanceAmount.toLocaleString()}</a>
               </Button>
             </div>
 
@@ -534,6 +564,23 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
               className="w-full bg-gold hover:bg-gold-light text-jet-black font-semibold shadow-lg"
             >
               {submitting ? "Submitting..." : "I've Paid — Submit Booking"}
+            </Button>
+            <Button asChild variant="outline" className="w-full h-auto py-2.5 border-primary/40 text-primary hover:bg-primary/5">
+              <a
+                href={`https://wa.me/919995519860?text=${encodeURIComponent(
+                  `Hi GoVillage, I've paid the ₹${advanceAmount.toLocaleString()} advance${selectedPackage ? ` for ${selectedPackage}` : ""} on ${date ? format(date, "dd/MM/yyyy") : ""} at ${departureTime ? formatTimeLabel(departureTime) : ""}. I can't find my 12-digit UTR — sending my payment screenshot here to confirm my booking.`
+                )}`}
+                target="_blank"
+                rel="noreferrer"
+                className="whitespace-normal text-left text-xs leading-snug flex items-start gap-2"
+              >
+                <MessageCircle size={16} className="mt-0.5 shrink-0" />
+                <span>
+                  <span className="font-semibold">Can't find your 12-digit UTR?</span>
+                  <br />
+                  Send Payment Screenshot on WhatsApp to Confirm
+                </span>
+              </a>
             </Button>
             <Button variant="ghost" onClick={() => { setStep("details"); setSubmitError(""); }}>
               Back
