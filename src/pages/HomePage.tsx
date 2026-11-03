@@ -44,6 +44,7 @@ import { HeroBookingBar } from "@/components/home/HeroBookingBar";
 import { RouteHighlights } from "@/components/home/RouteHighlights";
 import { StorySection } from "@/components/home/StorySection";
 import { TravelerSeasons } from "@/components/home/TravelerSeasons";
+import { HouseboatHook } from "@/components/home/HouseboatHook";
 import { foreignEquivalent } from "@/lib/currency";
 import { RouteBlueprints } from "@/components/home/RouteBlueprints";
 import { CuratedJourneys } from "@/components/home/CuratedJourneys";
@@ -231,6 +232,7 @@ export default function HomePage() {
 
       {/* Curated Route Blueprints (Stop 01 → 07) */}
       <StorySection />
+      <HouseboatHook />
       <TravelerSeasons />
       <RouteBlueprints />
 
