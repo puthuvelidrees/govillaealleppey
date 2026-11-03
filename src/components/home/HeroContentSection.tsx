@@ -115,8 +115,13 @@ export function HeroContentSection() {
           className="flex items-center justify-center gap-2 text-sm font-medium text-foreground/80 mb-10 px-4"
         >
           <Zap size={16} className="text-gold shrink-0" />
-          Sunrise (6:00 AM) &amp; Golden Sunset (4:30 PM) slots fill up fast — check availability below or lock
-          your slot instantly on <a href={BUSINESS_INFO.social.whatsapp} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-gold">WhatsApp</a>.
+          <BookingModal
+            trigger={
+              <button type="button" className="text-left underline-offset-2 hover:underline hover:text-gold">
+                Sunrise (6:00 AM) &amp; Golden Sunset (4:30 PM) slots fill up fast — click here to check today's live slot availability →
+              </button>
+            }
+          />
         </motion.p>
 
         {/* Stats with animated counters */}
