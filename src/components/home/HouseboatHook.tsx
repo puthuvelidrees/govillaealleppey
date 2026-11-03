@@ -21,7 +21,7 @@ const answers = [
   {
     icon: Footprints,
     q: "Can I do a village walk in Kuttanad?",
-    a: "Yes. Every boating trip includes a 5–10 minute village walk through a Kuttanad village, with time to take photos of real village life.",
+    a: "Yes. Every boating trip includes a 5–10 minute village walk through a Kuttanad village, with time to take photos of real village life. Guests who ask for it get extra time on the walk.",
   },
 ];
 
