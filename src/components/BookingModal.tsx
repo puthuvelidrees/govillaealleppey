@@ -1,3 +1,4 @@
+import { E, waUrl, BOARDING_POINT } from "@/lib/whatsapp";
 import { useState, useEffect, useMemo, useRef } from "react";
 import { format } from "date-fns";
 import confetti from "canvas-confetti";

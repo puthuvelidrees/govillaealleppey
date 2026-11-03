@@ -1,3 +1,4 @@
+import { E, waUrl } from "@/lib/whatsapp";
 import { useState } from "react";
 import { Calendar, Users, Sailboat, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
