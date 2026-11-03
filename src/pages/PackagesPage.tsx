@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { foreignEquivalent } from "@/lib/currency";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -105,7 +106,7 @@ export default function PackagesPage() {
                           <p className="text-3xl font-display font-bold text-gradient-gold">
                             {pkg.price}
                           </p>
-                          <p className="text-sm body-refined text-muted-foreground">{pkg.priceNote}</p>
+                          <p className="text-sm body-refined text-muted-foreground">{pkg.priceNote}{foreignEquivalent(pkg.price) ? ` · ${foreignEquivalent(pkg.price)}` : ""}</p>
                         </div>
                         <BookingModal
                           trigger={
