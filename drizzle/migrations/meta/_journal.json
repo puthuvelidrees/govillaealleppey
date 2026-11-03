@@ -57,6 +57,13 @@
       "when": 1793672654748,
       "tag": "0007_pay_at_dock_bookings",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1793672779003,
+      "tag": "0008_allow_dock_status",
+      "breakpoints": true
     }
   ]
 }
