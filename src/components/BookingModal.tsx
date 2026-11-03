@@ -3,6 +3,7 @@ import { format } from "date-fns";
 import confetti from "canvas-confetti";
 import { CalendarIcon, Clock, Users, User, Phone, CheckCircle2, AlertCircle, Copy, Check, MessageCircle, Download } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { foreignEquivalent } from "@/lib/currency";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import {

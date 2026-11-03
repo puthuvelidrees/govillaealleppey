@@ -175,6 +175,7 @@ export interface CreateBookingInput {
   guest_phone: string;
   guests_count: number;
   source?: string;
+  status?: "pending" | "pending_international_or_dock";
   notes?: string;
 }
 
@@ -191,6 +192,7 @@ export async function createBooking(input: CreateBookingInput): Promise<string> 
     guest_phone: input.guest_phone.trim(),
     guests_count: input.guests_count,
     source: input.source ?? "online",
+    ...(input.status ? { status: input.status } : {}),
     notes: input.notes || null,
   });
 
