@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { packages } from "@/data/packages";
+import { E } from "@/lib/whatsapp";
 
 // 4 boats owned, 3 bookable online at the same time (the rest stay as buffer).
 export const TOTAL_BOOKABLE_BOATS = 3;
@@ -26,19 +27,19 @@ export function buildConfirmationWhatsAppUrl(r: BookingReservation, bookingId: s
   const [y, m, d] = r.booking_date.split("-");
   const bookedOn = r.created_at ? new Date(r.created_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" }) : "";
   const msg = [
-    "🚤 *Your Booking Details*",
+    `${E.boat} *Your Booking Details*`,
     "",
-    `🆔 Booking ID: ${bookingId}`,
-    `👤 Name: ${r.guest_name}`,
-    `📞 Phone: ${r.guest_phone ?? ""}`,
-    `👥 Guests: ${r.guests_count}`,
-    `⏰ Duration: ${hrs} ${hrs === 1 ? "Hour" : "Hours"}`,
-    `📅 Travel Date & Time: ${d}/${m}/${y}, ${formatTimeLabel(r.start_time)}`,
-    `🕒 Booked On: ${bookedOn}`,
+    `${E.id} Booking ID: ${bookingId}`,
+    `${E.person} Name: ${r.guest_name}`,
+    `${E.phone} Phone: ${r.guest_phone ?? ""}`,
+    `${E.guests} Guests: ${r.guests_count}`,
+    `${E.clock} Duration: ${hrs} ${hrs === 1 ? "Hour" : "Hours"}`,
+    `${E.calendar} Travel Date & Time: ${d}/${m}/${y}, ${formatTimeLabel(r.start_time)}`,
+    `${E.clock} Booked On: ${bookedOn}`,
     "",
-    "📍 Location & Car Parking: https://maps.app.goo.gl/s4rotyE9XP5ZgaWZ8",
+    `${E.pin} Location & Car Parking: https://maps.app.goo.gl/s4rotyE9XP5ZgaWZ8`,
     "",
-    "*Thank you for choosing Govillage Alleppey Shikara Boat.* 🙏",
+    `*Thank you for choosing Govillage Alleppey Shikara Boat.* ${E.pray}`,
     "",
     "Your Booking is Here : https://govillagealleppey.com/booking-status",
     "",
@@ -49,7 +50,7 @@ export function buildConfirmationWhatsAppUrl(r: BookingReservation, bookingId: s
     "If you have any doubt, please contact us:",
     "I am always ready to serve you",
     "https://wa.me/919995519860",
-  ].join("\n");
+  ].join("\n").normalize("NFC");
   let digits = (r.guest_phone ?? "").replace(/\D/g, "");
   digits = digits.replace(/^0+/, "");
   if (digits.length === 10) digits = "91" + digits;
