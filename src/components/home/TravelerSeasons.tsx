@@ -2,17 +2,17 @@ import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 const cards = [
   {
-    title: "🌍 International Travelers (Nov – Feb)",
+    title: "🌍 International Travelers (Nov\u00A0–\u00A0Feb)",
     text: "English-speaking local Kuttanadu guide, peaceful non-touristy canals away from diesel houseboats, kingfisher & eagle watching, and easy Pay-at-Dock booking (no Indian UPI needed).",
     seo: "Our Alleppey narrow canal boat tour is a quiet Kuttanad village backwater tour: canoe & shikara tour Alleppey style, through non-touristy backwaters of Kerala, with bird watching boat rides in Alleppey along Kuttanad paddy canals.",
   },
   {
-    title: "👨‍👩‍👧‍👦 Families, Kids & NRIs (Mar – May Summer Holidays)",
+    title: "👨‍👩‍👧‍👦 Families, Kids & NRIs (Mar\u00A0–\u00A0May Summer Holidays)",
     text: "100% alcohol-free family environment, lifejackets for children & elders, shaded canopy roof for cool summer cruising, authentic Nadan Karimeen fry lunch, and easy car parking near Raja Tea Shop, Pallathuruthy.",
     seo: "Looking for Alappuzha shikara boat rates or the best family boating in Alappuzha? Enjoy Kuttanad shikara boating with food, starting from our Pallathuruthy boat starting point in Alappuzha. Alappuzha families and NRIs book Alappuzha backwater rides here.",
   },
   {
-    title: "🌧️ Monsoon & Nature Lovers (Jun – Jul)",
+    title: "🌧️ Monsoon & Nature Lovers (Jun\u00A0–\u00A0Jul)",
     text: "Full waterproof protective roof keeps you dry during light monsoon showers while Kuttanadu turns emerald green — backed by our 100% Free Heavy-Rain Rescheduling Guarantee.",
     seo: "Alleppey boating in monsoon is magical: a rain safe covered shikara boat in Alleppey for a backwater ride in June and July in Kerala, through green Kuttanad villages near Alappuzha.",
   },
