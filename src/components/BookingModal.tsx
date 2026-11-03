@@ -565,16 +565,21 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
             >
               {submitting ? "Submitting..." : "I've Paid — Submit Booking"}
             </Button>
-            <Button asChild variant="outline" className="w-full border-primary/40 text-primary hover:bg-primary/5">
+            <Button asChild variant="outline" className="w-full h-auto py-2.5 border-primary/40 text-primary hover:bg-primary/5">
               <a
                 href={`https://wa.me/919995519860?text=${encodeURIComponent(
                   `Hi GoVillage, I've paid the ₹${advanceAmount.toLocaleString()} advance${selectedPackage ? ` for ${selectedPackage}` : ""} on ${date ? format(date, "dd/MM/yyyy") : ""} at ${departureTime ? formatTimeLabel(departureTime) : ""}. I can't find my 12-digit UTR — sending my payment screenshot here to confirm my booking.`
                 )}`}
                 target="_blank"
                 rel="noreferrer"
+                className="whitespace-normal text-left text-xs leading-snug flex items-start gap-2"
               >
-                <MessageCircle size={16} className="mr-2" />
-                Can't find your 12-digit UTR? Send Payment Screenshot on WhatsApp to Confirm
+                <MessageCircle size={16} className="mt-0.5 shrink-0" />
+                <span>
+                  <span className="font-semibold">Can't find your 12-digit UTR?</span>
+                  <br />
+                  Send Payment Screenshot on WhatsApp to Confirm
+                </span>
               </a>
             </Button>
             <Button variant="ghost" onClick={() => { setStep("details"); setSubmitError(""); }}>
