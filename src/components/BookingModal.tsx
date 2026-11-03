@@ -138,11 +138,12 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
       return "Phone number is required";
     }
 
-    // Indian mobile: optional +91/91 prefix, then 10 digits starting with 6-9
-    const indianMobileRegex = /^(\+91|91)?[6-9]\d{9}$/;
+    // Indian mobile (optional +91/91/0 prefix) OR international number: + then 7–15 digits.
+    const indianMobileRegex = /^(\+91|91|0)?[6-9]\d{9}$/;
+    const internationalRegex = /^\+\d{7,15}$/;
 
-    if (!indianMobileRegex.test(cleanedPhone)) {
-      return "Enter a valid 10-digit Indian mobile number";
+    if (!indianMobileRegex.test(cleanedPhone) && !internationalRegex.test(cleanedPhone)) {
+      return "Enter a 10-digit Indian mobile or an international number starting with + and country code";
     }
 
     return "";
@@ -287,14 +288,70 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
 
   const generateGuestOptions = () => {
     const options = [];
-    for (let i = minGuests; i <= maxGuests; i++) {
+    for (let i = minGuests; i <= Math.min(maxGuests, 7); i++) {
       options.push(
-        <SelectItem key={i} value={i.toString()}>
-          {i} {i === 1 ? "Guest" : "Guests"}
+        <SelectItem key={i} value={i.toString()} className="whitespace-normal">
+          {i} {i === 1 ? "Guest" : "Guests"}{i === 7 ? " (1 Private Boat - Standard Rate)" : ""}
         </SelectItem>
       );
     }
+    options.push(
+      <SelectItem key="8-12" value="12" className="whitespace-normal">8–12 Guests (Medium Boat / 2 Boats - Custom Group Rate)</SelectItem>,
+      <SelectItem key="13-20" value="20" className="whitespace-normal">13–20 Guests (Large Family Group - Multi-Boat Rate)</SelectItem>,
+    );
     return options;
+  };
+  const isLargeGroup = parseInt(guests, 10) >= 8;
+  const guestsLabel = guests === "12" ? "8–12" : guests === "20" ? "13–20" : guests;
+
+  // Saves a pay-at-dock reservation (no UPI) and opens WhatsApp with the full summary.
+  const handleDockReservation = async () => {
+    if (!date || !departureTime || !selectedPackage || !guests || !name) return;
+    setSubmitting(true);
+    setSubmitError("");
+    const stillFree = await recheckAvailability();
+    if (!stillFree) {
+      setSubmitting(false);
+      setSubmitError("All boats are already booked for this time slot. Please Contact +919995519860 .");
+      return;
+    }
+    try {
+      await createBooking({
+        booking_date: format(date, "yyyy-MM-dd"),
+        start_time: departureTime,
+        duration_minutes: durationMinutes,
+        package_name: selectedPackage,
+        guest_name: name,
+        guest_phone: phone,
+        guests_count: parseInt(guests, 10),
+        source: "online",
+        status: "pending_international_or_dock",
+        notes: `Pay at dock (Cash INR / International Transfer) | Guests: ${guestsLabel}${foodStop && foodStop !== FOOD_STOP_OPTIONS[0] ? ` | Food: ${foodStop}` : ""}`,
+      });
+      const msg = [
+        "🌍 *International / Pay-at-Dock Reservation*",
+        "",
+        `👤 Name: ${name}`,
+        `📞 WhatsApp: ${phone}`,
+        `🚤 Package: ${selectedPackage}`,
+        `📅 Date: ${format(date, "dd/MM/yyyy")}`,
+        `⏰ Time: ${formatTimeLabel(departureTime)} - ${getEndTime()}`,
+        `👥 Guests: ${guestsLabel}`,
+        `💰 Total: ₹${(priceInfo?.total ?? 0).toLocaleString()}${foreignEquivalent(priceInfo?.total ?? 0) ? ` (${foreignEquivalent(priceInfo?.total ?? 0)})` : ""}`,
+        ...(foodStop && foodStop !== FOOD_STOP_OPTIONS[0] ? [`🍛 Food stop: ${foodStop}`] : []),
+        "",
+        "I will pay in Cash (INR) or International Transfer at the Pallathuruthy dock. Please confirm my slot.",
+      ].join("\n");
+      window.open(`https://wa.me/919995519860?text=${encodeURIComponent(msg)}`, "_blank");
+      setOpen(false);
+    } catch (err) {
+      const m = err instanceof Error ? err.message : "";
+      setSubmitError(/book|capacity|available|boat/i.test(m)
+        ? "All boats are already booked for this time slot. Please Contact +919995519860 ."
+        : m || "Booking could not be saved. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const getEndTime = () => {
@@ -528,6 +585,23 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
               </p>
             </div>
 
+            <div className="p-4 rounded-lg border-2 border-gold/50 bg-gold/5 space-y-2">
+              <p className="font-display font-semibold text-foreground">🌍 International Tourist or Don't Have Indian UPI?</p>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                No problem! You can lock your private boat slot right now via WhatsApp and pay in Cash (INR) or International Transfer upon arrival at our Pallathuruthy dock.
+              </p>
+              <Button
+                type="button"
+                onClick={handleDockReservation}
+                disabled={submitting}
+                className="w-full h-auto py-2.5 whitespace-normal bg-primary text-primary-foreground hover:bg-primary/90 font-semibold text-sm"
+              >
+                {submitting ? "Saving..." : "🌍 Confirm International / Pay-at-Dock Reservation on WhatsApp →"}
+              </Button>
+            </div>
+            <p className="text-center text-xs text-muted-foreground">— or pay the advance with Indian UPI —</p>
+
+
             <div className="flex flex-col items-center gap-2">
               <div ref={qrRef} className="p-3 bg-background border border-border rounded-lg">
                 <QRCodeSVG value={upiPayLink(advanceAmount, "GoVillage boat advance")} size={180} includeMargin bgColor="#ffffff" fgColor="#000000" />
@@ -726,7 +800,12 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
                       <div className="flex flex-col gap-0.5 whitespace-normal text-left leading-snug min-w-0">
                         <span className="flex flex-wrap items-baseline justify-between gap-x-2 font-medium">
                           <span className="min-w-0 break-words">{pkg.name}</span>
-                          <span className="shrink-0 text-gold">{pkg.price}</span>
+                          <span className="shrink-0 text-gold">
+                            {pkg.price}
+                            {foreignEquivalent(pkg.price) && (
+                              <span className="ml-1 text-[11px] font-normal text-muted-foreground">({foreignEquivalent(pkg.price)})</span>
+                            )}
+                          </span>
                         </span>
                         <span className="text-xs text-muted-foreground">
                           {pkg.priceNote} · 🕐 {pkg.duration}
@@ -748,11 +827,16 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
                 Number of Guests
               </Label>
               <Select value={guests} onValueChange={setGuests}>
-                <SelectTrigger>
+                <SelectTrigger className="h-auto min-h-10 whitespace-normal text-left">
                   <SelectValue placeholder="Select number of guests" />
                 </SelectTrigger>
-                <SelectContent>{generateGuestOptions()}</SelectContent>
+                <SelectContent className="max-w-[calc(100vw-2rem)]">{generateGuestOptions()}</SelectContent>
               </Select>
+              {isLargeGroup && (
+                <p className="text-xs p-3 rounded-lg bg-gold/10 border border-gold/30 text-foreground leading-relaxed">
+                  For 8+ guests, we provide a larger Shikara or 2 private boats cruising together! Lock your date now and our team will confirm the best group rate on WhatsApp.
+                </p>
+              )}
             </div>
 
             {/* Dynamic Price Calculator */}
@@ -769,12 +853,15 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
                 </div>
                 <div className="space-y-1">
                   <p className="text-sm text-foreground">
-                    ₹{priceInfo.unitPrice.toLocaleString()} per boat (up to {maxGuests} guests)
+                    ₹{priceInfo.unitPrice.toLocaleString()} per boat (up to 7 guests)
                   </p>
                   <div className="flex items-center justify-between pt-2 border-t border-primary/10">
                     <span className="text-sm font-medium">Total:</span>
                     <span className="text-lg font-bold text-primary">
                       ₹{priceInfo.total.toLocaleString()}
+                      {foreignEquivalent(priceInfo.total) && (
+                        <span className="ml-1 text-xs font-normal text-muted-foreground">({foreignEquivalent(priceInfo.total)})</span>
+                      )}
                     </span>
                   </div>
                 </div>
@@ -804,14 +891,14 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
               <Input
                 id="phone"
                 type="tel"
-                placeholder="e.g., 9876543210"
+                placeholder="e.g., +91 98765 43210 or +44 7911 123456 (WhatsApp)"
                 value={phone}
                 onChange={handlePhoneChange}
                 onBlur={() => phone.trim() && setPhoneError(validatePhone(phone))}
                 className={cn(phoneError && "border-destructive focus-visible:ring-destructive")}
               />
               <p className="text-xs text-muted-foreground">
-                10-digit Indian mobile (e.g., 9876543210)
+                Indian &amp; International WhatsApp numbers accepted
               </p>
               {phoneError && (
                 <p className="text-xs text-destructive flex items-center gap-1">
