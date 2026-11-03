@@ -195,7 +195,11 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
 
 
   const durationMinutes = selectedPackage ? durationForPackage(selectedPackage) : 0;
-  const advanceAmount = advanceForDuration(durationMinutes);
+  // 8+ guest groups (stored as 12 or 20) pay a fixed token advance to lock the date.
+  const isGroupBooking = guests === "12" || guests === "20";
+  const GROUP_TOKEN_ADVANCE = 1250;
+  const advanceAmount = isGroupBooking ? GROUP_TOKEN_ADVANCE : advanceForDuration(durationMinutes);
+  const groupRateLabel = guests === "12" ? "8–12 Guests" : guests === "20" ? "13–20 Guests" : "";
   const conflictingBoats =
     date && departureTime && durationMinutes
       ? countConflictingBoats(dayReservations, format(date, "yyyy-MM-dd"), departureTime, durationMinutes)
@@ -337,7 +341,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
         `🚤 Package: ${selectedPackage}`,
         `📅 Date: ${format(date, "dd/MM/yyyy")}`,
         `⏰ Time: ${formatTimeLabel(departureTime)} - ${getEndTime()}`,
-        `👥 Guests: ${guestsLabel}`,
+        `👥 Guests: ${guestsLabel}${isGroupBooking ? ` (Custom Group Rate for ${groupRateLabel})` : ""}`,
         `💰 Total: ₹${(priceInfo?.total ?? 0).toLocaleString()}${foreignEquivalent(priceInfo?.total ?? 0) ? ` (${foreignEquivalent(priceInfo?.total ?? 0)})` : ""}`,
         ...(foodStop && foodStop !== FOOD_STOP_OPTIONS[0] ? [`🍛 Food stop: ${foodStop}`] : []),
         "",
@@ -375,7 +379,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
 📦 Package: ${selectedPackage}
 📅 Date: ${dateLabel}
 ⏰ Time: ${timeLabel}
-👥 Guests: ${guests}
+👥 Guests: ${isGroupBooking ? `${groupRateLabel} (Custom Group Rate for ${groupRateLabel})` : guests}
 👤 Name: ${name}
 📞 Phone: ${phone}
 💰 Total: ₹${priceInfo?.total.toLocaleString()} 
@@ -578,12 +582,26 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
               <p className="text-muted-foreground">
                 {date && format(date, "MMMM d, yyyy")} · {departureTime && formatTimeLabel(departureTime)} · {guests} guests
               </p>
-              <p className="pt-2">
-                Advance to pay now: <span className="text-lg font-bold text-primary">₹{advanceAmount.toLocaleString()}</span>
-              </p>
-              <p className="text-xs text-muted-foreground">
-                Balance ₹{((priceInfo?.total ?? 0) - advanceAmount).toLocaleString()} payable at the dock.
-              </p>
+              {isGroupBooking ? (
+                <>
+                  <p className="pt-2">
+                    Advance to pay now: <span className="text-lg font-bold text-primary">₹1,250 Token Advance</span>{" "}
+                    <span className="text-xs text-muted-foreground">(to lock your group date)</span>
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Remaining group balance (as per confirmed 8+ guest boat size) payable at the dock.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="pt-2">
+                    Advance to pay now: <span className="text-lg font-bold text-primary">₹{advanceAmount.toLocaleString()}</span>
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Balance ₹{((priceInfo?.total ?? 0) - advanceAmount).toLocaleString()} payable at the dock.
+                  </p>
+                </>
+              )}
             </div>
 
             <div className="p-4 rounded-lg border-2 border-gold/50 bg-gold/5 space-y-2">
