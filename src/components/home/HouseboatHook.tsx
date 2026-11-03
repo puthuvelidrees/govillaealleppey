@@ -21,7 +21,7 @@ const answers = [
   {
     icon: Footprints,
     q: "Can I do a village walk in Kuttanad?",
-    a: "Ask us on WhatsApp — we can plan short stops along the canal banks so you see daily village life up close.",
+    a: "Yes. Every boating trip includes a 5–10 minute village walk through a Kuttanad village, with time to take photos of real village life.",
   },
 ];
 
