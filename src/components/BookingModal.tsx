@@ -502,10 +502,24 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
               <div className="p-3 bg-background border border-border rounded-lg">
                 <QRCodeSVG value={upiPayLink(advanceAmount, "GoVillage boat advance")} size={180} />
               </div>
-              <p className="text-sm">UPI ID: <span className="font-mono font-medium">{UPI_ID}</span> ({UPI_PAYEE})</p>
-              <Button asChild variant="outline" size="sm" className="sm:hidden w-full">
-                <a href={upiPayLink(advanceAmount, "GoVillage boat advance")}>Pay ₹{advanceAmount.toLocaleString()} with UPI app</a>
+              <div className="flex items-center gap-2">
+                <p className="text-sm">UPI ID: <span className="font-mono font-medium">{UPI_ID}</span> ({UPI_PAYEE})</p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="h-8 px-3 shrink-0"
+                  onClick={copyUpiId}
+                  aria-label="Copy UPI ID"
+                >
+                  {upiCopied ? <Check size={14} className="text-green-600" /> : <Copy size={14} />}
+                  {upiCopied ? "Copied" : "Copy UPI ID"}
+                </Button>
+              </div>
+              <Button asChild size="sm" className="sm:hidden w-full bg-gold hover:bg-gold-light text-jet-black font-semibold shadow-lg">
+                <a href={upiPayLink(advanceAmount, "GoVillage boat advance")}>Open GPay / UPI App to Pay ₹{advanceAmount.toLocaleString()}</a>
               </Button>
+              <p className="text-xs text-muted-foreground sm:block hidden">On mobile? Use the "Open GPay / UPI App to Pay" button instead of scanning this QR code.</p>
             </div>
 
             <div className="space-y-2">
