@@ -19,8 +19,15 @@ export function HeroBookingBar() {
     const packageLabel = pkg || "a Shikara tour";
     const dateLabel = date ? format(date, "dd/MM/yyyy") : "a flexible date";
     const guestLabel = guests ? `${guests} guests` : "our group";
-    const msg = `Hi GoVillage, I want to check availability for ${packageLabel} on ${dateLabel} for ${guestLabel}.`;
-    return `${BUSINESS_INFO.social.whatsapp}?text=${encodeURIComponent(msg)}`;
+    return waUrl([
+      `${E.canoe} *Availability Check - GoVillage Shikara*`,
+      "",
+      `${E.palm} *Package:* ${packageLabel}`,
+      `${E.calendar} *Date:* ${dateLabel}`,
+      `${E.guests} *Guests:* ${guestLabel}`,
+      "",
+      `Hi GoVillage, is a boat free for this? ${E.pray}`,
+    ]);
   };
 
   return (

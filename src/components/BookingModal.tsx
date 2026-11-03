@@ -333,21 +333,24 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
         status: "pending_international_or_dock",
         notes: `Pay at dock (Cash INR / International Transfer) | Guests: ${guestsLabel}${foodStop && foodStop !== FOOD_STOP_OPTIONS[0] ? ` | Food: ${foodStop}` : ""}`,
       });
+      const totalINR = priceInfo?.total ?? 0;
+      const fx = foreignEquivalent(totalINR);
       const msg = [
-        "🌍 *International / Pay-at-Dock Reservation*",
+        `${E.globe} *International / Pay-at-Dock Reservation* ${E.canoe}`,
         "",
-        `👤 Name: ${name}`,
-        `📞 WhatsApp: ${phone}`,
-        `🚤 Package: ${selectedPackage}`,
-        `📅 Date: ${format(date, "dd/MM/yyyy")}`,
-        `⏰ Time: ${formatTimeLabel(departureTime)} - ${getEndTime()}`,
-        `👥 Guests: ${guestsLabel}${isGroupBooking ? ` (Custom Group Rate for ${groupRateLabel})` : ""}`,
-        `💰 Total: ₹${(priceInfo?.total ?? 0).toLocaleString()}${foreignEquivalent(priceInfo?.total ?? 0) ? ` (${foreignEquivalent(priceInfo?.total ?? 0)})` : ""}`,
-        ...(foodStop && foodStop !== FOOD_STOP_OPTIONS[0] ? [`🍛 Food stop: ${foodStop}`] : []),
+        `${E.person} *Name:* ${name}`,
+        `${E.phone} *WhatsApp:* ${phone}`,
+        `${E.palm} *Package:* ${selectedPackage}`,
+        `${E.calendar} *Date:* ${format(date, "dd/MM/yyyy")}`,
+        `${E.clock} *Time:* ${formatTimeLabel(departureTime)} - ${getEndTime()}`,
+        `${E.guests} *Guests:* ${guestsLabel}${isGroupBooking ? ` (Custom Group Rate for ${groupRateLabel})` : ""}`,
+        `${E.money} *Total:* ₹${totalINR.toLocaleString("en-IN")}${fx ? ` (${fx})` : ""}`,
+        `${E.food} *Food Stop:* ${foodStop && foodStop !== FOOD_STOP_OPTIONS[0] ? foodStop : "None selected"}`,
+        `${E.pin} *Boarding Point:* ${BOARDING_POINT}`,
         "",
-        "I will pay in Cash (INR) or International Transfer at the Pallathuruthy dock. Please confirm my slot.",
-      ].join("\n");
-      window.open(`https://wa.me/919995519860?text=${encodeURIComponent(msg)}`, "_blank");
+        `${E.check} I will pay in Cash (INR) or International Transfer at the Pallathuruthy dock. Please confirm my slot! ${E.pray}`,
+      ];
+      window.open(waUrl(msg), "_blank");
       setOpen(false);
     } catch (err) {
       const m = err instanceof Error ? err.message : "";
@@ -374,19 +377,22 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
     timeLabel = confirmation?.timeLabel,
     utrValue = confirmation?.utr ?? utr
   ) => {
-    const message = `🛶 *GoVillage Boat Booking*
-━━━━━━━━━━━━━━━━━
-📦 Package: ${selectedPackage}
-📅 Date: ${dateLabel}
-⏰ Time: ${timeLabel}
-👥 Guests: ${isGroupBooking ? `${groupRateLabel} (Custom Group Rate for ${groupRateLabel})` : guests}
-👤 Name: ${name}
-📞 Phone: ${phone}
-💰 Total: ₹${priceInfo?.total.toLocaleString()} 
-💳 Advance paid: ₹${advanceAmount.toLocaleString()} (UTR: ${utrValue})
-━━━━━━━━━━━━━━━━━
-⏳ Advance paid — please verify and confirm my booking.`;
-    return `https://wa.me/919995519860?text=${encodeURIComponent(message)}`;
+    return waUrl([
+      `${E.canoe} *GoVillage Boat Booking*`,
+      "",
+      `${E.palm} *Package:* ${selectedPackage}`,
+      `${E.calendar} *Date:* ${dateLabel}`,
+      `${E.clock} *Time:* ${timeLabel}`,
+      `${E.guests} *Guests:* ${isGroupBooking ? `${groupRateLabel} (Custom Group Rate for ${groupRateLabel})` : guests}`,
+      `${E.person} *Name:* ${name}`,
+      `${E.phone} *WhatsApp:* ${phone}`,
+      `${E.money} *Total:* ₹${(priceInfo?.total ?? 0).toLocaleString("en-IN")}`,
+      `${E.card} *Advance paid:* ₹${advanceAmount.toLocaleString("en-IN")} (UTR: ${utrValue})`,
+      `${E.food} *Food Stop:* ${foodStop && foodStop !== FOOD_STOP_OPTIONS[0] ? foodStop : "None selected"}`,
+      `${E.pin} *Boarding Point:* ${BOARDING_POINT}`,
+      "",
+      `${E.hourglass} Advance paid - please verify and confirm my booking. ${E.pray}`,
+    ]);
   };
 
   const handleSubmit = async () => {
@@ -694,19 +700,22 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
             </Button>
             <Button asChild variant="outline" className="w-full h-auto py-2.5 border-primary/40 text-primary hover:bg-primary/5">
               <a
-                href={`https://wa.me/919995519860?text=${encodeURIComponent(
-                  [
-                    "Hi GoVillage, I've paid the advance but can't find my 12-digit UTR. Sending my payment screenshot here.",
-                    `Name: ${name}`,
-                    `Phone: ${phone}`,
-                    `Date: ${date ? format(date, "dd/MM/yyyy") : ""}`,
-                    `Time: ${departureTime ? formatTimeLabel(departureTime) : ""}`,
-                    `Package: ${selectedPackage}`,
-                    `Guests: ${guests}`,
-                    `Advance: ₹${advanceAmount.toLocaleString()}`,
-                    ...(foodStop && foodStop !== FOOD_STOP_OPTIONS[0] ? [`Food stop: ${foodStop}`] : []),
-                  ].join("\n")
-                )}`}
+                href={waUrl([
+                  `${E.camera} *Payment Screenshot - UPI Advance*`,
+                  "",
+                  "Hi GoVillage, I've paid the advance but can't find my 12-digit UTR. Sending my payment screenshot here.",
+                  "",
+                  `${E.person} *Name:* ${name}`,
+                  `${E.phone} *WhatsApp:* ${phone}`,
+                  `${E.palm} *Package:* ${selectedPackage}`,
+                  `${E.calendar} *Date:* ${date ? format(date, "dd/MM/yyyy") : ""}`,
+                  `${E.clock} *Time:* ${departureTime ? formatTimeLabel(departureTime) : ""}`,
+                  `${E.guests} *Guests:* ${isGroupBooking ? groupRateLabel : guests}`,
+                  `${E.card} *Advance:* ₹${advanceAmount.toLocaleString("en-IN")}`,
+                  `${E.food} *Food Stop:* ${foodStop && foodStop !== FOOD_STOP_OPTIONS[0] ? foodStop : "None selected"}`,
+                  "",
+                  `${E.check} Please verify and confirm my slot. ${E.pray}`,
+                ])}
                 target="_blank"
                 rel="noreferrer"
                 className="whitespace-normal text-left text-xs leading-snug flex items-start gap-2"
