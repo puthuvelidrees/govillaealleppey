@@ -669,6 +669,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
               <Select value={selectedPackage} onValueChange={handlePackageChange}>
                 <SelectTrigger
                   className={cn(
+                    "h-auto min-h-10 py-2 text-left [&>span]:line-clamp-none [&>span]:whitespace-normal",
                     "transition-all duration-300",
                     packageAutoSelected && "animate-pulse-highlight ring-2 ring-gold"
                   )}
@@ -678,12 +679,12 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
                 <SelectContent>
                   {packages.map((pkg) => (
                     <SelectItem key={pkg.id} value={pkg.name} className="py-2">
-                      <div className="flex flex-col">
-                        <span>
-                          {pkg.name} - {pkg.price} ({pkg.priceNote})
+                      <div className="flex flex-col gap-0.5 whitespace-normal text-left leading-snug">
+                        <span className="font-medium">
+                          {pkg.name} — {pkg.price}
                         </span>
                         <span className="text-xs text-muted-foreground">
-                          🕐 {pkg.duration}
+                          {pkg.priceNote} · 🕐 {pkg.duration}
                         </span>
                       </div>
                     </SelectItem>
