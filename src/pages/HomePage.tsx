@@ -43,6 +43,8 @@ import { HeroContentSection } from "@/components/home/HeroContentSection";
 import { HeroBookingBar } from "@/components/home/HeroBookingBar";
 import { RouteHighlights } from "@/components/home/RouteHighlights";
 import { StorySection } from "@/components/home/StorySection";
+import { TravelerSeasons } from "@/components/home/TravelerSeasons";
+import { foreignEquivalent } from "@/lib/currency";
 import { RouteBlueprints } from "@/components/home/RouteBlueprints";
 import { CuratedJourneys } from "@/components/home/CuratedJourneys";
 import { KeralaFood } from "@/components/home/KeralaFood";
@@ -229,6 +231,7 @@ export default function HomePage() {
 
       {/* Curated Route Blueprints (Stop 01 → 07) */}
       <StorySection />
+      <TravelerSeasons />
       <RouteBlueprints />
 
       {/* About Preview */}
@@ -396,6 +399,7 @@ export default function HomePage() {
                   <p className="mb-6 text-foreground">
                     <span className="text-sm text-muted-foreground">Starting from </span>
                     <span className="text-2xl font-display font-bold text-gold">{pkg.price}</span>
+                    {foreignEquivalent(pkg.price) && <span className="ml-1 text-xs text-muted-foreground">{foreignEquivalent(pkg.price)}</span>}
                     <span className="text-sm text-muted-foreground">/boat (Up to {pkg.maxGuests} Guests)</span>
                   </p>
 

@@ -346,7 +346,7 @@ function ReservationTable({
                   </td>
                   {admin && <td className="px-4 py-3 text-xs">
                     <div>{r.notes}</div>
-                    {r.status === "pending" && onConfirm && (
+                    {(r.status === "pending" || r.status === "pending_international_or_dock") && onConfirm && (
                       <Button size="sm" className="mt-1 h-7" onClick={() => onConfirm(r.booking_id)}>
                         Confirm
                       </Button>
