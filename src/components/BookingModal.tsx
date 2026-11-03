@@ -676,12 +676,13 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
                 >
                   <SelectValue placeholder="Select package" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="max-w-[calc(100vw-2rem)]">
                   {packages.map((pkg) => (
                     <SelectItem key={pkg.id} value={pkg.name} className="py-2">
-                      <div className="flex flex-col gap-0.5 whitespace-normal text-left leading-snug">
-                        <span className="font-medium">
-                          {pkg.name} — {pkg.price}
+                      <div className="flex flex-col gap-0.5 whitespace-normal text-left leading-snug min-w-0">
+                        <span className="flex flex-wrap items-baseline justify-between gap-x-2 font-medium">
+                          <span className="min-w-0 break-words">{pkg.name}</span>
+                          <span className="shrink-0 text-gold">{pkg.price}</span>
                         </span>
                         <span className="text-xs text-muted-foreground">
                           {pkg.priceNote} · 🕐 {pkg.duration}
