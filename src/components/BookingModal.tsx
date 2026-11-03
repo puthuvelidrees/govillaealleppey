@@ -1,7 +1,7 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { format } from "date-fns";
 import confetti from "canvas-confetti";
-import { CalendarIcon, Clock, Users, User, Phone, CheckCircle2, AlertCircle, Copy, Check, MessageCircle } from "lucide-react";
+import { CalendarIcon, Clock, Users, User, Phone, CheckCircle2, AlertCircle, Copy, Check, MessageCircle, Download } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -51,6 +51,12 @@ interface BookingModalProps {
   preSelectedGuests?: number;
   preSelectedDate?: string;
 }
+
+const FOOD_STOP_OPTIONS = [
+  "No food stop needed",
+  "Include Karimeen Fry & Kerala Meals Lunch Stop",
+  "Include Morning Breakfast Stop",
+];
 
 interface BookingConfirmation {
   id: string;
