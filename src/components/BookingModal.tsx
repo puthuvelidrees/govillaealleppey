@@ -519,7 +519,6 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
               <Button asChild size="sm" className="sm:hidden w-full bg-gold hover:bg-gold-light text-jet-black font-semibold shadow-lg">
                 <a href={upiPayLink(advanceAmount, "GoVillage boat advance")}>Open GPay / UPI App to Pay ₹{advanceAmount.toLocaleString()}</a>
               </Button>
-              <p className="text-xs text-muted-foreground sm:block hidden">On mobile? Use the "Open GPay / UPI App to Pay" button instead of scanning this QR code.</p>
             </div>
 
             <div className="space-y-2">
