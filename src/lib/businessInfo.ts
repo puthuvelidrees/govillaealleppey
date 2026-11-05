@@ -21,13 +21,13 @@ export const BUSINESS_INFO = {
     placeId: "ChIJd9FB8DqDCDsRH1LnOzSxFxU",
     shortUrl: "https://maps.app.goo.gl/LP8eaooTP9QJseT59",
     // Marker-stable embed (no API key). Uses our exact coordinates.
-    embedUrl: "https://maps.google.com/maps?q=loc:9.4815,76.3371&z=17&output=embed",
+    embedUrl: "https://maps.google.com/maps?q=loc:9.488477,76.3648519&z=17&output=embed",
   },
 
   // Precise coordinates from Place ID
   coordinates: {
-    latitude: 9.4815,
-    longitude: 76.3371,
+    latitude: 9.488477,
+    longitude: 76.3648519,
   },
 
   // Social links
