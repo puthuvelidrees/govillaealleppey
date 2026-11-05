@@ -28,5 +28,5 @@ export const BOARDING_POINT = "Near Raja Tea Shop, Pallathuruthy";
 /** Joins clean lines with "\n" and URL-encodes the whole message. */
 export function waUrl(lines: string[] | string, number = WHATSAPP_NUMBER): string {
   const message = (Array.isArray(lines) ? lines.join("\n") : lines).normalize("NFC");
-  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+  return `https://api.whatsapp.com/send?phone=${number}&text=${encodeURIComponent(message)}`;
 }

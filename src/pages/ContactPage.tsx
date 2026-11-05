@@ -33,7 +33,7 @@ Phone: ${formData.phone}
 Message: ${formData.message}`;
 
     window.open(
-      `https://wa.me/919995519860?text=${encodeURIComponent(whatsappMessage)}`,
+      `https://api.whatsapp.com/send?phone=919995519860&text=${encodeURIComponent(whatsappMessage)}`,
       "_blank"
     );
 
@@ -144,7 +144,7 @@ Message: ${formData.message}`;
                 className="bg-[#25D366] hover:bg-[#20BD5A] text-white w-full sm:w-auto"
               >
                 <a
-                  href="https://wa.me/919995519860?text=Hello! I'm interested in booking a Shikara boat tour."
+                  href="https://api.whatsapp.com/send?phone=919995519860&text=Hello! I'm interested in booking a Shikara boat tour."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2"

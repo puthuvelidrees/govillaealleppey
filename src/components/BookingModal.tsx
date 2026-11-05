@@ -500,7 +500,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
             All boats are already booked for this time slot. Please Contact +919995519860 .
           </p>
           <Button asChild size="sm" className="w-full bg-gold hover:bg-gold-light text-jet-black font-semibold">
-            <a href={`https://wa.me/919995519860?text=${encodeURIComponent(waText)}`} target="_blank" rel="noreferrer">
+            <a href={`https://api.whatsapp.com/send?phone=919995519860&text=${encodeURIComponent(waText)}`} target="_blank" rel="noreferrer">
               Message us on WhatsApp
             </a>
           </Button>
@@ -679,7 +679,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
                 {/book|capacity|available|boat/i.test(submitError) && date && departureTime && (
                   <Button asChild size="sm" className="w-full bg-gold hover:bg-gold-light text-jet-black font-semibold">
                     <a
-                      href={`https://wa.me/919995519860?text=${encodeURIComponent(
+                      href={`https://api.whatsapp.com/send?phone=919995519860&text=${encodeURIComponent(
                         `Hi GoVillage, all boats are booked for ${format(date, "MMMM d, yyyy")} at ${formatTimeLabel(departureTime)}${selectedPackage ? ` (${selectedPackage})` : ""}. Is there any other option?`
                       )}`}
                       target="_blank"
@@ -960,7 +960,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
                 {/book|capacity|available|boat/i.test(submitError) && date && departureTime && (
                   <Button asChild size="sm" className="w-full bg-gold hover:bg-gold-light text-jet-black font-semibold">
                     <a
-                      href={`https://wa.me/919995519860?text=${encodeURIComponent(
+                      href={`https://api.whatsapp.com/send?phone=919995519860&text=${encodeURIComponent(
                         `Hi GoVillage, both boats are booked for ${format(date, "MMMM d, yyyy")} at ${formatTimeLabel(departureTime)}${selectedPackage ? ` (${selectedPackage})` : ""}. Is there any other option?`
                       )}`}
                       target="_blank"
