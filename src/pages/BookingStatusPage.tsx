@@ -56,7 +56,7 @@ export default function BookingStatusPage() {
           {result === "not-found" && (
             <p className="mt-8 text-sm text-destructive">No upcoming booking found for this number. Please check and try again.</p>
           )}
-          {result && result !== "not-found" && r.map((r, i) => (
+          {result && result !== "not-found" && result.map((r, i) => (
             <div key={i} className="mt-8 p-5 rounded-xl border border-border bg-card text-center space-y-3">
               {r.status === "confirmed" && r.booking_id ? (
                 <>
