@@ -37,7 +37,7 @@ export function buildConfirmationWhatsAppUrl(r: BookingReservation, bookingId: s
     `${E.calendar} Travel Date & Time: ${d}/${m}/${y}, ${formatTimeLabel(r.start_time)}`,
     `${E.clock} Booked On: ${bookedOn}`,
     "",
-    `${E.pin} Location & Car Parking: https://maps.app.goo.gl/ZNKaikjTMxKjqe4y9`,
+    `${E.pin} Location & Car Parking: https://www.google.com/maps/search/?api=1&query=9.4815,76.3371&query_place_id=ChIJd9FB8DqDCDsRH1LnOzSxFxU`,
     "",
     `*Thank you for choosing Govillage Alleppey Shikara Boat.* ${E.pray}`,
     "",

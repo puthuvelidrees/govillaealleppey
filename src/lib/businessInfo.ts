@@ -19,7 +19,7 @@ export const BUSINESS_INFO = {
   // Google Maps - Place ID: ChIJd9FB8DqDCDsRH1LnOzSxFxU
   maps: {
     placeId: "ChIJd9FB8DqDCDsRH1LnOzSxFxU",
-    shortUrl: "https://maps.app.goo.gl/ZNKaikjTMxKjqe4y9",
+    shortUrl: "https://www.google.com/maps/search/?api=1&query=9.4815,76.3371&query_place_id=ChIJd9FB8DqDCDsRH1LnOzSxFxU",
     // Marker-stable embed (no API key). Uses our exact coordinates.
     embedUrl: "https://maps.google.com/maps?q=loc:9.4815,76.3371&z=17&output=embed",
   },
