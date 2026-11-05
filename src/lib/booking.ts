@@ -106,8 +106,12 @@ export const minutesOfDay = (time: string): number => {
   return h * 60 + (m || 0);
 };
 
-export const shortBookingId = (uuid: string): string =>
-  `GV-${uuid.replace(/-/g, "").slice(0, 6).toUpperCase()}`;
+// Test bookings: guest name starts with "TB" (e.g. "TB Rahul") → ID starts with TB-.
+export const isTestBooking = (guestName?: string | null): boolean =>
+  /^tb\b/i.test((guestName ?? "").trim());
+
+export const shortBookingId = (uuid: string, guestName?: string | null): string =>
+  `${isTestBooking(guestName) ? "TB" : "GV"}-${uuid.replace(/-/g, "").slice(0, 6).toUpperCase()}`;
 
 // Recommended departure time per package (auto-selected in the booking form).
 export const packageDepartureTimes: Record<string, string> = {
