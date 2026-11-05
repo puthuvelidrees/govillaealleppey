@@ -54,7 +54,7 @@ export function buildConfirmationWhatsAppUrl(r: BookingReservation, bookingId: s
   let digits = (r.guest_phone ?? "").replace(/\D/g, "");
   digits = digits.replace(/^0+/, "");
   if (digits.length === 10) digits = "91" + digits;
-  return `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
+  return `https://api.whatsapp.com/send?phone=${digits}&text=${encodeURIComponent(msg)}`;
 }
 
 export const parseDurationMinutes = (duration: string): number =>

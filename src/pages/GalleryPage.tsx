@@ -254,7 +254,7 @@ export default function GalleryPage() {
             Book your Shikara boat tour today and experience the beauty of Alleppey firsthand.
           </p>
           <a
-            href="https://wa.me/919995519860?text=Hello! I'm interested in booking a Shikara boat tour."
+            href="https://api.whatsapp.com/send?phone=919995519860&text=Hello! I'm interested in booking a Shikara boat tour."
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-gold hover:bg-gold-light text-jet-black font-semibold px-8 py-4 rounded-lg btn-gold-glow"
