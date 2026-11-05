@@ -197,11 +197,6 @@ export default function ReservedPage() {
               }} />
               </div>
 
-              {isAdmin && past.length > 0 && (
-                <div className="mt-12">
-                  <ReservationTable title="Past Bookings" rows={past} emptyText="" muted admin={isAdmin} />
-                </div>
-              )}
             </>
           )}
         </div>
