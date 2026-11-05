@@ -40,6 +40,7 @@ import {
   fetchReservations,
   formatTimeLabel,
   shortBookingId,
+  isTestBooking,
   setBookingStatus,
   buildConfirmationWhatsAppUrl,
   type BookingReservation,
@@ -324,13 +325,13 @@ function ReservationTable({
                   <td className="px-4 py-3 whitespace-nowrap">
                     {formatTimeLabel(r.start_time)}
                   </td>
-                  {admin && <td className="px-4 py-3">{r.guest_name}</td>}
+                  {admin && <td className="px-4 py-3">{r.guest_name}{isTestBooking(r.guest_name) && <span className="ml-2 px-2 py-0.5 rounded-full bg-destructive/10 text-destructive text-xs">Test</span>}</td>}
                   {admin && <td className="px-4 py-3">{r.package_name}</td>}
                   <td className="px-4 py-3 whitespace-nowrap">
                     {(r.duration_minutes / 60).toString().replace(/\.5$/, ".5")} hr
                   </td>
                   <td className="px-4 py-3">Boat {r.boat_number}</td>
-                  {admin && <td className="px-4 py-3 font-mono text-xs">{shortBookingId(r.booking_id)}</td>}
+                  {admin && <td className="px-4 py-3 font-mono text-xs">{shortBookingId(r.booking_id, r.guest_name)}</td>}
                   <td className="px-4 py-3">
                     <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-primary/10 text-primary text-xs">
                       {statusLabels[r.status] ?? r.status}
@@ -348,7 +349,7 @@ function ReservationTable({
                     )}
                     {r.status === "confirmed" && r.guest_phone && (
                       <Button asChild size="sm" variant="outline" className="mt-1 h-7">
-                        <a href={buildConfirmationWhatsAppUrl(r, shortBookingId(r.booking_id))} target="_blank" rel="noopener noreferrer">
+                        <a href={buildConfirmationWhatsAppUrl(r, shortBookingId(r.booking_id, r.guest_name))} target="_blank" rel="noopener noreferrer">
                           Send WhatsApp
                         </a>
                       </Button>
