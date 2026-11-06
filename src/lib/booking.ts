@@ -67,21 +67,21 @@ export function isTomorrowIST(bookingDate: string, now = new Date()): boolean {
 export function buildReminderWhatsAppUrl(r: BookingReservation, bookingId: string): string {
   const hrs = r.duration_minutes / 60;
   const [y, m, d] = r.booking_date.split("-");
+  const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   const msg = [
-    `${E.wave} *Reminder: Your Shikara Trip is Tomorrow!*`,
+    `Dear ${r.guest_name},`,
+    "",
+    `${E.clock} This is a reminder for your upcoming cruise with *Govillage Alleppey Shikara Boat* ${E.boat}`,
     "",
     `${E.id} Booking ID: ${bookingId}`,
-    `${E.person} Name: ${r.guest_name}`,
-    `${E.calendar} Date & Time: ${d}/${m}/${y}, ${formatTimeLabel(r.start_time)}`,
-    `${E.clock} Duration: ${hrs} ${hrs === 1 ? "Hour" : "Hours"}`,
-    `${E.guests} Guests: ${r.guests_count}`,
+    `${E.calendar} Travel Date & Time: ${d} ${months[Number(m) - 1]} ${y}, ${formatTimeLabel(r.start_time)}`,
+    `${E.guests} Guests: ${r.guests_count} ${r.guests_count === 1 ? "Member" : "Members"}`,
+    `${E.hourglass} Duration: ${hrs} ${hrs === 1 ? "Hour" : "Hours"}`,
+    `${E.canoe} Package: ${r.package_name}`,
     "",
-    "Please arrive 10-15 minutes early.",
-    `${E.pin} Location & Car Parking: https://www.google.com/maps/dir/?api=1&destination=9.488477,76.3648519`,
+    `${E.pin} Boarding Location & Car Parking (Google Maps): https://www.google.com/maps/dir/?api=1&destination=9.488477,76.3648519`,
     "",
-    `See you tomorrow! ${E.pray}`,
-    "*Govillage Alleppey Shikara Boat*",
-    "https://wa.me/919995519860",
+    `${E.phone} Need assistance? Call: +919995519860`,
   ].join("\n").normalize("NFC");
   let digits = (r.guest_phone ?? "").replace(/\D/g, "").replace(/^0+/, "");
   if (digits.length === 10) digits = "91" + digits;
