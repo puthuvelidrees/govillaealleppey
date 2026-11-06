@@ -43,6 +43,8 @@ import {
   isTestBooking,
   setBookingStatus,
   buildConfirmationWhatsAppUrl,
+  buildReminderWhatsAppUrl,
+  isTomorrowIST,
   type BookingReservation,
 } from "@/lib/booking";
 
@@ -351,6 +353,13 @@ function ReservationTable({
                       <Button asChild size="sm" variant="outline" className="mt-1 h-7">
                         <a href={buildConfirmationWhatsAppUrl(r, shortBookingId(r.booking_id, r.guest_name))} target="_blank" rel="noopener noreferrer">
                           Send WhatsApp
+                        </a>
+                      </Button>
+                    )}
+                    {r.status !== "cancelled" && r.guest_phone && isTomorrowIST(r.booking_date) && (
+                      <Button asChild size="sm" className="mt-1 ml-1 h-7 bg-gold text-jet-black hover:bg-gold-light">
+                        <a href={buildReminderWhatsAppUrl(r, shortBookingId(r.booking_id, r.guest_name))} target="_blank" rel="noopener noreferrer">
+                          Send Reminder
                         </a>
                       </Button>
                     )}

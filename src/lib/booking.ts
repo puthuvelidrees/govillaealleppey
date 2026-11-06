@@ -57,6 +57,37 @@ export function buildConfirmationWhatsAppUrl(r: BookingReservation, bookingId: s
   return `https://api.whatsapp.com/send?phone=${digits}&text=${encodeURIComponent(msg)}`;
 }
 
+/** True when the booking's travel date is tomorrow (India time). */
+export function isTomorrowIST(bookingDate: string, now = new Date()): boolean {
+  const ist = new Date(now.getTime() + 5.5 * 3600 * 1000 + 24 * 3600 * 1000);
+  return ist.toISOString().slice(0, 10) === bookingDate;
+}
+
+/** WhatsApp link (to the guest) reminding them of tomorrow's trip. */
+export function buildReminderWhatsAppUrl(r: BookingReservation, bookingId: string): string {
+  const hrs = r.duration_minutes / 60;
+  const [y, m, d] = r.booking_date.split("-");
+  const msg = [
+    `${E.wave} *Reminder: Your Shikara Trip is Tomorrow!*`,
+    "",
+    `${E.id} Booking ID: ${bookingId}`,
+    `${E.person} Name: ${r.guest_name}`,
+    `${E.calendar} Date & Time: ${d}/${m}/${y}, ${formatTimeLabel(r.start_time)}`,
+    `${E.clock} Duration: ${hrs} ${hrs === 1 ? "Hour" : "Hours"}`,
+    `${E.guests} Guests: ${r.guests_count}`,
+    "",
+    "Please arrive 10-15 minutes early.",
+    `${E.pin} Location & Car Parking: https://www.google.com/maps/dir/?api=1&destination=9.488477,76.3648519`,
+    "",
+    `See you tomorrow! ${E.pray}`,
+    "*Govillage Alleppey Shikara Boat*",
+    "https://wa.me/919995519860",
+  ].join("\n").normalize("NFC");
+  let digits = (r.guest_phone ?? "").replace(/\D/g, "").replace(/^0+/, "");
+  if (digits.length === 10) digits = "91" + digits;
+  return `https://api.whatsapp.com/send?phone=${digits}&text=${encodeURIComponent(msg)}`;
+}
+
 export const parseDurationMinutes = (duration: string): number =>
   Math.round(parseFloat(duration) * 60);
 
