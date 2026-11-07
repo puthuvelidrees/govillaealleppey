@@ -88,9 +88,9 @@ export default function PackagesPage() {
                       <p className="body-refined text-muted-foreground mb-6">{pkg.description}</p>
                       
                       <div className="mb-8">
-                        <h4 className="text-sm font-semibold text-foreground uppercase tracking-wide mb-3">
+                        <h3 className="text-sm font-semibold text-foreground uppercase tracking-wide mb-3">
                           What's Included
-                        </h4>
+                        </h3>
                         <ul className="grid sm:grid-cols-2 gap-2">
                           {pkg.highlights.map((highlight, i) => (
                             <li key={i} className="flex items-center gap-2 text-sm">
