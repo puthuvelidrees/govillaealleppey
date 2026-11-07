@@ -76,10 +76,48 @@ function patchDomForTranslator() {
   };
 }
 
+/** Preferred Hindi booking terms; fixes awkward machine-translation choices. */
+export const HINDI_FIXES: [RegExp, string][] = [
+  [/पैकेट/g, "पैकेज"],
+  [/बंदरगाह/g, "डॉक"],
+  [/अतिथियों/g, "मेहमान"],
+  [/अतिथि/g, "मेहमान"],
+  [/^बंद करना$/g, "बंद करें"],
+  [/यूपीआई आईडी की प्रतिलिपि बनाएं/g, "UPI ID कॉपी करें"],
+  [/यूपीआई लेनदेन आईडी/g, "UPI ट्रांज़ैक्शन ID"],
+  [/यूपीआई आईडी/g, "UPI ID"],
+  [/यूपीआई/g, "UPI"],
+  [/यूटीआर/g, "UTR"],
+  [/क्यूआर कोड/g, "QR कोड"],
+  [/व्हाट्सएप/g, "WhatsApp"],
+];
+
+export function fixHindi(text: string): string {
+  let out = text;
+  for (const [re, rep] of HINDI_FIXES) out = out.replace(re, rep);
+  return out;
+}
+
+function startHindiFixer() {
+  const fixNode = (n: Node) => {
+    if (n.nodeType === Node.TEXT_NODE) {
+      const t = n.nodeValue ?? "";
+      const f = fixHindi(t.trim()) === t.trim() ? t : t.replace(t.trim(), fixHindi(t.trim()));
+      if (f !== t) n.nodeValue = f;
+    } else n.childNodes.forEach(fixNode);
+  };
+  new MutationObserver((ms) => ms.forEach((m) => {
+    if (m.type === "characterData") fixNode(m.target);
+    m.addedNodes.forEach(fixNode);
+  })).observe(document.body, { subtree: true, childList: true, characterData: true });
+  fixNode(document.body);
+}
+
 /** Translates every remaining English text on all pages into Hindi. */
 function enableAutoTranslate() {
   patchDomForTranslator();
   if (document.getElementById("gv-gt-script")) return;
+  startHindiFixer();
   const host = document.createElement("div");
   host.id = "google_translate_element";
   host.style.display = "none";
