@@ -406,3 +406,8 @@
     @apply w-16 h-0.5 bg-gradient-to-r from-gold to-transparent;
   }
 }
+
+/* Hide Google Translate's top banner and hover tooltips */
+.goog-te-banner-frame, .skiptranslate iframe, #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
+body { top: 0 !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }

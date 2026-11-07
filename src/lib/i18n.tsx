@@ -54,8 +54,51 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     localStorage.setItem("gv-lang", lang);
     document.documentElement.lang = lang;
+    if (lang === "hi") enableAutoTranslate();
   }, [lang]);
   return <Ctx.Provider value={{ lang, setLang, t: (k) => dict[lang][k] }}>{children}</Ctx.Provider>;
+}
+
+/** Google's page translator mutates text nodes React owns; tolerate that instead of crashing. */
+function patchDomForTranslator() {
+  const w = window as unknown as { __gvPatched?: boolean };
+  if (w.__gvPatched) return;
+  w.__gvPatched = true;
+  const rc = Node.prototype.removeChild;
+  Node.prototype.removeChild = function <T extends Node>(this: Node, child: T): T {
+    if (child.parentNode !== this) return child;
+    return rc.call(this, child) as T;
+  };
+  const ib = Node.prototype.insertBefore;
+  Node.prototype.insertBefore = function <T extends Node>(this: Node, node: T, ref: Node | null): T {
+    if (ref && ref.parentNode !== this) return ib.call(this, node, null) as T;
+    return ib.call(this, node, ref) as T;
+  };
+}
+
+/** Translates every remaining English text on all pages into Hindi. */
+function enableAutoTranslate() {
+  patchDomForTranslator();
+  if (document.getElementById("gv-gt-script")) return;
+  const host = document.createElement("div");
+  host.id = "google_translate_element";
+  host.style.display = "none";
+  document.body.appendChild(host);
+  (window as unknown as Record<string, unknown>).gvTranslateInit = () => {
+    const g = (window as unknown as { google: any }).google;
+    new g.translate.TranslateElement({ pageLanguage: "en", includedLanguages: "hi", autoDisplay: false }, "google_translate_element");
+  };
+  const sc = document.createElement("script");
+  sc.id = "gv-gt-script";
+  sc.src = "https://translate.google.com/translate_a/element.js?cb=gvTranslateInit";
+  document.body.appendChild(sc);
+}
+
+function setTranslateCookie(l: Lang) {
+  const v = l === "hi" ? "/en/hi" : "";
+  const exp = l === "hi" ? "" : "; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+  document.cookie = `googtrans=${v}; path=/${exp}`;
+  document.cookie = `googtrans=${v}; path=/; domain=${location.hostname}${exp}`;
 }
 
 export const useLang = () => useContext(Ctx);
@@ -63,12 +106,19 @@ export const useLang = () => useContext(Ctx);
 export function LanguageSwitcher({ className = "" }: { className?: string }) {
   const { lang, setLang } = useLang();
   return (
-    <div className={`inline-flex rounded-full border border-gold/50 bg-background/90 p-0.5 text-xs font-semibold ${className}`} role="group" aria-label="Language">
+    <div className={`inline-flex rounded-full border border-gold/50 bg-background/90 p-0.5 text-xs font-semibold ${className}`} translate="no" role="group" aria-label="Language">
       {(["en", "hi"] as const).map((l) => (
         <button
           key={l}
+          translate="no"
           type="button"
-          onClick={() => setLang(l)}
+          onClick={() => {
+            if (l === lang) return;
+            setLang(l);
+            setTranslateCookie(l);
+            localStorage.setItem("gv-lang", l);
+            window.location.reload();
+          }}
           aria-pressed={lang === l}
           className={`px-2.5 py-1 rounded-full transition-colors ${lang === l ? "bg-gold text-jet-black" : "text-foreground/70 hover:text-foreground"}`}
         >
