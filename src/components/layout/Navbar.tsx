@@ -5,32 +5,34 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import logo from "@/assets/logo.jpeg";
 import { BookingModal } from "@/components/BookingModal";
+import { useLang, LanguageSwitcher, type TKey } from "@/lib/i18n";
 
 const navLinks = [
-  { name: "Home", path: "/" },
-  { name: "Packages", path: "/packages" },
-  { name: "Gallery", path: "/gallery" },
-  { name: "About", path: "/about" },
-  { name: "Blog", path: "/blog" },
-  { name: "Contact", path: "/contact" },
+  { name: "Home", key: "nav.home" as TKey, path: "/" },
+  { name: "Packages", key: "nav.packages" as TKey, path: "/packages" },
+  { name: "Gallery", key: "nav.gallery" as TKey, path: "/gallery" },
+  { name: "About", key: "nav.about" as TKey, path: "/about" },
+  { name: "Blog", key: "nav.blog" as TKey, path: "/blog" },
+  { name: "Contact", key: "nav.contact" as TKey, path: "/contact" },
 ];
 
 // Quick scroll anchors shown on the homepage
 const homeAnchors = [
-  { name: "Home", hash: "" },
-  { name: "Routes", hash: "routes" },
-  { name: "Experiences", hash: "experiences" },
-  { name: "Food", hash: "food" },
-  { name: "Pricing", hash: "pricing" },
-  { name: "Reviews", hash: "reviews" },
-  { name: "Gallery", hash: "gallery" },
-  { name: "Location", hash: "location" },
+  { name: "Home", key: "nav.home" as TKey, hash: "" },
+  { name: "Routes", key: "nav.routes" as TKey, hash: "routes" },
+  { name: "Experiences", key: "nav.experiences" as TKey, hash: "experiences" },
+  { name: "Food", key: "nav.food" as TKey, hash: "food" },
+  { name: "Pricing", key: "nav.pricing" as TKey, hash: "pricing" },
+  { name: "Reviews", key: "nav.reviews" as TKey, hash: "reviews" },
+  { name: "Gallery", key: "nav.gallery" as TKey, hash: "gallery" },
+  { name: "Location", key: "nav.location" as TKey, hash: "location" },
 ];
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const { t } = useLang();
   const isHomePage = location.pathname === "/";
 
   useEffect(() => {
@@ -88,7 +90,7 @@ export function Navbar() {
             {(isHomePage ? homeAnchors : navLinks).map((link) =>
               isHomePage ? (
                 <Link
-                  key={link.name}
+                  key={t(link.key)}
                   to={link.hash ? `/#${link.hash}` : "/"}
                   className={cn(
                     "text-[13px] font-medium tracking-wide transition-colors relative",
@@ -96,11 +98,11 @@ export function Navbar() {
                     "after:absolute after:bottom-[-4px] after:left-0 after:h-0.5 after:bg-gold after:transition-all after:duration-300 after:w-0 hover:after:w-full"
                   )}
                 >
-                  {link.name}
+                  {t(link.key)}
                 </Link>
               ) : (
                 <Link
-                  key={link.name}
+                  key={t(link.key)}
                   to={link.path}
                   className={cn(
                     "text-sm font-medium tracking-wide transition-colors relative",
@@ -114,20 +116,23 @@ export function Navbar() {
                       : "after:w-0 hover:after:w-full"
                   )}
                 >
-                  {link.name}
+                  {t(link.key)}
                 </Link>
               )
             )}
+            <LanguageSwitcher />
             <BookingModal
               trigger={
                 <Button variant="gold" className="font-semibold shadow-lg">
-                  {isHomePage ? "Book Your Ride" : "Book Now"}
+                  {isHomePage ? t("nav.bookRide") : t("nav.bookNow")}
                 </Button>
               }
             />
           </div>
 
           {/* Mobile Menu Button */}
+          <div className="md:hidden flex items-center gap-2">
+          <LanguageSwitcher />
           <button
             className={cn(
               "md:hidden p-2 transition-colors",
@@ -138,6 +143,7 @@ export function Navbar() {
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
+          </div>
         </div>
       </div>
       </nav>
@@ -160,13 +166,13 @@ export function Navbar() {
                     : "text-white/80 hover:text-white"
                 )}
               >
-                {link.name}
+                {t(link.key)}
               </Link>
             ))}
             <BookingModal
               trigger={
                 <Button variant="gold" className="font-semibold mt-4 px-8 py-3">
-                  Book Now
+                  {t("nav.bookNow")}
                 </Button>
               }
             />

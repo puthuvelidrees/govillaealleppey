@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { BookingModal } from "@/components/BookingModal";
 import { Link } from "react-router-dom";
 import { BUSINESS_INFO } from "@/lib/businessInfo";
+import { useLang } from "@/lib/i18n";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -43,6 +44,7 @@ const statsVariants = {
 
 export function HeroContentSection() {
   const ref = useRef(null);
+  const { t } = useLang();
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
@@ -63,30 +65,28 @@ export function HeroContentSection() {
           variants={itemVariants}
           className="text-gold font-medium tracking-widest uppercase text-sm mb-4"
         >
-          Unique Experiences
+          {t("hero.eyebrow")}
         </motion.p>
         <motion.h1
           variants={itemVariants}
           className="text-3xl md:text-5xl lg:text-6xl font-display font-bold leading-tight mb-6 heading-display"
           style={{ color: '#1B4D3E' }}
         >
-          Explore Hidden Canals: The Best <span style={{ color: '#C5A059' }}>Alleppey Shikara Ride</span>
+          {t("hero.h1a")}<span style={{ color: '#C5A059' }}>{t("hero.h1b")}</span>
         </motion.h1>
         <motion.p
           variants={itemVariants}
           className="text-lg md:text-xl mb-4 body-refined max-w-3xl mx-auto"
           style={{ color: '#333333' }}
         >
-          Large houseboats and tall fixed-roof boats are blocked by low village bridges — so their cruises stay on the
-          wide, busy main waterways. Our foldable-roof Shikara ducks under those bridges into narrow canals and quiet
-          villages houseboats can't reach.
+          {t("hero.p1")}
         </motion.p>
         <motion.p
           variants={itemVariants}
           className="text-sm md:text-base mb-8 font-medium max-w-2xl mx-auto"
           style={{ color: '#1B4D3E' }}
         >
-          Don't leave Alleppey having only seen the crowded main lake — the real Kuttanadu is waiting behind the bridges.
+          {t("hero.p2")}
         </motion.p>
         <motion.div
           variants={itemVariants}
@@ -98,7 +98,7 @@ export function HeroContentSection() {
                 size="lg"
                 className="bg-gold hover:bg-gold-light text-jet-black font-semibold text-lg px-8 btn-gold-glow"
               >
-                Book Your Journey
+                {t("hero.book")}
               </Button>
             }
           />
@@ -107,7 +107,7 @@ export function HeroContentSection() {
             size="lg"
             className="bg-jet-black hover:bg-charcoal text-white font-semibold text-lg px-8 btn-dark-glow"
           >
-            <Link to="/packages">View Packages</Link>
+            <Link to="/packages">{t("hero.view")}</Link>
           </Button>
         </motion.div>
         <motion.p
@@ -118,7 +118,7 @@ export function HeroContentSection() {
           <BookingModal
             trigger={
               <button type="button" className="text-left underline-offset-2 hover:underline hover:text-gold">
-                Sunrise (6:00 AM) &amp; Golden Sunset (4:30 PM) slots fill up fast — click here to check today's live slot availability →
+                {t("hero.slots")}
               </button>
             }
           />
@@ -138,7 +138,7 @@ export function HeroContentSection() {
               <p className="font-semibold heading-premium">
                 5.0 ★ Rating
               </p>
-              <p className="text-xs text-muted-foreground">60+ Google Reviews</p>
+              <p className="text-xs text-muted-foreground">{t("hero.reviews")}</p>
             </div>
           </motion.div>
 
@@ -151,7 +151,7 @@ export function HeroContentSection() {
               <p className="font-semibold heading-premium">
                 {BUSINESS_INFO.stats.happyGuests.toLocaleString("en-IN")}+
               </p>
-              <p className="text-xs text-muted-foreground">Happy Guests</p>
+              <p className="text-xs text-muted-foreground">{t("hero.guests")}</p>
             </div>
           </motion.div>
 
@@ -162,9 +162,9 @@ export function HeroContentSection() {
             <Clock className="w-8 h-8 text-gold" />
             <div className="text-left">
               <p className="font-semibold heading-premium">
-                {BUSINESS_INFO.stats.yearsExperience}+ Years
+                {BUSINESS_INFO.stats.yearsExperience}+ {t("hero.years")}
               </p>
-              <p className="text-xs text-muted-foreground">Experience</p>
+              <p className="text-xs text-muted-foreground">{t("hero.exp")}</p>
             </div>
           </motion.div>
 
@@ -174,8 +174,8 @@ export function HeroContentSection() {
           >
             <ShieldCheck className="w-8 h-8 text-gold" />
             <div className="text-left">
-              <p className="font-semibold heading-premium">100% Private</p>
-              <p className="text-xs text-muted-foreground">Charged Per Boat, Never Per Person</p>
+              <p className="font-semibold heading-premium">{t("hero.private")}</p>
+              <p className="text-xs text-muted-foreground">{t("hero.perBoat")}</p>
             </div>
           </motion.div>
         </motion.div>
