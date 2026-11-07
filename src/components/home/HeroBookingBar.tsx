@@ -9,11 +9,13 @@ import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { packages } from "@/data/packages";
 import { BUSINESS_INFO } from "@/lib/businessInfo";
+import { useLang } from "@/lib/i18n";
 
 export function HeroBookingBar() {
   const [date, setDate] = useState<Date>();
   const [guests, setGuests] = useState<string>("");
   const [pkg, setPkg] = useState<string>("");
+  const { t } = useLang();
 
   // Opens WhatsApp with a pre-filled availability enquiry.
   const whatsappUrl = () => {
@@ -38,11 +40,11 @@ export function HeroBookingBar() {
         <div className="space-y-2">
           <label className="text-sm font-medium text-foreground flex items-center gap-2">
             <Sailboat size={16} className="text-gold" />
-            Package
+            {t("bar.package")}
           </label>
           <Select value={pkg} onValueChange={setPkg}>
             <SelectTrigger className="h-12 border-border">
-              <SelectValue placeholder="Select package" />
+              <SelectValue placeholder={t("bar.selectPackage")} />
             </SelectTrigger>
             <SelectContent>
               {packages.map((p) => (
@@ -58,7 +60,7 @@ export function HeroBookingBar() {
         <div className="space-y-2">
           <label className="text-sm font-medium text-foreground flex items-center gap-2">
             <Calendar size={16} className="text-gold" />
-            Check-in Date
+            {t("bar.date")}
           </label>
           <Popover>
             <PopoverTrigger asChild>
@@ -69,7 +71,7 @@ export function HeroBookingBar() {
                   !date && "text-muted-foreground"
                 )}
               >
-                {date ? format(date, "PPP") : <span>Select date</span>}
+                {date ? format(date, "PPP") : <span>{t("bar.selectDate")}</span>}
               </Button>
             </PopoverTrigger>
             <PopoverContent className="w-auto p-0" align="start">
@@ -89,18 +91,18 @@ export function HeroBookingBar() {
         <div className="space-y-2">
           <label className="text-sm font-medium text-foreground flex items-center gap-2">
             <Users size={16} className="text-gold" />
-            Number of Guests
+            {t("bar.guests")}
           </label>
           <Select value={guests} onValueChange={setGuests}>
             <SelectTrigger className="h-12 border-border">
-              <SelectValue placeholder="Select guests" />
+              <SelectValue placeholder={t("bar.selectGuests")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="1-2">1-2 Guests</SelectItem>
-              <SelectItem value="3-4">3-4 Guests</SelectItem>
-              <SelectItem value="5-6">5-6 Guests</SelectItem>
-              <SelectItem value="7-8">7-8 Guests</SelectItem>
-              <SelectItem value="9+">9+ Guests</SelectItem>
+              <SelectItem value="1-2">1-2 {t("bar.guestsUnit")}</SelectItem>
+              <SelectItem value="3-4">3-4 {t("bar.guestsUnit")}</SelectItem>
+              <SelectItem value="5-6">5-6 {t("bar.guestsUnit")}</SelectItem>
+              <SelectItem value="7-8">7-8 {t("bar.guestsUnit")}</SelectItem>
+              <SelectItem value="9+">9+ {t("bar.guestsUnit")}</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -109,7 +111,7 @@ export function HeroBookingBar() {
         <Button asChild className="h-12 bg-gold hover:bg-gold-light text-jet-black font-semibold shadow-lg w-full">
           <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
             <MessageCircle size={18} className="mr-2" />
-            Check Availability
+            {t("bar.check")}
           </a>
         </Button>
       </div>

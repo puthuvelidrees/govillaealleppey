@@ -1,0 +1,80 @@
+import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+
+export type Lang = "en" | "hi";
+
+const dict = {
+  en: {
+    "nav.home": "Home", "nav.packages": "Packages", "nav.gallery": "Gallery", "nav.about": "About",
+    "nav.blog": "Blog", "nav.contact": "Contact", "nav.routes": "Routes", "nav.experiences": "Experiences",
+    "nav.food": "Food", "nav.pricing": "Pricing", "nav.reviews": "Reviews", "nav.location": "Location",
+    "nav.bookRide": "Book Your Ride", "nav.bookNow": "Book Now",
+    "bar.package": "Package", "bar.selectPackage": "Select package", "bar.date": "Check-in Date",
+    "bar.selectDate": "Select date", "bar.guests": "Number of Guests", "bar.selectGuests": "Select guests",
+    "bar.guestsUnit": "Guests", "bar.check": "Check Availability",
+    "hero.eyebrow": "Unique Experiences",
+    "hero.h1a": "Explore Hidden Canals: The Best ", "hero.h1b": "Alleppey Shikara Ride",
+    "hero.p1": "Large houseboats and tall fixed-roof boats are blocked by low village bridges — so their cruises stay on the wide, busy main waterways. Our foldable-roof Shikara ducks under those bridges into narrow canals and quiet villages houseboats can't reach.",
+    "hero.p2": "Don't leave Alleppey having only seen the crowded main lake — the real Kuttanadu is waiting behind the bridges.",
+    "hero.book": "Book Your Journey", "hero.view": "View Packages",
+    "hero.slots": "Sunrise (6:00 AM) & Golden Sunset (4:30 PM) slots fill up fast — click here to check today's live slot availability →",
+    "hero.reviews": "60+ Google Reviews", "hero.guests": "Happy Guests", "hero.years": "Years",
+    "hero.exp": "Experience", "hero.private": "100% Private", "hero.perBoat": "Charged Per Boat, Never Per Person",
+    "sticky.starting": "Starting", "sticky.book": "WhatsApp Instant Book",
+  },
+  hi: {
+    "nav.home": "होम", "nav.packages": "पैकेज", "nav.gallery": "गैलरी", "nav.about": "हमारे बारे में",
+    "nav.blog": "ब्लॉग", "nav.contact": "संपर्क", "nav.routes": "रूट", "nav.experiences": "अनुभव",
+    "nav.food": "भोजन", "nav.pricing": "कीमत", "nav.reviews": "समीक्षाएँ", "nav.location": "लोकेशन",
+    "nav.bookRide": "अपनी सवारी बुक करें", "nav.bookNow": "अभी बुक करें",
+    "bar.package": "पैकेज", "bar.selectPackage": "पैकेज चुनें", "bar.date": "यात्रा की तारीख",
+    "bar.selectDate": "तारीख चुनें", "bar.guests": "मेहमानों की संख्या", "bar.selectGuests": "मेहमान चुनें",
+    "bar.guestsUnit": "मेहमान", "bar.check": "उपलब्धता जाँचें",
+    "hero.eyebrow": "अनोखे अनुभव",
+    "hero.h1a": "छुपी नहरों की सैर: सबसे बेहतरीन ", "hero.h1b": "अलेप्पी शिकारा राइड",
+    "hero.p1": "बड़ी हाउसबोट और ऊँची छत वाली नावें गाँव के नीचे पुलों से नहीं गुज़र सकतीं — इसलिए वे चौड़े, भीड़-भाड़ वाले मुख्य जलमार्गों पर ही रहती हैं। हमारी फोल्ड होने वाली छत वाली शिकारा उन पुलों के नीचे से संकरी नहरों और शांत गाँवों तक जाती है, जहाँ हाउसबोट नहीं पहुँच सकतीं।",
+    "hero.p2": "अलेप्पी से सिर्फ़ भीड़ भरी मुख्य झील देखकर मत लौटिए — असली कुट्टनाड पुलों के उस पार आपका इंतज़ार कर रहा है।",
+    "hero.book": "अपनी यात्रा बुक करें", "hero.view": "पैकेज देखें",
+    "hero.slots": "सूर्योदय (सुबह 6:00) और सूर्यास्त (शाम 4:30) के स्लॉट जल्दी भर जाते हैं — आज की लाइव उपलब्धता देखने के लिए यहाँ क्लिक करें →",
+    "hero.reviews": "60+ गूगल समीक्षाएँ", "hero.guests": "खुश मेहमान", "hero.years": "साल",
+    "hero.exp": "अनुभव", "hero.private": "100% प्राइवेट", "hero.perBoat": "कीमत प्रति नाव, प्रति व्यक्ति नहीं",
+    "sticky.starting": "शुरुआत", "sticky.book": "WhatsApp पर बुक करें",
+  },
+} as const;
+
+export type TKey = keyof typeof dict.en;
+
+const Ctx = createContext<{ lang: Lang; setLang: (l: Lang) => void; t: (k: TKey) => string }>({
+  lang: "en", setLang: () => {}, t: (k) => dict.en[k],
+});
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const [lang, setLang] = useState<Lang>(() =>
+    typeof window !== "undefined" && localStorage.getItem("gv-lang") === "hi" ? "hi" : "en"
+  );
+  useEffect(() => {
+    localStorage.setItem("gv-lang", lang);
+    document.documentElement.lang = lang;
+  }, [lang]);
+  return <Ctx.Provider value={{ lang, setLang, t: (k) => dict[lang][k] }}>{children}</Ctx.Provider>;
+}
+
+export const useLang = () => useContext(Ctx);
+
+export function LanguageSwitcher({ className = "" }: { className?: string }) {
+  const { lang, setLang } = useLang();
+  return (
+    <div className={`inline-flex rounded-full border border-gold/50 bg-background/90 p-0.5 text-xs font-semibold ${className}`} role="group" aria-label="Language">
+      {(["en", "hi"] as const).map((l) => (
+        <button
+          key={l}
+          type="button"
+          onClick={() => setLang(l)}
+          aria-pressed={lang === l}
+          className={`px-2.5 py-1 rounded-full transition-colors ${lang === l ? "bg-gold text-jet-black" : "text-foreground/70 hover:text-foreground"}`}
+        >
+          {l === "en" ? "EN" : "हिंदी"}
+        </button>
+      ))}
+    </div>
+  );
+}
