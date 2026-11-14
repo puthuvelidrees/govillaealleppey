@@ -72,7 +72,8 @@ export default function ReservedPage() {
 
   useEffect(() => {
     const check = async () => {
-      const { data: { user } } = await supabase.auth.getUser();
+      const { data: { session } } = await supabase.auth.getSession();
+      const user = session?.user;
       setSignedIn(!!user);
       if (!user) { setIsAdmin(false); return; }
       const { data } = await supabase.rpc("is_admin");

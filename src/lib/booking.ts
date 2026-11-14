@@ -169,21 +169,22 @@ export function countConflictingBoats(
 }
 
 export async function fetchReservations(): Promise<BookingReservation[]> {
-  const { data, error } = await supabase
-    .from("booking_reservations")
-    .select("*")
-    .order("booking_date", { ascending: true })
-    .order("start_time", { ascending: true });
+  // Only today onward is needed; run both queries in parallel so public
+  // visitors don't wait for the private query before the slot view.
+  const since = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  const [{ data, error }, { data: slots, error: slotError }] = await Promise.all([
+    supabase
+      .from("booking_reservations")
+      .select("*")
+      .gte("booking_date", since)
+      .order("booking_date", { ascending: true })
+      .order("start_time", { ascending: true }),
+    supabase.from("booking_slots").select("*").gte("booking_date", since),
+  ]);
 
   if (!error && (data?.length ?? 0) > 0) {
     return data as BookingReservation[];
   }
-
-  // Public visitors cannot read booking_reservations; fall back to the
-  // anonymous slot view so availability badges still show booked slots.
-  const { data: slots, error: slotError } = await supabase
-    .from("booking_slots")
-    .select("*");
 
   if (slotError) return (data ?? []) as BookingReservation[];
 
