@@ -29,8 +29,8 @@ export function LowBridgeVideo() {
       <video
         ref={videoRef}
         className="w-full aspect-[9/16] object-cover rounded-2xl border border-gold/30 shadow-lg"
-        src="/videos/low-bridge-pass.mp4"
-        poster="/videos/low-bridge-poster.jpg"
+        src="/videos/low-bridge-canal.mp4"
+        poster="/images/low-bridge-canal-poster.webp"
         muted
         loop
         playsInline

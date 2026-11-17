@@ -53,6 +53,7 @@ import { KeralaFood } from "@/components/home/KeralaFood";
 import { TransparentRates } from "@/components/home/TransparentRates";
 import { ExperienceGrid } from "@/components/home/ExperienceGrid";
 import { EditorialGallery } from "@/components/home/EditorialGallery";
+import { GuestMomentsVideos } from "@/components/home/GuestMomentsVideos";
 
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 import { ImageWithSkeleton } from "@/components/ui/image-skeleton";
@@ -531,6 +532,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <GuestMomentsVideos />
 
       {/* Testimonials with Google Reviews Badge */}
       <section id="reviews" className="relative py-24 scroll-mt-24" style={{ backgroundColor: '#1B4D3E' }}>

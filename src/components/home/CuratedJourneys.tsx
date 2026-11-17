@@ -5,7 +5,7 @@ import { Zap } from "lucide-react";
 
 const sunriseImg = "/images/tour-backwaters.webp";
 const villageImg = "/images/tour-shikara.webp";
-const sunsetImg = "/images/tour-sunset-2.webp";
+const sunsetImg = "/images/sunset-canal-guests.webp";
 
 const journeys = [
   {

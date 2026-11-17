@@ -23,6 +23,16 @@ interface GalleryImage {
 
 const galleryImages: GalleryImage[] = [
   {
+    src: "/images/sunset-canal-guests.webp",
+    alt: "Guests watching the sun set over a Kuttanadu canal from a private shikara boat, Alleppey",
+    category: "Sunset",
+  },
+  {
+    src: "/images/sunset-guests-closeup.webp",
+    alt: "Couple enjoying a golden sunset shikara cruise on Alleppey backwaters",
+    category: "Guests",
+  },
+  {
     src: tourFamilyBoat,
     alt: "Family on a foldable roof shikara boat ducking under a low bridge in a narrow Kuttanadu village canal, Alleppey",
     category: "Guests",

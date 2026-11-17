@@ -1,7 +1,7 @@
 // Use direct paths from public folder (WebP format for faster loading)
 const tourShikara = "/images/tour-shikara.webp";
 const tourBackwaters = "/images/tour-backwaters.webp";
-const tourSunset = "/images/tour-sunset.webp";
+const tourSunset = "/images/sunset-canal-guests.webp";
 const tourEaglePoint = "/images/tour-eagle-point.webp";
 const tourHappyGroup = "/images/tour-happy-group.webp";
 
