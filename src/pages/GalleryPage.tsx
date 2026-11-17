@@ -24,52 +24,52 @@ interface GalleryImage {
 const galleryImages: GalleryImage[] = [
   {
     src: tourFamilyBoat,
-    alt: "Family enjoying foldable roof Shikara boat ride in Kuttanadu narrow canals",
+    alt: "Family on a foldable roof shikara boat ducking under a low bridge in a narrow Kuttanadu village canal, Alleppey",
     category: "Guests",
   },
   {
     src: tourSunsetBaby,
-    alt: "Sunset boat ride Alleppey backwaters with family",
+    alt: "Family on a 90-minute golden sunset shikara boat ride, Alleppey (Alappuzha) backwaters",
     category: "Sunset",
   },
   {
     src: tourFamilySunset,
-    alt: "Family watching sunset on Alleppey backwater cruise",
+    alt: "Family watching sunset over Vembanad Lake from a private shikkara cruise, Alleppey",
     category: "Guests",
   },
   {
     src: tourBackwaters,
-    alt: "Shikara vs Houseboat - foldable roof boat in narrow Kuttanadu canal",
+    alt: "Foldable roof shikara in a narrow Kuttanad canal where houseboats cannot enter, Alleppey",
     category: "Scenery",
   },
   {
     src: tourShikara,
-    alt: "Best Alleppey Shikara ride - scenic Kuttanadu backwaters panorama",
+    alt: "Scenic Kuttanadu backwaters panorama near Kainakary on an Alleppey shikara ride",
     category: "Scenery",
   },
   {
     src: tourHappyGuest,
-    alt: "Guest enjoying bird watching on Alleppey backwater cruise",
+    alt: "Guest birdwatching from a shikara boat near Eagle Point, Alappuzha backwaters",
     category: "Guests",
   },
   {
     src: tourSunset2,
-    alt: "Romantic sunset cruise on Alleppey Shikara boat",
+    alt: "Cushioned front sun-deck on private Alappuzha shikkara cruise at golden sunset on Vembanad Lake",
     category: "Sunset",
   },
   {
     src: tourEaglePoint,
-    alt: "Eagle Point feeding experience during Kuttanadu boat tour",
+    alt: "Brahminy kite swooping at Eagle Point during a Kuttanadu shikara boat tour from Pallathuruthy",
     category: "Eagle Point",
   },
   {
     src: tourHappyGroup,
-    alt: "Happy group on best Alleppey Shikara tour",
+    alt: "Happy group on a private per-boat shikara tour through Kuttanadu village canals, Alleppey",
     category: "Guests",
   },
   {
     src: tourSunset,
-    alt: "Golden sunset with palm silhouettes on Alleppey backwaters",
+    alt: "Golden sunset with coconut palm silhouettes on the Pallathuruthy river, Alleppey",
     category: "Sunset",
   },
 ];

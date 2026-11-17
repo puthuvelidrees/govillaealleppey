@@ -106,7 +106,7 @@ export default function BlogPostPage() {
     scriptEl.textContent = JSON.stringify(jsonLd);
 
     return () => {
-      document.title = "GoVillage Alleppey - Best Shikara Boat Tours";
+      document.title = "Alleppey Shikara Boating & Foldable-Roof Canal Tour | From ₹1,000/Hr – GoVillage Alleppey (Alappuzha)";
       scriptEl?.remove();
     };
   }, [post]);

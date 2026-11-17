@@ -128,6 +128,11 @@ export function RouteBlueprints() {
               Every route takes you deeper into the peaceful side of Alappuzha — from narrow village canals under low
               bridges to expansive open lake views.
             </p>
+            <p className="text-muted-foreground body-refined mt-3 text-sm">
+              Pallathuruthy River · Kainakary Village Canals · Muttel Bridge · Manalodi Bridge · Meenappally Kayal ·
+              Eagle Point · Vembanad Lake — quieter than the Punnamada Lake route, with Nedumudi, Champakulam and
+              Pathiramanal Bird Island close by.
+            </p>
           </div>
         </ScrollReveal>
 

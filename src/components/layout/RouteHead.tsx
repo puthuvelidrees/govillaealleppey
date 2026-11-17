@@ -2,9 +2,9 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 const SITE = "https://govillagealleppey.com";
-const DEFAULT_TITLE = "Alleppey Shikara Boat Ride | Foldable Roof Kuttanadu Canal Tour – GoVillage";
+const DEFAULT_TITLE = "Alleppey Shikara Boating & Foldable-Roof Canal Tour | From ₹1,000/Hr – GoVillage Alleppey (Alappuzha)";
 const DEFAULT_DESCRIPTION =
-  "Book a private foldable-roof Shikara boat ride in Alleppey with GoVillage. Explore narrow Kuttanadu village canals, Eagle Point & sunset cruises. Starting near Raja Tea Shop, Pallathuruthy. Instant WhatsApp booking!";
+  "Book #1 private Alleppey Shikara boating (Alappuzha) with GoVillage. Our unique foldable-roof shikkara boat ducks under low bridges into hidden Kuttanadu (Kuttanad) narrow village canals, Kainakary & Eagle Point that houseboats cannot reach. Charged per boat (up to 7 guests), never per person. Starting near Raja Tea Shop, Pallathuruthy. 5.0★ (60+ Google Reviews).";
 
 interface RouteHeadProps {
   title: string;

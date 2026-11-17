@@ -33,7 +33,7 @@ export function Footer() {
               className="h-16 w-auto rounded-lg"
             />
             <p className="text-gold-light/80 text-sm leading-relaxed">
-              Book the best Alleppey Shikara ride with our unique foldable roof boat. Explore narrow Kuttanadu canals, hidden villages, and stunning sunset cruises that large boats cannot access - Kerala's most authentic backwater tour experience.
+              Private Shikara (Shikkara) boating in Alleppey (Alappuzha) on our unique foldable-roof boat. Explore the narrow Kuttanadu (Kuttanad) canals, Kainakary villages, Eagle Point and sunset cruises that houseboats cannot reach — priced per boat, never per person.
             </p>
           </div>
 
@@ -176,10 +176,29 @@ export function Footer() {
             </span>
             <span className="flex items-center gap-2">
               <UserCheck size={16} className="text-gold" />
-              Trained guides on every tour
+              English/Hindi/Malayalam speaking local boatmen
             </span>
           </div>
         </div>
+
+        {/* SEO internal links */}
+        <nav aria-label="Popular Alleppey Backwater Searches" className="mt-10 pt-8 border-t border-gold/20 text-center">
+          <h4 className="text-gold font-display text-base mb-4">Popular Alleppey Backwater Searches</h4>
+          <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+            {[
+              { name: "Alleppey Shikara Boating Rates", to: "/#pricing" },
+              { name: "Kuttanadu Narrow Canal Route Map", to: "/#routes" },
+              { name: "Karimeen Fry Lunch Boat Tour", to: "/#food" },
+              { name: "Shikara vs Houseboat Alleppey", to: "/blog/shikara-vs-houseboat-alleppey" },
+              { name: "Alleppey Boat Price Guide 2026", to: "/blog/alleppey-shikara-boat-price-guide-2026" },
+              { name: "Places to Visit in Alleppey", to: "/blog/places-to-visit-in-alleppey-one-day-itinerary" },
+            ].map((l) => (
+              <li key={l.to}>
+                <Link to={l.to} className="text-gold-light/70 hover:text-gold transition-colors">{l.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <div className="mt-8 pt-8 border-t border-gold/20 text-center">
           <p className="text-sm" style={{ color: '#CCCCCC' }}>

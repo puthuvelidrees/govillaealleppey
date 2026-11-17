@@ -74,49 +74,59 @@ const packages = homePackages;
 
 // Gallery images for carousel
 const galleryImages = [
-  { img: tourFamilyBoat, alt: "Family enjoying Shikara boat ride", category: "Guests" },
-  { img: tourSunsetBaby, alt: "Sunset cruise with family", category: "Sunset" },
-  { img: tourEaglePoint, alt: "Eagle Point feeding experience", category: "Eagle Point" },
-  { img: tourSunset, alt: "Golden sunset on backwaters", category: "Sunset" },
-  { img: tourBackwaters, alt: "Scenic Kuttanadu canals", category: "Scenery" },
-  { img: tourShikara, alt: "Panoramic backwater view", category: "Scenery" },
-  { img: tourHappyGuest, alt: "Happy guest on tour", category: "Guests" },
-  { img: tourSunset2, alt: "Romantic sunset cruise", category: "Sunset" },
-  { img: tourHappyGroup, alt: "Group enjoying Shikara tour", category: "Guests" },
-  { img: tourFamilySunset, alt: "Family sunset memories", category: "Sunset" },
+  { img: tourFamilyBoat, alt: "Family on a private foldable roof shikara boat in a narrow Kuttanadu village canal, Alleppey", category: "Guests" },
+  { img: tourSunsetBaby, alt: "Family with baby on a golden sunset shikara cruise on the Alleppey (Alappuzha) backwaters", category: "Sunset" },
+  { img: tourEaglePoint, alt: "Brahminy kites at Eagle Point during a Kuttanadu shikara boat tour from Pallathuruthy", category: "Eagle Point" },
+  { img: tourSunset, alt: "Golden sunset over Vembanad Lake seen from a private Alappuzha shikkara cruise", category: "Sunset" },
+  { img: tourBackwaters, alt: "Palm-lined narrow Kuttanadu canal near Kainakary village on an Alleppey boat tour", category: "Scenery" },
+  { img: tourShikara, alt: "Panoramic Kuttanad backwater view from a foldable roof shikara boat, Alleppey", category: "Scenery" },
+  { img: tourHappyGuest, alt: "Happy guest relaxing on the cushioned deck of a private Alleppey shikara ride", category: "Guests" },
+  { img: tourSunset2, alt: "Couple on a romantic sunset shikara boat ride in Alleppey backwaters", category: "Sunset" },
+  { img: tourHappyGroup, alt: "Group of friends on a private per-boat shikara tour through Kuttanadu canals, Alappuzha", category: "Guests" },
+  { img: tourFamilySunset, alt: "Family watching sunset from a shikara boat on the Pallathuruthy river, Alleppey", category: "Sunset" },
 ];
 
 // FAQ Data for Schema and Accordion
 const faqData = [
   {
-    question: "What should I bring on the tour?",
-    answer: "Light and comfortable clothes, sunglasses, camera, and sunscreen. We provide lifejackets for all guests. You can also bring snacks and drinking water.",
+    question: "How much does Shikara (Shikkara) boating in Alleppey (Alappuzha) cost?",
+    answer: "Our private foldable-roof Shikara is charged per boat, never per person: 1 hour ₹1,000, 90 minutes ₹1,500, 2 hours ₹2,000, 2.5 hours ₹2,500 and 3 hours ₹3,000 — for up to 7 guests in one boat.",
     icon: "HelpCircle"
   },
   {
-    question: "Can we customize the timing?",
-    answer: "Yes! We offer flexible departure times based on your preference. Early morning tours (6-8 AM) are perfect for bird watching, while evening tours (4-6 PM) offer beautiful sunsets.",
-    icon: "Calendar"
-  },
-  {
-    question: "Is it safe for children and elderly?",
-    answer: "Absolutely! Our shikara boats are stable and comfortable. Lifejackets are provided for all ages, and our experienced guides ensure everyone's safety throughout the journey.",
-    icon: "Baby"
-  },
-  {
-    question: "What's the best time for the tour?",
-    answer: "Early morning (6-8 AM) is ideal for bird watching and cooler weather. Evening (4-6 PM) offers stunning golden sunsets over the backwaters. Both times are equally magical!",
-    icon: "Sun"
-  },
-  {
-    question: "Is food included in the tour?",
-    answer: "We can arrange authentic Kerala meals at excellent local restaurants. We highly recommend trying Pearl Spot (Karimeen) fry – a local delicacy! Food cost is separate from the tour package.",
+    question: "Is a Shikara cheaper than a houseboat in Alleppey?",
+    answer: "Yes. A private Shikara costs ₹1,000–₹3,000 per boat for 1–3 hours, while an overnight houseboat usually starts around ₹6,000–₹12,000+. Our small foldable-roof Shikara also enters the narrow Kuttanadu (Kuttanad) canals that houseboats cannot reach.",
     icon: "Utensils"
   },
   {
-    question: "What if it rains?",
-    answer: "Our unique foldable roof shikara protects you from light rain, making your journey comfortable. For heavy rain, we can reschedule your tour at no extra cost.",
+    question: "Where does the ride start — Pallathuruthy or Punnamada jetty?",
+    answer: "We start near Raja Tea Shop, Pallathuruthy, Alappuzha — not the busy Punnamada Lake jetty. Pallathuruthy is closer to the Kainakary village canals, Eagle Point and the quieter Kuttanadu backwaters, and has easy car parking.",
+    icon: "Calendar"
+  },
+  {
+    question: "Which Kuttanadu (Kuttanad) places does the Shikara route cover?",
+    answer: "Routes follow the Pallathuruthy River into the Kainakary village canals, under low bridges like Muttel Bridge and Manalodi Bridge, past Meenappally Kayal to Eagle Point at the edge of Vembanad Lake. Every ride includes a short 5–10 minute village walk.",
+    icon: "Sun"
+  },
+  {
+    question: "Can we do Shikara boating in Alleppey during the monsoon rain?",
+    answer: "Yes. Our foldable roof doubles as a rain-safe canopy, so light monsoon showers are comfortable. In heavy rain or unsafe weather we reschedule your ride at no extra cost.",
     icon: "CloudRain"
+  },
+  {
+    question: "Is it safe for children and elderly guests?",
+    answer: "Yes. Lifejackets are provided for children and elders, boats are stable, and experienced local Kuttanad boatmen guide every trip. Alcohol is not allowed on board.",
+    icon: "Baby"
+  },
+  {
+    question: "How do international tourists book and pay?",
+    answer: "Book online or on WhatsApp. Indian guests confirm with a small UPI advance (₹500 per hour). International guests without UPI can message us on WhatsApp and we will confirm the best way to pay before your ride.",
+    icon: "Calendar"
+  },
+  {
+    question: "Is food included? Can we try Karimeen fry?",
+    answer: "Food is not included in the boat price, but we can stop at a local restaurant for Kerala meals and Pearl Spot (Karimeen) fry — paid separately at the restaurant.",
+    icon: "Utensils"
   }
 ];
 
@@ -333,7 +343,7 @@ export default function HomePage() {
                 icon: Shield,
                 title: "Safety First",
                 description:
-                  "Lifejackets for all guests and trained safety guides. Alcohol is not allowed; your safe return is our priority",
+                  "Government-licensed boats, experienced English/Hindi/Malayalam speaking local Kuttanad boatmen, lifejackets for children and elders, and zero agent commission. Alcohol is not allowed on board.",
               },
               {
                 icon: Heart,
@@ -661,6 +671,12 @@ export default function HomePage() {
               <p className="text-muted-foreground leading-relaxed mb-6">
                 Located in the heart of Alappuzha's backwater region, we're easily accessible from the main town. Our
                 starting point is near the iconic Raja Tea Shop in Pallathuruthy.
+              </p>
+              <p className="text-muted-foreground leading-relaxed mb-6">
+                From the Pallathuruthy River we reach the Kainakary Village Canals, Muttel Bridge, Manalodi Bridge,
+                Meenappally Kayal and Eagle Point on Vembanad Lake. Nedumudi, Champakulam and Pathiramanal Bird Island
+                are nearby — and unlike the crowded Punnamada Lake jetty, Pallathuruthy puts you straight into the quiet
+                Kuttanadu (Kuttanad) backwaters of Alleppey (Alappuzha).
               </p>
               <div className="flex items-start gap-3 mb-6">
                 <MapPin className="text-primary mt-1" size={20} />

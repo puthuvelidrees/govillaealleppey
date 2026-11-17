@@ -9,28 +9,28 @@ const moments = [
     title: "Narrow Kuttanadu Canals",
     caption: "Folding roof under low village bridges",
     img: "/images/tour-backwaters.webp",
-    alt: "Foldable-roof Shikara gliding through narrow Kuttanadu canals",
+    alt: "Foldable roof shikara boat ducking under low bridge in narrow Kuttanadu village canal, Alleppey",
   },
   {
     number: "02",
     title: "Family & Kids Safe",
     caption: "Peaceful cushioned deck moments with lifejackets",
     img: "/images/tour-family-boat.webp",
-    alt: "Family enjoying a private Shikara ride with lifejackets",
+    alt: "Family wearing lifejackets on a private Alappuzha shikkara ride through Kuttanad canals",
   },
   {
     number: "03",
     title: "Eagle Point Experience",
     caption: "Watching brahminy kites swoop over the backwaters",
     img: "/images/tour-eagle-point.webp",
-    alt: "Brahminy kite swooping over the water at Eagle Point",
+    alt: "Brahminy kite swooping over the water at Eagle Point, Kuttanadu backwaters, Alleppey",
   },
   {
     number: "04",
     title: "Golden Hour on Vembanad",
     caption: "Unobstructed open-top sunset reflections",
     img: "/images/tour-sunset-2.webp",
-    alt: "Golden sunset reflections over the Vembanad backwaters",
+    alt: "Golden sunset reflections over Vembanad Lake on a private Alleppey shikara cruise",
   },
 ];
 
