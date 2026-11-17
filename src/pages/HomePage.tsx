@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import GoogleReviewsWidget from "@/components/home/GoogleReviewsWidget";
 import { useLocation } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
@@ -532,7 +533,7 @@ export default function HomePage() {
       </section>
 
       {/* Testimonials with Google Reviews Badge */}
-      <section id="reviews" className="relative py-24 grain-overlay scroll-mt-24" style={{ backgroundColor: '#1B4D3E' }}>
+      <section id="reviews" className="relative py-24 scroll-mt-24" style={{ backgroundColor: '#1B4D3E' }}>
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <p className="font-medium tracking-widest uppercase text-sm mb-4" style={{ color: '#C5A059' }}>Testimonials</p>
@@ -566,27 +567,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {testimonials.map((review, index) => (
-              <Card key={index} className="p-8 border-0 bg-white/10 backdrop-blur-sm hover:bg-white/15 transition-all duration-300">
-                <div className="flex gap-1 mb-4">
-                  {[...Array(review.rating)].map((_, i) => (
-                    <Star key={i} size={20} className="fill-[#C5A059] text-[#C5A059]" />
-                  ))}
-                </div>
-                <p className="text-white/90 leading-relaxed mb-6 italic body-refined">"{review.text}"</p>
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center">
-                    <span className="text-[#C5A059] font-semibold text-lg">{review.name.charAt(0)}</span>
-                  </div>
-                  <div>
-                    <p className="font-semibold text-white heading-premium">{review.name}</p>
-                    <p className="text-sm text-white/60">Google Review</p>
-                  </div>
-                </div>
-              </Card>
-            ))}
-          </div>
+          <GoogleReviewsWidget />
 
           {/* Review us on Google CTA */}
           <div className="text-center mt-10">
