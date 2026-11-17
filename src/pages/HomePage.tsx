@@ -552,7 +552,7 @@ export default function HomePage() {
               href="https://g.page/r/CWyExH8gTgF-EAI/review"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-medium transition-colors text-[#C5A059] hover:text-[#D4AF37]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#C5A059] px-5 py-2 text-sm font-medium text-[#C5A059] transition-all duration-500 hover:-translate-y-0.5 hover:bg-[#C5A059]/10 hover:shadow-[0_0_16px_rgba(197,160,89,0.35)]"
             >
               <ExternalLink size={16} />
               Review us on Google
