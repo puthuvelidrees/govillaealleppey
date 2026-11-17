@@ -65,7 +65,7 @@ export function GuestMomentsVideos() {
             </p>
           </div>
         </ScrollReveal>
-        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-8 max-w-4xl mx-auto">
+        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-8 max-w-[18rem] sm:max-w-4xl mx-auto">
           {clips.map((c) => (
             <StaggerItem key={c.src}>
               <figure className="group relative overflow-hidden rounded-2xl aspect-[9/16] shadow-luxury border border-gold/20 transition-all duration-500 hover:-translate-y-1 hover:ring-2 hover:ring-gold/50">
