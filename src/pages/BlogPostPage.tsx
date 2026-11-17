@@ -121,7 +121,30 @@ export default function BlogPostPage() {
 
   const renderContent = (block: string) => {
     const lines = block.split("\n");
+    const tableRows = lines.filter((l) => l.startsWith("|") && !/^\|[\s:|-]+\|?$/.test(l));
+    const cells = (l: string) => l.replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+    const firstTable = lines.findIndex((l) => l.startsWith("|"));
     return lines.map((line, i) => {
+      if (line.startsWith("|")) {
+        if (i !== firstTable || tableRows.length === 0) return null;
+        const [head, ...body] = tableRows;
+        return (
+          <div key={i} className="my-6 overflow-x-auto rounded-xl border border-border">
+            <table className="w-full text-left text-sm md:text-base">
+              <thead className="bg-secondary">
+                <tr>{cells(head).map((c, j) => <th key={j} className="px-4 py-3 font-semibold text-foreground">{c}</th>)}</tr>
+              </thead>
+              <tbody>
+                {body.map((r, k) => (
+                  <tr key={k} className="border-t border-border">
+                    {cells(r).map((c, j) => <td key={j} className="px-4 py-3 text-muted-foreground">{c}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+      }
       if (line.startsWith("## ")) {
         return (
           <h2 key={i} className="heading-premium text-2xl md:text-3xl mt-10 mb-4">
@@ -142,9 +165,6 @@ export default function BlogPostPage() {
             {line.replace("- ", "")}
           </li>
         );
-      }
-      if (line.startsWith("| ")) {
-        return null; // Skip table rows for simplicity
       }
       if (line.trim() === "") return null;
       return (
