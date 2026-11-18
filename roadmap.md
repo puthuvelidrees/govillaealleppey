@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Verify reported landing-page headings and correct homepage and uncovered-route metadata (24 public pages checked at desktop and phone widths; all four landing headings already present).
+- [ ] Provide static page-specific social previews (blocked on approval for a server-rendered template upgrade).
+
 - [x] Correct review-snippet parent types and verify structured data across all 22 sitemap pages (five regression tests passed).
 
 - [x] Update Google review count in JSON-LD (index.html) — set to 60+ reviews per user's spec (2026-11-02)

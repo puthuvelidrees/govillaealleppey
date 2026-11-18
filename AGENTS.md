@@ -1,4 +1,5 @@
 ## Architecture
+- Use siteMetadata for homepage defaults and routes without dedicated head tags; RouteCanonical applies their metadata so navigation does not inherit another page's search listing.
 - Keep the shared business JSON-LD in index.html as a single-type LocalBusiness; attach ratings only to that business or package Products, never travel objects, to prevent invalid review parents.
 - Keep every Lovable AI prompt, provider call, and private key inside Lovable Cloud Edge Functions; the browser submits only validated feature inputs so provider credentials remain private.
 - Let recommendation functions return only an existing package slug and a short explanation; render names, duration, and prices from the app catalog so AI output cannot invent booking terms.
