@@ -71,6 +71,13 @@
       "when": 1793894464089,
       "tag": "0009_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1794989981799,
+      "tag": "0010_remove_phone_only_booking_lookup",
+      "breakpoints": true
     }
   ]
 }

@@ -18,15 +18,17 @@ type Result = Row[] | "not-found" | null;
 
 export default function BookingStatusPage() {
   const [phone, setPhone] = useState("");
+  const [utr, setUtr] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<Result>(null);
 
-  const valid = phone.replace(/\D/g, "").length >= 10;
+  const valid = phone.replace(/\D/g, "").length >= 10 && /^\d{12}$/.test(utr.trim());
 
   const check = async () => {
     setLoading(true);
-    const { data, error } = await supabase.rpc("check_booking_status_by_phone", {
+    const { data, error } = await supabase.rpc("check_booking_status", {
       _phone: phone.trim(),
+      _utr: utr.trim(),
     });
     setLoading(false);
     const rows = !error && Array.isArray(data) ? (data as Row[]) : [];
@@ -40,7 +42,7 @@ export default function BookingStatusPage() {
           <p className="text-gold font-medium tracking-widest uppercase text-sm mb-2">Booking</p>
           <h1 className="text-3xl md:text-4xl font-display font-bold text-primary mb-3">Booking Status</h1>
           <p className="text-muted-foreground mb-8">
-            Enter the phone number you used while booking. Your booking ID appears here once
+            Enter the phone number and 12-digit UTR you used while booking. Your booking ID appears here once
             we verify your advance payment.
           </p>
           <div className="grid gap-4">
@@ -48,13 +50,17 @@ export default function BookingStatusPage() {
               <Label htmlFor="bs-phone">Phone Number</Label>
               <Input id="bs-phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
             </div>
+            <div className="space-y-2">
+              <Label htmlFor="bs-utr">UTR (12 digits)</Label>
+              <Input id="bs-utr" inputMode="numeric" maxLength={12} value={utr} onChange={(e) => setUtr(e.target.value.replace(/\D/g, ""))} />
+            </div>
             <Button onClick={check} disabled={!valid || loading} className="bg-gold hover:bg-gold-light text-jet-black font-semibold">
               {loading ? "Checking..." : "Check Status"}
             </Button>
           </div>
 
           {result === "not-found" && (
-            <p className="mt-8 text-sm text-destructive">No upcoming booking found for this number. Please check and try again.</p>
+            <p className="mt-8 text-sm text-destructive">No upcoming booking found for these details. Please check and try again.</p>
           )}
           {result && result !== "not-found" && result.map((r, i) => (
             <div key={i} className="mt-8 p-5 rounded-xl border border-border bg-card text-center space-y-3">

@@ -1,0 +1,1 @@
+DROP FUNCTION IF EXISTS public.check_booking_status_by_phone(text);
