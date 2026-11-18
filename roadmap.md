@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Correct review-snippet parent types and verify structured data across all 22 sitemap pages (five regression tests passed).
+
 - [x] Update Google review count in JSON-LD (index.html) — set to 60+ reviews per user's spec (2026-11-02)
 - [x] Change rate to ₹1,000/hour in all packages (prices, priceNotes, metaDescriptions, homePackages, BookingModal, blog)
 - [x] Update pricing memory after changes
