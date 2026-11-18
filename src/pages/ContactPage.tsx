@@ -6,11 +6,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
-import { ParallaxHero } from "@/components/ui/parallax";
 import { BUSINESS_INFO } from "@/lib/businessInfo";
 
 // Import actual tour image
-import tourSunset from "@/assets/tour-sunset.jpg";
+const tourBackwaters = "/images/tour-backwaters.webp";
 
 export default function ContactPage() {
   const { toast } = useToast();
@@ -49,21 +48,22 @@ Message: ${formData.message}`;
 
   return (
     <Layout>
-      {/* Hero with Parallax */}
-      <ParallaxHero imageSrc={tourSunset} speed={0.3} overlayOpacity={0.4} minHeight="py-12 sm:py-16">
-        <div className="container mx-auto px-4 text-center relative">
-          <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
+      <section className="relative isolate overflow-hidden py-12 sm:py-16">
+        <img src={tourBackwaters} alt="Palm-lined Alleppey backwater canal near our Pallathuruthy boarding point" className="absolute inset-0 -z-20 h-full w-full object-cover" loading="eager" />
+        <div className="contact-hero-overlay absolute inset-0 -z-10" />
+        <div className="container mx-auto px-4 text-center relative media-text">
+          <p className="font-medium uppercase text-sm mb-4">
             Contact Us
           </p>
-          <h1 className="heading-display text-3xl sm:text-5xl font-bold text-primary-foreground mb-4">
-            Get in <span className="text-gradient-gold">Touch</span>
+          <h1 className="heading-display text-3xl sm:text-5xl font-bold media-text mb-4">
+            Get in Touch
           </h1>
-          <p className="body-refined text-white/80 text-lg max-w-2xl mx-auto">
+          <p className="media-text text-lg max-w-2xl mx-auto">
             Have questions or ready to book? We're here to help you plan your perfect backwater experience.
           </p>
           <div className="divider-gold mx-auto mt-8" />
         </div>
-      </ParallaxHero>
+      </section>
 
       {/* Contact Section */}
       <section className="py-24 bg-white relative">

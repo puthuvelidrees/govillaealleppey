@@ -1,4 +1,6 @@
 ## Architecture
+- Keep booking portal surfaces explicitly opaque and handle Escape at document capture while mounted; close nested menus and remove the dialog together to avoid orphaned overlays.
+- Use a static eager-loaded public WebP image for the contact header so readability never depends on parallax loading or opacity state.
 - Keep review trust counts in BUSINESS_INFO and preserve authentic Elfsight review content and provider attribution; replace only its presentation banner with site-owned copy.
 - Use siteMetadata for homepage defaults and routes without dedicated head tags; RouteCanonical applies their metadata so navigation does not inherit another page's search listing.
 - Do not put a fixed canonical in index.html; RouteCanonical owns self-referencing public-route canonicals so the static fallback does not advertise the homepage for subpages.

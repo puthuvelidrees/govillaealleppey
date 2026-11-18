@@ -91,6 +91,19 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
   const [utr, setUtr] = useState("");
   const [upiCopied, setUpiCopied] = useState(false);
   const [foodStop, setFoodStop] = useState("");
+  // Close every nested portal together, including when a Select owns focus.
+  useEffect(() => {
+    if (!open) return;
+    const dismissOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      event.stopPropagation();
+      setCalendarOpen(false);
+      setOpen(false);
+    };
+    document.addEventListener("keydown", dismissOnEscape, true);
+    return () => document.removeEventListener("keydown", dismissOnEscape, true);
+  }, [open]);
   const downloadQr = () => {
     const a = document.createElement("a");
     a.href = upiQrAsset.url;
@@ -499,9 +512,9 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={(nextOpen) => { setOpen(nextOpen); if (!nextOpen) setCalendarOpen(false); }}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent className="booking-surface sm:max-w-[425px] max-h-[90vh] overflow-y-auto" onEscapeKeyDown={() => { setCalendarOpen(false); setOpen(false); }} aria-describedby={undefined}>
+      {open && <DialogContent className="booking-surface sm:max-w-[425px] max-h-[90vh] overflow-y-auto data-[state=open]:animate-none" onEscapeKeyDown={() => { setCalendarOpen(false); setOpen(false); }} aria-describedby={undefined}>
         <DialogHeader>
           <DialogTitle className="text-xl font-display">
             {confirmation ? "Payment Submitted" : step === "payment" ? "Pay Advance" : "Book Your Journey"}
@@ -675,6 +688,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
               </div>
             )}
 
+            <BookingConfidence />
             <Button
               onClick={handleSubmit}
               disabled={!isValidUtr(utr) || submitting}
@@ -738,7 +752,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
                     {date ? format(date, "PPP") : <span>Pick a date</span>}
                   </Button>
                 </PopoverTrigger>
-                <PopoverContent className="booking-surface w-auto p-0" align="start">
+                <PopoverContent className="booking-surface booking-menu w-auto p-0" align="start">
                   <Calendar
                     mode="single"
                     selected={date}
@@ -771,7 +785,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
                 >
                   <SelectValue placeholder="Select departure time" />
                 </SelectTrigger>
-                <SelectContent className="booking-surface">
+                <SelectContent className="booking-surface booking-menu">
                   {timeOptions.map((time) => (
                     <SelectItem key={time} value={time} className="py-2">
                       {formatTimeLabel(time)}
@@ -809,7 +823,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
                 >
                   <SelectValue placeholder="Select package" />
                 </SelectTrigger>
-                <SelectContent className="booking-surface max-w-[calc(100vw-2rem)]">
+                <SelectContent className="booking-surface booking-menu max-w-[calc(100vw-2rem)]">
                   {packages.map((pkg) => (
                     <SelectItem key={pkg.id} value={pkg.name} className="py-2 focus:bg-secondary focus:text-foreground">
                       <div className="flex flex-col gap-0.5 whitespace-normal text-left leading-snug min-w-0">
@@ -845,7 +859,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
                 <SelectTrigger id="guests" className="h-auto min-h-10 whitespace-normal text-left">
                   <SelectValue placeholder="Select number of guests" />
                 </SelectTrigger>
-                <SelectContent className="booking-surface max-w-[calc(100vw-2rem)]">{generateGuestOptions()}</SelectContent>
+                <SelectContent className="booking-surface booking-menu max-w-[calc(100vw-2rem)]">{generateGuestOptions()}</SelectContent>
               </Select>
               {isLargeGroup && (
                 <p className="text-xs p-3 rounded-lg bg-gold/10 border border-gold/30 text-foreground leading-relaxed">
@@ -929,7 +943,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
                 <SelectTrigger className="h-auto min-h-10 whitespace-normal text-left">
                   <SelectValue placeholder="No food stop needed" />
                 </SelectTrigger>
-                <SelectContent className="max-w-[calc(100vw-2rem)]">
+                <SelectContent className="booking-surface booking-menu max-w-[calc(100vw-2rem)]">
                   {FOOD_STOP_OPTIONS.map((o) => (
                     <SelectItem key={o} value={o} className="whitespace-normal">{o}</SelectItem>
                   ))}
@@ -962,7 +976,8 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
         )}
 
         {!confirmation && step === "details" && (
-          /* Continue to payment */
+          <>
+          <BookingConfidence />
           <Button
             onClick={async () => {
               setSubmitError("");
@@ -979,8 +994,19 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
           >
             {checking ? "Checking availability…" : "Continue to Pay Advance"}
           </Button>
+          </>
         )}
-      </DialogContent>
+      </DialogContent>}
     </Dialog>
+  );
+}
+
+function BookingConfidence() {
+  return (
+    <ul aria-label="Booking confidence" className="flex flex-wrap justify-center gap-x-3 gap-y-2 border-t border-border pt-3 text-center text-[11px] leading-relaxed text-primary">
+      <li>🔒 100% Private Boat</li>
+      <li>🔄 Free Rescheduling</li>
+      <li>✅ Direct Local Owner (Zero Commission)</li>
+    </ul>
   );
 }

@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Verify opaque booking menus, one-key Escape dismissal, visible branding, loop labels, photo headers, and booking confidence badges on desktop and phone; details-to-payment flow checked without submitting a booking.
+
 - [x] Correct the reported Safety First heading level and remove the homepage-only static canonical; verify route-owned canonicals.
 
 - [x] Tighten homepage first screen, enlarge subpage headings and unify navigation (desktop, tablet and phone verified).

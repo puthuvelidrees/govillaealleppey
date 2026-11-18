@@ -198,10 +198,9 @@ export default function HomePage() {
 
   return (
     <Layout>
-      {/* Hero Section - Video Only. Container matches 16:9 video aspect so the
-          poster image renders without cover-zoom cropping during initial load. */}
+      {/* Immersive, looping backwater video with a sunset poster. */}
       <section className="relative overflow-hidden -mt-4 bg-secondary">
-        <div className="relative w-full h-[160px] sm:h-[200px] lg:h-[240px] mx-auto">
+        <div className="relative w-full min-h-[420px] md:min-h-[540px] mx-auto">
           <video
             autoPlay
             muted
@@ -220,9 +219,6 @@ export default function HomePage() {
           >
             <source src="/videos/sunset_cruise_Govillage_Alleppey_Shikara_boat.mp4" type="video/mp4" />
           </video>
-
-          {/* Dark gradient at top for navbar contrast */}
-          <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-foreground/75 via-foreground/30 to-transparent pointer-events-none" />
 
           {/* Light gradient for smooth transition into next section */}
           <div className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-secondary to-transparent pointer-events-none" />

@@ -26,7 +26,7 @@ const recommendedRoute = {
 };
 
 const loopRoute = {
-  badge: "2 HOURS · CLASSIC ROUTE · ISLAND & CANAL LOOP ↺",
+  badge: "2 HOURS · CLASSIC ROUTE · ISLAND & CANAL LOOP",
   title: "2-Hour Shikara Village Loop Experience",
   price: "₹2,000",
   priceNote: "for the entire private boat · up to 7 guests",
@@ -38,7 +38,7 @@ const loopRoute = {
     "Low Bridge Foldable-Roof Crossing",
     "Traditional Waterside Village Life",
     "Eagle Point Bird Watching",
-    "Smooth Return to Pallathuruthy ↺",
+    "Smooth Return to Pallathuruthy (Loop Route)",
   ],
 };
 

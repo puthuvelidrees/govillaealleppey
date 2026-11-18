@@ -40,20 +40,21 @@ export function Navbar() {
       <nav
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        "bg-background/95 border-b border-border backdrop-blur-md"
+        "brand-surface border-b border-border"
       )}
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3">
+          <Link to="/" className="brand-surface flex shrink-0 items-center gap-2" aria-label="Go Village home">
             <img
               src={logo}
               alt="GoVillage Alleppey"
               width={56}
               height={56}
-              className="h-12 w-auto rounded-lg"
+              className="h-12 w-12 object-contain rounded-lg"
             />
+            <span className="font-display text-base xl:text-lg font-bold">Go Village</span>
           </Link>
 
           {/* Desktop Navigation */}
