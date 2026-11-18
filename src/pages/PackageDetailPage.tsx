@@ -154,7 +154,7 @@ export default function PackageDetailPage() {
                 <div className="flex items-start gap-3 p-6 rounded-lg bg-gold/5 border border-gold/20">
                   <Shield size={24} className="text-gold flex-shrink-0 mt-0.5" />
                   <div>
-                    <h4 className="font-semibold text-foreground mb-1">Safety First</h4>
+                    <h3 className="font-semibold text-foreground mb-1">Safety First</h3>
                     <p className="text-muted-foreground text-sm">
                       All tours include lifejackets and safety equipment. Our experienced boatmen are certified and trained in water safety. We maintain the highest safety standards for a worry-free experience.
                     </p>

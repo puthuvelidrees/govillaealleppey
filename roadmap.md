@@ -1,8 +1,10 @@
 # Roadmap
 
+- [x] Correct the reported Safety First heading level and remove the homepage-only static canonical; verify route-owned canonicals.
+
 - [x] Tighten homepage first screen, enlarge subpage headings and unify navigation (desktop, tablet and phone verified).
 - [x] Unify visible review counts and polish the reviews banner and background.
-- [ ] Remove Elfsight attribution (blocked on an Elfsight plan allowing branding removal).
+- [ ] Remove Elfsight attribution (user confirmed free plan; requires an Elfsight plan allowing branding removal).
 - [x] Keep scrolling cards fully visible and reserve space for floating controls.
 - [x] Improve booking contrast, labels and Escape dismissal (date, package and guest controls verified at three widths).
 
