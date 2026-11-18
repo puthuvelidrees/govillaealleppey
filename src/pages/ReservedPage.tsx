@@ -669,7 +669,7 @@ function RescheduleDialog({ booking, onDone }: { booking: BookingReservation; on
             <p className="text-xs text-muted-foreground">Current: {booking.booking_date} at {formatTimeLabel(booking.start_time)}</p>
             <div className="space-y-2">
               <Label>New Date</Label>
-              <Calendar mode="single" selected={date} onSelect={setDate} disabled={{ before: new Date(new Date().setHours(0, 0, 0, 0)) }} className="pointer-events-auto rounded-md border" />
+              <Calendar mode="single" selected={date} defaultMonth={date} onSelect={setDate} disabled={{ before: new Date(new Date().setHours(0, 0, 0, 0)) }} className="pointer-events-auto rounded-md border" />
             </div>
             <div className="space-y-2">
               <Label>Package</Label>
