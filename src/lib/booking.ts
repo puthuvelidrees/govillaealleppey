@@ -252,8 +252,8 @@ export const ADVANCE_PER_HOUR = 500;
 export const advanceForDuration = (durationMinutes: number): number =>
   Math.round((durationMinutes / 60) * ADVANCE_PER_HOUR);
 
-export const UPI_ID = "8848851384@cnrb";
-export const UPI_PAYEE = "HANEEFA";
+export const UPI_ID = "9995519860@cnrb";
+export const UPI_PAYEE = "IDREES";
 
 export const upiPayLink = (amount: number, note: string): string =>
   `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(UPI_PAYEE)}&am=${amount}&cu=INR&tn=${encodeURIComponent(note)}`;

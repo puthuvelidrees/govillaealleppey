@@ -1,5 +1,5 @@
 import { E, waUrl, BOARDING_POINT } from "@/lib/whatsapp";
-import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { format } from "date-fns";
 import confetti from "canvas-confetti";
 import { CalendarIcon, Clock, Users, User, Phone, CheckCircle2, AlertCircle, Copy, Check, MessageCircle, Download } from "lucide-react";
@@ -29,7 +29,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { packages } from "@/data/packages";
-import { QRCodeSVG } from "qrcode.react";
+import upiQrAsset from "@/assets/canara-upi-qr.webp.asset.json";
 import {
   TOTAL_BOOKABLE_BOATS,
   departureTimeOptionsFor,
@@ -91,28 +91,11 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
   const [utr, setUtr] = useState("");
   const [upiCopied, setUpiCopied] = useState(false);
   const [foodStop, setFoodStop] = useState("");
-  const qrRef = useRef<HTMLDivElement>(null);
-  // Converts the on-screen QR (SVG) to a PNG so guests can scan it from their gallery.
   const downloadQr = () => {
-    const svg = qrRef.current?.querySelector("svg");
-    if (!svg) return;
-    const xml = new XMLSerializer().serializeToString(svg);
-    const img = new Image();
-    img.onload = () => {
-      const canvas = document.createElement("canvas");
-      canvas.width = 600;
-      canvas.height = 600;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, 600, 600);
-      ctx.drawImage(img, 0, 0, 600, 600);
-      const a = document.createElement("a");
-      a.href = canvas.toDataURL("image/png");
-      a.download = "govillage-upi-qr.png";
-      a.click();
-    };
-    img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(xml)}`;
+    const a = document.createElement("a");
+    a.href = upiQrAsset.url;
+    a.download = "govillage-upi-qr.webp";
+    a.click();
   };
 
   // One-tap copy of the UPI ID so mobile guests don't have to select plain text.
@@ -629,8 +612,8 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
 
 
             <div className="flex flex-col items-center gap-2">
-              <div ref={qrRef} className="p-3 bg-background border border-border rounded-lg">
-                <QRCodeSVG value={upiPayLink(advanceAmount, "GoVillage boat advance")} size={180} includeMargin bgColor="#ffffff" fgColor="#000000" />
+              <div className="p-2 bg-white border border-border rounded-lg">
+                <img src={upiQrAsset.url} alt="Scan to pay GoVillage advance via UPI" width={220} className="w-[220px] h-auto" />
               </div>
               <Button type="button" variant="outline" size="sm" className="h-8" onClick={downloadQr}>
                 <Download size={14} className="mr-1" /> Download / Save QR Code
