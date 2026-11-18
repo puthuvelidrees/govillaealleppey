@@ -1,0 +1,1 @@
+CREATE TRIGGER bookings_reassign_on_reschedule BEFORE UPDATE OF booking_date, start_time, duration_minutes ON public.bookings FOR EACH ROW WHEN (NEW.status <> 'cancelled') EXECUTE FUNCTION public.assign_boat_and_validate();

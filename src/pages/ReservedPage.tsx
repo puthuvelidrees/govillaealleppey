@@ -42,6 +42,8 @@ import {
   shortBookingId,
   isTestBooking,
   setBookingStatus,
+  rescheduleBooking,
+  buildRescheduleWhatsAppUrl,
   buildConfirmationWhatsAppUrl,
   buildReminderWhatsAppUrl,
   isTomorrowIST,
@@ -198,7 +200,16 @@ export default function ReservedPage() {
                 } catch (e) {
                   toast({ title: "Could not confirm", description: e instanceof Error ? e.message : "", variant: "destructive" });
                 }
-              }} />
+              }} onCancel={async (id) => {
+                if (!window.confirm("Cancel this booking? The boat slot will open again.")) return;
+                try {
+                  await setBookingStatus(id, "cancelled");
+                  toast({ title: "Booking cancelled" });
+                  load();
+                } catch (e) {
+                  toast({ title: "Could not cancel", description: e instanceof Error ? e.message : "", variant: "destructive" });
+                }
+              }} onRescheduled={load} />
               </div>
 
             </>
@@ -211,6 +222,7 @@ export default function ReservedPage() {
 
 function SlotAvailability({ reservations }: { reservations: BookingReservation[] }) {
   const [day, setDay] = useState<Date>(new Date());
+  const { toast } = useToast();
   const [open, setOpen] = useState(false);
   const dateStr = format(day, "yyyy-MM-dd");
   const times = useMemo(() => departureTimeOptionsFor(day), [day]);
@@ -288,9 +300,13 @@ function ReservationTable({
   emptyText,
   muted = false,
   onConfirm,
+  onCancel,
+  onRescheduled,
   admin = false,
 }: {
   admin?: boolean;
+  onCancel?: (id: string) => void;
+  onRescheduled?: () => void;
   onConfirm?: (id: string) => void;
   title: string;
   rows: BookingReservation[];
@@ -363,6 +379,16 @@ function ReservationTable({
                           Send Reminder
                         </a>
                       </Button>
+                    )}
+                    {r.status !== "cancelled" && (
+                      <div className="flex gap-1 mt-1">
+                        {onRescheduled && <RescheduleDialog booking={r} onDone={onRescheduled} />}
+                        {onCancel && (
+                          <Button size="sm" variant="outline" className="h-7 text-destructive" onClick={() => onCancel(r.booking_id)}>
+                            Cancel
+                          </Button>
+                        )}
+                      </div>
                     )}
                   </td>}
                 </tr>
@@ -586,6 +612,92 @@ function AddBookingDialog({
             {saving ? "Saving..." : "Save Booking"}
           </Button>
         </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function RescheduleDialog({ booking, onDone }: { booking: BookingReservation; onDone: () => void }) {
+  const { toast } = useToast();
+  const [open, setOpen] = useState(false);
+  const [date, setDate] = useState<Date | undefined>(() => new Date(`${booking.booking_date}T00:00:00`));
+  const [time, setTime] = useState(booking.start_time.slice(0, 5));
+  const [packageName, setPackageName] = useState(booking.package_name);
+  const [saving, setSaving] = useState(false);
+  const [done, setDone] = useState<BookingReservation | null>(null);
+  const timeOptions = useMemo(() => departureTimeOptionsFor(date, packageName), [date, packageName]);
+  const valid = date && time && timeOptions.includes(time) && packageName;
+
+  const save = async () => {
+    if (!date || !valid) return;
+    setSaving(true);
+    try {
+      const booking_date = format(date, "yyyy-MM-dd");
+      await rescheduleBooking(booking.booking_id, { booking_date, start_time: time, package_name: packageName });
+      setDone({ ...booking, booking_date, start_time: time, package_name: packageName });
+      toast({ title: "Booking rescheduled" });
+      onDone();
+    } catch (e) {
+      toast({ title: "Could not reschedule", description: e instanceof Error ? e.message : "", variant: "destructive" });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={(o) => { setOpen(o); if (!o) setDone(null); }}>
+      <DialogTrigger asChild>
+        <Button size="sm" variant="outline" className="h-7">Reschedule</Button>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-[425px] max-h-[90vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle className="text-xl font-display">Reschedule — {booking.guest_name}</DialogTitle>
+        </DialogHeader>
+        {done ? (
+          <div className="space-y-4 py-2">
+            <p className="text-sm">Moved to {done.booking_date} at {formatTimeLabel(done.start_time)}.</p>
+            {done.guest_phone && (
+              <Button asChild className="w-full">
+                <a href={buildRescheduleWhatsAppUrl(done, shortBookingId(done.booking_id, done.guest_name))} target="_blank" rel="noopener noreferrer">
+                  Send new date on WhatsApp
+                </a>
+              </Button>
+            )}
+          </div>
+        ) : (
+          <div className="grid gap-4 py-2">
+            <p className="text-xs text-muted-foreground">Current: {booking.booking_date} at {formatTimeLabel(booking.start_time)}</p>
+            <div className="space-y-2">
+              <Label>New Date</Label>
+              <Calendar mode="single" selected={date} onSelect={setDate} disabled={{ before: new Date(new Date().setHours(0, 0, 0, 0)) }} className="pointer-events-auto rounded-md border" />
+            </div>
+            <div className="space-y-2">
+              <Label>Package</Label>
+              <Select value={packageName} onValueChange={setPackageName}>
+                <SelectTrigger><SelectValue placeholder="Select package" /></SelectTrigger>
+                <SelectContent>
+                  {packages.map((pkg) => (
+                    <SelectItem key={pkg.id} value={pkg.name}>{pkg.name} — {pkg.duration}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label>Departure Time</Label>
+              <Select value={time} onValueChange={setTime}>
+                <SelectTrigger><SelectValue placeholder="Select departure time" /></SelectTrigger>
+                <SelectContent>
+                  {timeOptions.map((t) => (
+                    <SelectItem key={t} value={t}>{formatTimeLabel(t)}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <Button onClick={save} disabled={!valid || saving} className="w-full bg-gold hover:bg-gold-light text-jet-black font-semibold">
+              {saving ? "Saving..." : "Save New Date"}
+            </Button>
+          </div>
+        )}
       </DialogContent>
     </Dialog>
   );

@@ -269,3 +269,32 @@ export async function setBookingStatus(bookingId: string, status: "confirmed" | 
     .select("id");
   if (error || !data?.length) throw new Error("Only admins can change booking status.");
 }
+
+export interface RescheduleInput {
+  booking_date: string;
+  start_time: string;
+  package_name: string;
+}
+
+// Moves a booking to a new date/time; the database re-checks capacity and reassigns the boat.
+export async function rescheduleBooking(bookingId: string, input: RescheduleInput) {
+  const { data, error } = await supabase
+    .from("bookings")
+    .update({
+      booking_date: input.booking_date,
+      start_time: `${input.start_time.slice(0, 5)}:00`,
+      package_name: input.package_name,
+      duration_minutes: durationForPackage(input.package_name),
+    })
+    .eq("id", bookingId)
+    .select("id");
+  if (error) throw new Error(error.code === "P0001" ? error.message : "Booking could not be rescheduled.");
+  if (!data?.length) throw new Error("Only admins can reschedule bookings.");
+}
+
+export function buildRescheduleWhatsAppUrl(r: BookingReservation, bookingId: string): string {
+  const phone = (r.guest_phone ?? "").replace(/\D/g, "");
+  const to = phone.length === 10 ? `91${phone}` : phone;
+  const text = `Hello ${r.guest_name}, your Go Village Alleppey booking (${bookingId}) has been rescheduled.\nPackage: ${r.package_name}\nNew date: ${r.booking_date}\nNew time: ${formatTimeLabel(r.start_time)}\nThank you!`;
+  return `https://wa.me/${to}?text=${encodeURIComponent(text)}`;
+}
