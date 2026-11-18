@@ -47,6 +47,7 @@ export const BUSINESS_INFO = {
     happyGuests: 2876,
     yearsExperience: 7,
     googleRating: 5,
+    googleReviewCount: 126,
     uniqueRoutes: 10,
   },
 } as const;

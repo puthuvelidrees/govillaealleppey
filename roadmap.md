@@ -1,5 +1,11 @@
 # Roadmap
 
+- [x] Tighten homepage first screen, enlarge subpage headings and unify navigation (desktop, tablet and phone verified).
+- [x] Unify visible review counts and polish the reviews banner and background.
+- [ ] Remove Elfsight attribution (blocked on an Elfsight plan allowing branding removal).
+- [x] Keep scrolling cards fully visible and reserve space for floating controls.
+- [x] Improve booking contrast, labels and Escape dismissal (date, package and guest controls verified at three widths).
+
 - [x] Verify reported landing-page headings and correct homepage and uncovered-route metadata (24 public pages checked at desktop and phone widths; all four landing headings already present).
 - [ ] Provide static page-specific social previews (blocked on approval for a server-rendered template upgrade).
 

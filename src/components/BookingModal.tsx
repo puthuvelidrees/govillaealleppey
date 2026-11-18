@@ -518,7 +518,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent className="sm:max-w-[425px] max-h-[90vh] overflow-y-auto">
+      <DialogContent className="booking-surface sm:max-w-[425px] max-h-[90vh] overflow-y-auto" onEscapeKeyDown={() => { setCalendarOpen(false); setOpen(false); }} aria-describedby={undefined}>
         <DialogHeader>
           <DialogTitle className="text-xl font-display">
             {confirmation ? "Payment Submitted" : step === "payment" ? "Pay Advance" : "Book Your Journey"}
@@ -744,9 +744,10 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
               <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
                 <PopoverTrigger asChild>
                   <Button
+                    id="date"
                     variant="outline"
                     className={cn(
-                      "w-full justify-start text-left font-normal",
+                      "w-full justify-start text-left font-normal bg-background text-foreground",
                       !date && "text-muted-foreground"
                     )}
                   >
@@ -754,7 +755,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
                     {date ? format(date, "PPP") : <span>Pick a date</span>}
                   </Button>
                 </PopoverTrigger>
-                <PopoverContent className="w-auto p-0" align="start">
+                <PopoverContent className="booking-surface w-auto p-0" align="start">
                   <Calendar
                     mode="single"
                     selected={date}
@@ -779,6 +780,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
               </Label>
               <Select value={departureTime} onValueChange={handleDepartureTimeChange}>
                 <SelectTrigger
+                  id="departureTime"
                   className={cn(
                     "transition-all duration-300",
                     timeAutoSelected && "animate-pulse-highlight ring-2 ring-gold"
@@ -786,7 +788,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
                 >
                   <SelectValue placeholder="Select departure time" />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="booking-surface">
                   {timeOptions.map((time) => (
                     <SelectItem key={time} value={time} className="py-2">
                       {formatTimeLabel(time)}
@@ -815,6 +817,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
               </Label>
               <Select value={selectedPackage} onValueChange={handlePackageChange}>
                 <SelectTrigger
+                  id="package"
                   className={cn(
                     "h-auto min-h-10 py-2 text-left [&>span]:line-clamp-none [&>span]:whitespace-normal",
                     "transition-all duration-300",
@@ -823,13 +826,13 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
                 >
                   <SelectValue placeholder="Select package" />
                 </SelectTrigger>
-                <SelectContent className="max-w-[calc(100vw-2rem)]">
+                <SelectContent className="booking-surface max-w-[calc(100vw-2rem)]">
                   {packages.map((pkg) => (
-                    <SelectItem key={pkg.id} value={pkg.name} className="py-2">
+                    <SelectItem key={pkg.id} value={pkg.name} className="py-2 focus:bg-secondary focus:text-foreground">
                       <div className="flex flex-col gap-0.5 whitespace-normal text-left leading-snug min-w-0">
                         <span className="flex flex-wrap items-baseline justify-between gap-x-2 font-medium">
                           <span className="min-w-0 break-words">{pkg.name}</span>
-                          <span className="shrink-0 text-gold">
+                          <span className="shrink-0 text-foreground font-semibold">
                             {pkg.price}
                             {foreignEquivalent(pkg.price) && (
                               <span className="ml-1 text-[11px] font-normal text-muted-foreground">({foreignEquivalent(pkg.price)})</span>
@@ -856,10 +859,10 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
                 Number of Guests
               </Label>
               <Select value={guests} onValueChange={setGuests}>
-                <SelectTrigger className="h-auto min-h-10 whitespace-normal text-left">
+                <SelectTrigger id="guests" className="h-auto min-h-10 whitespace-normal text-left">
                   <SelectValue placeholder="Select number of guests" />
                 </SelectTrigger>
-                <SelectContent className="max-w-[calc(100vw-2rem)]">{generateGuestOptions()}</SelectContent>
+                <SelectContent className="booking-surface max-w-[calc(100vw-2rem)]">{generateGuestOptions()}</SelectContent>
               </Select>
               {isLargeGroup && (
                 <p className="text-xs p-3 rounded-lg bg-gold/10 border border-gold/30 text-foreground leading-relaxed">

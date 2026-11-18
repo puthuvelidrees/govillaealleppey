@@ -40,7 +40,7 @@ export function HouseboatHook() {
   return (
     <section id="houseboat-or-shikara" className="py-24 bg-background scroll-mt-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto pl-4 pr-20 pb-12">
         <ScrollReveal>
           <div className="text-center max-w-3xl mx-auto mb-14">
             <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">Looking for a Houseboat in Alleppey?</p>

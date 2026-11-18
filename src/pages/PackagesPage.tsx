@@ -19,13 +19,12 @@ export default function PackagesPage() {
   return (
     <Layout>
       {/* Hero with Parallax */}
-      <ParallaxHero imageSrc={tourBackwaters} speed={0.3} overlayOpacity={0.4}>
+      <ParallaxHero imageSrc={tourBackwaters} speed={0.3} overlayOpacity={0.4} minHeight="py-12 sm:py-16">
         <ScrollReveal className="container mx-auto px-4 text-center relative">
-          <div className="grain-overlay" />
           <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4 drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
             Alleppey Shikara Boat Tour Packages
           </p>
-          <h1 className="heading-display text-white mb-6">
+          <h1 className="heading-display text-3xl sm:text-5xl font-bold text-primary-foreground mb-4">
             Best <span className="text-gradient-gold">Kuttanadu Backwater Cruises</span>
           </h1>
           <p className="body-refined text-white/80 text-lg max-w-2xl mx-auto">

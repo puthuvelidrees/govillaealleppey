@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronUp } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false);
@@ -23,18 +24,18 @@ export function ScrollToTop() {
   return (
     <AnimatePresence>
       {isVisible && (
-        <motion.button
+        <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.8 }}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.95 }}
-          onClick={scrollToTop}
-          className="fixed bottom-24 right-6 z-40 w-12 h-12 rounded-full bg-gold text-primary-foreground shadow-lg hover:shadow-xl transition-shadow duration-300 flex items-center justify-center"
-          aria-label="Scroll to top"
+          className="fixed bottom-40 right-4 z-40 mobile-overlay-hide"
         >
+          <Button size="icon" variant="outline" onClick={scrollToTop} className="w-10 h-10 rounded-full bg-background text-forest-green border-gold shadow-lg" aria-label="Scroll to top" title="Scroll to top">
           <ChevronUp className="w-6 h-6" />
-        </motion.button>
+          </Button>
+        </motion.div>
       )}
     </AnimatePresence>
   );

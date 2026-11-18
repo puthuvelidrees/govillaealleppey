@@ -1,4 +1,4 @@
-import { motion, useInView, Variants } from "framer-motion";
+import { motion, useInView, useReducedMotion, Variants } from "framer-motion";
 import { useRef, ReactNode } from "react";
 
 type AnimationType = "fadeUp" | "fadeIn" | "slideLeft" | "slideRight" | "scale" | "stagger";
@@ -15,27 +15,27 @@ interface ScrollRevealProps {
 
 const animations: Record<AnimationType, Variants> = {
   fadeUp: {
-    hidden: { opacity: 0, y: 40 },
+    hidden: { opacity: 1, y: 40 },
     visible: { opacity: 1, y: 0 },
   },
   fadeIn: {
-    hidden: { opacity: 0 },
+    hidden: { opacity: 1 },
     visible: { opacity: 1 },
   },
   slideLeft: {
-    hidden: { opacity: 0, x: -60 },
+    hidden: { opacity: 1, x: -60 },
     visible: { opacity: 1, x: 0 },
   },
   slideRight: {
-    hidden: { opacity: 0, x: 60 },
+    hidden: { opacity: 1, x: 60 },
     visible: { opacity: 1, x: 0 },
   },
   scale: {
-    hidden: { opacity: 0, scale: 0.9 },
+    hidden: { opacity: 1, scale: 0.9 },
     visible: { opacity: 1, scale: 1 },
   },
   stagger: {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { opacity: 1, y: 30 },
     visible: { opacity: 1, y: 0 },
   },
 };
@@ -44,23 +44,24 @@ export function ScrollReveal({
   children,
   animation = "fadeUp",
   delay = 0,
-  duration = 0.6,
+  duration = 0.2,
   className,
   once = true,
   threshold = 0.2,
 }: ScrollRevealProps) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once, amount: threshold });
+  const reducedMotion = useReducedMotion();
 
   return (
     <motion.div
       ref={ref}
-      initial="hidden"
+      initial={reducedMotion ? "visible" : "hidden"}
       animate={isInView ? "visible" : "hidden"}
       variants={animations[animation]}
       transition={{
-        duration,
-        delay,
+        duration: reducedMotion ? 0 : Math.min(duration, 0.2),
+        delay: 0,
         ease: [0.25, 0.1, 0.25, 1],
       }}
       className={className}
@@ -117,12 +118,12 @@ export function StaggerItem({ children, className }: StaggerItemProps) {
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 30 },
+        hidden: { opacity: 1, y: 30 },
         visible: { 
           opacity: 1, 
           y: 0,
           transition: {
-            duration: 0.5,
+            duration: 0.2,
             ease: [0.25, 0.1, 0.25, 1],
           }
         },

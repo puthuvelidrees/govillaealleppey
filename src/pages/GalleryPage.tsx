@@ -135,12 +135,12 @@ export default function GalleryPage() {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="bg-white py-32 md:py-40 relative">
+      <section className="bg-background py-12 sm:py-16 relative">
         <ScrollReveal className="container mx-auto px-4 text-center relative z-10">
           <p className="font-medium tracking-widest uppercase text-sm mb-4" style={{ color: '#C5A059' }}>
             Our Gallery
           </p>
-          <h1 className="heading-display mb-6" style={{ color: '#1B4D3E' }}>
+          <h1 className="heading-display text-3xl sm:text-5xl font-bold text-forest-green mb-4">
             Alleppey Backwater Tour <span className="text-gradient-gold">Gallery</span>
           </h1>
           <p className="body-refined text-[#333333] text-lg max-w-2xl mx-auto">

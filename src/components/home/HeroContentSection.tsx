@@ -1,5 +1,5 @@
-import React, { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import React from "react";
+import { motion } from "framer-motion";
 import { Star, Users, Clock, Sailboat, ShieldCheck, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BookingModal } from "@/components/BookingModal";
@@ -8,7 +8,7 @@ import { BUSINESS_INFO } from "@/lib/businessInfo";
 import { useLang } from "@/lib/i18n";
 
 const containerVariants = {
-  hidden: { opacity: 0 },
+  hidden: { opacity: 1 },
   visible: {
     opacity: 1,
     transition: {
@@ -19,19 +19,19 @@ const containerVariants = {
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { opacity: 1, y: 0 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.6,
+      duration: 0.2,
       ease: "easeOut" as const,
     },
   },
 };
 
 const statsVariants = {
-  hidden: { opacity: 0, scale: 0.9 },
+  hidden: { opacity: 1, scale: 0.9 },
   visible: {
     opacity: 1,
     scale: 1,
@@ -43,19 +43,17 @@ const statsVariants = {
 };
 
 export function HeroContentSection() {
-  const ref = useRef(null);
   const { t } = useLang();
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section ref={ref} className="py-16 md:py-20 bg-secondary text-center overflow-hidden grain-overlay">
+    <section className="pt-5 pb-10 sm:pt-6 sm:pb-12 bg-secondary text-center overflow-hidden">
       <motion.div
         className="container mx-auto px-4"
         variants={containerVariants}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
+        initial="visible"
+        animate="visible"
       >
-        <motion.div variants={itemVariants} className="flex justify-center mb-5">
+        <motion.div variants={itemVariants} className="flex justify-center mb-2">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/15 border border-gold/40 text-gold text-[11px] font-semibold tracking-widest uppercase">
             <Sailboat size={14} />
             Alappuzha · Foldable-Roof Village Shikara
@@ -63,31 +61,16 @@ export function HeroContentSection() {
         </motion.div>
         <motion.p
           variants={itemVariants}
-          className="text-gold font-medium tracking-widest uppercase text-sm mb-4"
+          className="text-gold font-medium tracking-widest uppercase text-sm mb-2"
         >
           {t("hero.eyebrow")}
         </motion.p>
         <motion.h1
           variants={itemVariants}
-          className="text-3xl md:text-5xl lg:text-6xl font-display font-bold leading-tight mb-6 heading-display"
-          style={{ color: '#1B4D3E' }}
+          className="text-3xl sm:text-5xl lg:text-6xl font-display font-bold leading-tight mb-4 heading-display text-forest-green"
         >
-          {t("hero.h1a")}<span style={{ color: '#C5A059' }}>{t("hero.h1b")}</span>
+          {t("hero.h1a")}<span className="text-gold">{t("hero.h1b")}</span>
         </motion.h1>
-        <motion.p
-          variants={itemVariants}
-          className="text-lg md:text-xl mb-4 body-refined max-w-3xl mx-auto"
-          style={{ color: '#333333' }}
-        >
-          {t("hero.p1")}
-        </motion.p>
-        <motion.p
-          variants={itemVariants}
-          className="text-sm md:text-base mb-8 font-medium max-w-2xl mx-auto"
-          style={{ color: '#1B4D3E' }}
-        >
-          {t("hero.p2")}
-        </motion.p>
         <motion.div
           variants={itemVariants}
           className="flex flex-col sm:flex-row gap-4 justify-center mb-6"
@@ -105,21 +88,34 @@ export function HeroContentSection() {
           <Button
             asChild
             size="lg"
-            className="bg-jet-black hover:bg-charcoal text-white font-semibold text-lg px-8 btn-dark-glow"
+            variant="outline" className="border-forest-green text-forest-green font-semibold text-lg px-8"
           >
             <Link to="/packages">{t("hero.view")}</Link>
           </Button>
         </motion.div>
         <motion.p
           variants={itemVariants}
-          className="flex items-center justify-center gap-2 text-sm font-medium text-foreground/80 mb-10 px-4"
+          className="text-base sm:text-lg mb-3 body-refined max-w-3xl mx-auto"
+
+        >
+          {t("hero.p1")}
+        </motion.p>
+        <motion.p
+          variants={itemVariants}
+          className="text-sm md:text-base mb-4 font-medium max-w-2xl mx-auto"
+        >
+          {t("hero.p2")}
+        </motion.p>
+        <motion.p
+          variants={itemVariants}
+          className="flex items-center justify-center gap-2 text-sm font-medium text-foreground/80 mb-6 px-4"
         >
           <Zap size={16} className="text-gold shrink-0" />
           <BookingModal
             trigger={
-              <button type="button" className="text-left underline-offset-2 hover:underline hover:text-gold">
+              <Button variant="link" className="h-auto whitespace-normal text-left text-sm text-foreground">
                 {t("hero.slots")}
-              </button>
+              </Button>
             }
           />
         </motion.p>
@@ -127,7 +123,7 @@ export function HeroContentSection() {
         {/* Stats with animated counters */}
         <motion.div
           variants={itemVariants}
-          className="flex flex-wrap justify-center gap-8 pt-8 border-t border-border"
+          className="flex flex-wrap justify-center gap-4 pt-5 border-t border-border"
         >
           <motion.div
             variants={statsVariants}

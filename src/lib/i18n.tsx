@@ -1,5 +1,7 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 
+import { BUSINESS_INFO } from "@/lib/businessInfo";
+
 export type Lang = "en" | "hi";
 
 const dict = {
@@ -17,7 +19,7 @@ const dict = {
     "hero.p2": "Don't leave Alleppey having only seen the crowded main lake — the real Kuttanadu is waiting behind the bridges.",
     "hero.book": "Book Your Journey", "hero.view": "View Packages",
     "hero.slots": "Sunrise (6:00 AM) & Golden Sunset (4:30 PM) slots fill up fast — click here to check today's live slot availability →",
-    "hero.reviews": "60+ Google Reviews", "hero.guests": "Happy Guests", "hero.years": "Years",
+    "hero.reviews": `${BUSINESS_INFO.stats.googleReviewCount}+ Google Reviews`, "hero.guests": "Happy Guests", "hero.years": "Years",
     "hero.exp": "Experience", "hero.private": "100% Private", "hero.perBoat": "Charged Per Boat, Never Per Person",
     "sticky.starting": "Starting", "sticky.book": "WhatsApp Instant Book",
   },
@@ -35,7 +37,7 @@ const dict = {
     "hero.p2": "अलेप्पी से सिर्फ़ भीड़ भरी मुख्य झील देखकर मत लौटिए — असली कुट्टनाड पुलों के उस पार आपका इंतज़ार कर रहा है।",
     "hero.book": "अपनी यात्रा बुक करें", "hero.view": "पैकेज देखें",
     "hero.slots": "सूर्योदय (सुबह 6:00) और सूर्यास्त (शाम 4:30) के स्लॉट जल्दी भर जाते हैं — आज की लाइव उपलब्धता देखने के लिए यहाँ क्लिक करें →",
-    "hero.reviews": "60+ गूगल समीक्षाएँ", "hero.guests": "खुश मेहमान", "hero.years": "साल",
+    "hero.reviews": `${BUSINESS_INFO.stats.googleReviewCount}+ गूगल समीक्षाएँ`, "hero.guests": "खुश मेहमान", "hero.years": "साल",
     "hero.exp": "अनुभव", "hero.private": "100% प्राइवेट", "hero.perBoat": "कीमत प्रति नाव, प्रति व्यक्ति नहीं",
     "sticky.starting": "शुरुआत", "sticky.book": "WhatsApp पर बुक करें",
   },

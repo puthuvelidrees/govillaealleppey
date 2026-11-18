@@ -84,7 +84,7 @@ export default function AboutPage() {
                       {BUSINESS_INFO.stats.googleRating.toFixed(1)} ★
                     </span>
                   </div>
-                  <p className="text-sm font-medium">Google Rating</p>
+                  <p className="text-sm font-medium">{BUSINESS_INFO.stats.googleReviewCount}+ Google Reviews</p>
                 </div>
               </FloatingElement>
             </div>

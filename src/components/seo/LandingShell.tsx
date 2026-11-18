@@ -67,7 +67,7 @@ export function LandingShell({
               </div>
               <div className="flex flex-wrap items-center gap-5 text-sm text-muted-foreground">
                 <span className="flex items-center gap-1.5">
-                  <Star className="w-4 h-4 text-gold fill-gold" /> 5.0 on Google (60+ reviews)
+                  <Star className="w-4 h-4 text-gold fill-gold" /> 5.0 on Google ({BUSINESS_INFO.stats.googleReviewCount}+ reviews)
                 </span>
                 <span className="flex items-center gap-1.5">
                   <Phone className="w-4 h-4 text-gold" /> {BUSINESS_INFO.phoneFormatted}
