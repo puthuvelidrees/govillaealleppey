@@ -187,7 +187,7 @@
   .google-reviews-shell .es-background-base {
     background: hsl(var(--secondary)) !important;
   }
-  .google-reviews-shell [class*="RateButton"] {
+  .google-reviews-shell .es-header-write-review-button {
     background: hsl(var(--forest-green)) !important;
     color: hsl(var(--primary-foreground)) !important;
   }

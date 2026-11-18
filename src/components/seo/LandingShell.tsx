@@ -5,6 +5,7 @@ import { RouteHead } from "@/components/layout/RouteHead";
 import { Link } from "react-router-dom";
 import { ArrowRight, MapPin, Phone, Star } from "lucide-react";
 import { BUSINESS_INFO } from "@/lib/businessInfo";
+import { Layout } from "@/components/layout/Layout";
 
 interface LandingShellProps {
   /** Page-specific <title> and meta description */
@@ -35,7 +36,7 @@ export function LandingShell({
   preSelectedPackage,
 }: LandingShellProps) {
   return (
-    <>
+    <Layout>
       <RouteHead title={metaTitle} description={metaDescription} />
 
       {/* Hero */}
@@ -115,6 +116,6 @@ export function LandingShell({
           />
         </div>
       </section>
-    </>
+    </Layout>
   );
 }
