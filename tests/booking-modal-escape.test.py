@@ -14,7 +14,7 @@ async def main():
             page = await browser.new_page(viewport={"width": width, "height": height})
             await page.goto("http://localhost:8080")
             for nested_control in ["#package", "#date", "#guests", None]:
-                await page.get_by_role("button", name="Book Your Ride").first.click()
+                await page.get_by_role("button", name="Book Your Ride").locator("visible=true").first.click()
                 if nested_control:
                     await page.locator(nested_control).click()
                 await page.keyboard.press("Escape")
