@@ -131,7 +131,7 @@ Message: ${formData.message}`;
                   <div>
                     <h3 className="heading-premium text-base mb-1">Operating Hours</h3>
                     <p className="body-refined text-muted-foreground">
-                      Daily: 6:00 AM - 6:00 PM<br />
+                      Daily: 6:00 AM - 6:30 PM<br />
                       Booking: 24/7 Available
                     </p>
                   </div>
