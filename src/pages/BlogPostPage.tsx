@@ -6,6 +6,7 @@ import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { ImageWithSkeleton } from "@/components/ui/image-skeleton";
 import { Calendar, Clock, ArrowLeft, ArrowRight, Tag } from "lucide-react";
 import { BUSINESS_INFO } from "@/lib/businessInfo";
+import { breadcrumb, setJsonLd } from "@/lib/schema";
 import { BookingModal } from "@/components/BookingModal";
 import { Button } from "@/components/ui/button";
 import { MessageCircle, Sailboat } from "lucide-react";
@@ -71,8 +72,7 @@ export default function BlogPostPage() {
 
     // JSON-LD Article schema
     const jsonLd = {
-      "@context": "https://schema.org",
-      "@type": "Article",
+      "@type": "BlogPosting",
       headline: post.title,
       description: post.metaDescription,
       image: `https://govillagealleppey.com${post.image}`,
@@ -96,18 +96,21 @@ export default function BlogPostPage() {
       },
     };
 
-    let scriptEl = document.querySelector("script[data-blog-jsonld]");
-    if (!scriptEl) {
-      scriptEl = document.createElement("script");
-      scriptEl.setAttribute("type", "application/ld+json");
-      scriptEl.setAttribute("data-blog-jsonld", "true");
-      document.head.appendChild(scriptEl);
-    }
-    scriptEl.textContent = JSON.stringify(jsonLd);
+    const removeJsonLd = setJsonLd("blog", {
+      "@context": "https://schema.org",
+      "@graph": [
+        jsonLd,
+        breadcrumb([
+          { name: "Home", path: "/" },
+          { name: "Blog", path: "/blog" },
+          { name: post.title, path: `/blog/${post.slug}` },
+        ]),
+      ],
+    });
 
     return () => {
       document.title = "Alleppey Shikara Boating & Foldable-Roof Canal Tour | From ₹1,000/Hr – GoVillage Alleppey (Alappuzha)";
-      scriptEl?.remove();
+      removeJsonLd();
     };
   }, [post]);
 

@@ -30,3 +30,16 @@ export function waUrl(lines: string[] | string, number = WHATSAPP_NUMBER): strin
   const message = (Array.isArray(lines) ? lines.join("\n") : lines).normalize("NFC");
   return `https://api.whatsapp.com/send?phone=${number}&text=${encodeURIComponent(message)}`;
 }
+
+/** Prefilled enquiry for a specific package; date and guests are optional. */
+export function packageEnquiryUrl(packageName?: string, date?: string, guests?: number | string): string {
+  const lines = [
+    packageName
+      ? `Hello GoVillage Alleppey, I am interested in the ${packageName} Shikara ride.`
+      : "Hello GoVillage Alleppey, I am interested in a private Shikara ride.",
+  ];
+  if (date) lines.push(`Preferred date: ${date}`);
+  if (guests) lines.push(`Number of guests: ${guests}`);
+  lines.push("Please share availability and booking details.");
+  return waUrl(lines);
+}

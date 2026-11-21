@@ -1,4 +1,5 @@
 import { E, waUrl, BOARDING_POINT } from "@/lib/whatsapp";
+import { trackEvent } from "@/lib/analytics";
 import { useState, useEffect, useMemo } from "react";
 import { format } from "date-fns";
 import confetti from "canvas-confetti";
@@ -330,6 +331,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
         status: "pending_international_or_dock",
         notes: `Pay at dock (Cash INR / International Transfer) | Guests: ${guestsLabel}${foodStop && foodStop !== FOOD_STOP_OPTIONS[0] ? ` | Food: ${foodStop}` : ""}`,
       });
+      trackEvent("booking_submit", { package_name: selectedPackage, payment: "dock" });
       const totalINR = priceInfo?.total ?? 0;
       const fx = foreignEquivalent(totalINR);
       const msg = [
@@ -421,6 +423,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
         notes: `UTR: ${utr.trim()} | Advance: ₹${advanceAmount}${foodStop && foodStop !== FOOD_STOP_OPTIONS[0] ? ` | Food: ${foodStop}` : ""}`,
       });
 
+      trackEvent("booking_submit", { package_name: selectedPackage, payment: "upi" });
       const dateLabel = format(date, "MMMM d, yyyy");
       const timeLabel = `${formatTimeLabel(departureTime)} - ${getEndTime()}`;
 

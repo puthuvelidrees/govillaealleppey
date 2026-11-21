@@ -1,4 +1,6 @@
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
+import { useLocation } from "react-router-dom";
+import { breadcrumb, setJsonLd } from "@/lib/schema";
 import { Button } from "@/components/ui/button";
 import { BookingModal } from "@/components/BookingModal";
 import { RouteHead } from "@/components/layout/RouteHead";
@@ -35,6 +37,19 @@ export function LandingShell({
   children,
   preSelectedPackage,
 }: LandingShellProps) {
+  const { pathname } = useLocation();
+  const crumbName = eyebrow;
+  useEffect(
+    () =>
+      setJsonLd("landing-breadcrumb", {
+        "@context": "https://schema.org",
+        ...breadcrumb([
+          { name: "Home", path: "/" },
+          { name: crumbName, path: pathname },
+        ]),
+      }),
+    [pathname, crumbName],
+  );
   return (
     <Layout>
       <RouteHead title={metaTitle} description={metaDescription} />

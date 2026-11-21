@@ -6,6 +6,7 @@ import { BookingModal } from "@/components/BookingModal";
 import { Link } from "react-router-dom";
 import { BUSINESS_INFO } from "@/lib/businessInfo";
 import { useLang } from "@/lib/i18n";
+import { packageEnquiryUrl } from "@/lib/whatsapp";
 
 const containerVariants = {
   hidden: { opacity: 1 },
@@ -75,16 +76,13 @@ export function HeroContentSection() {
           variants={itemVariants}
           className="flex flex-col sm:flex-row gap-4 justify-center mb-6"
         >
-          <BookingModal
-            trigger={
-              <Button
-                size="lg"
-                className="bg-gold hover:bg-gold-light text-jet-black font-semibold text-lg px-8 btn-gold-glow"
-              >
-                {t("hero.book")}
-              </Button>
-            }
-          />
+          <Button
+            asChild
+            size="lg"
+            className="bg-gold hover:bg-gold-light text-jet-black font-semibold text-lg px-8 btn-gold-glow"
+          >
+            <a href={packageEnquiryUrl()} target="_blank" rel="noopener noreferrer">{t("hero.book")}</a>
+          </Button>
           <Button
             asChild
             size="lg"

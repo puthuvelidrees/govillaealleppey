@@ -1,3 +1,4 @@
+import { packageEnquiryUrl } from "@/lib/whatsapp";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -89,6 +90,7 @@ Message: ${formData.message}`;
                       Near Raja Tea Shop, Pallathuruthy,<br />
                       Alappuzha, Kerala 688009
                     </p>
+                    <p className="mt-2 text-sm font-medium text-forest-green">Free car parking available near the boarding point.</p>
                   </div>
                 </div>
 
@@ -143,7 +145,7 @@ Message: ${formData.message}`;
                 className="bg-[#25D366] hover:bg-[#20BD5A] text-white w-full sm:w-auto"
               >
                 <a
-                  href="https://api.whatsapp.com/send?phone=919995519860&text=Hello! I'm interested in booking a Shikara boat tour."
+                  href={packageEnquiryUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center gap-2"

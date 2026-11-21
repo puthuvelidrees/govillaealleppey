@@ -12,7 +12,7 @@ import { ImageWithSkeleton } from "@/components/ui/image-skeleton";
 import { ParallaxHero } from "@/components/ui/parallax";
 
 // Import actual tour images
-import tourBackwaters from "@/assets/tour-backwaters.jpg";
+const tourBackwaters = "/images/tour-backwaters.webp";
 
 
 export default function PackagesPage() {

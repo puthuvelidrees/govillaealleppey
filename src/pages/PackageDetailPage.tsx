@@ -10,6 +10,7 @@ import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { ImageWithSkeleton } from "@/components/ui/image-skeleton";
 import { ParallaxHero } from "@/components/ui/parallax";
 import { BUSINESS_INFO } from "@/lib/businessInfo";
+import { breadcrumb, setJsonLd, SITE, BUSINESS_ID } from "@/lib/schema";
 
 export default function PackageDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -37,37 +38,40 @@ export default function PackageDetailPage() {
     setMeta("og:type", "product", "property");
     setMeta("og:url", `https://govillagealleppey.com/packages/${pkg.slug}`, "property");
 
-    // JSON-LD for product/service
-    const jsonLd = {
+    // JSON-LD: Service + Offer (price from the central package catalog) and breadcrumbs
+    const url = `${SITE}/packages/${pkg.slug}`;
+    const removeJsonLd = setJsonLd("package", {
       "@context": "https://schema.org",
-      "@type": "Product",
-      name: pkg.name,
-      description: pkg.metaDescription,
-      image: `https://govillagealleppey.com${pkg.image}`,
-      brand: {
-        "@type": "Brand",
-        name: BUSINESS_INFO.name,
-      },
-      offers: {
-        "@type": "Offer",
-        price: pkg.price.replace(/[₹,]/g, ""),
-        priceCurrency: "INR",
-        availability: "https://schema.org/InStock",
-      },
-    };
-
-    let scriptEl = document.querySelector('script[data-package-jsonld]');
-    if (!scriptEl) {
-      scriptEl = document.createElement("script");
-      scriptEl.setAttribute("type", "application/ld+json");
-      scriptEl.setAttribute("data-package-jsonld", "true");
-      document.head.appendChild(scriptEl);
-    }
-    scriptEl.textContent = JSON.stringify(jsonLd);
+      "@graph": [
+        {
+          "@type": "Service",
+          "@id": `${url}#service`,
+          name: pkg.name,
+          serviceType: "Private Shikara boat tour",
+          description: pkg.metaDescription,
+          image: pkg.image.startsWith("http") ? pkg.image : `${SITE}${pkg.image}`,
+          url,
+          areaServed: "Alappuzha, Kerala, India",
+          provider: { "@id": BUSINESS_ID },
+          offers: {
+            "@type": "Offer",
+            price: pkg.price.replace(/[₹,]/g, ""),
+            priceCurrency: "INR",
+            url,
+            description: `Price per private boat, ${pkg.duration}, up to ${pkg.maxGuests} guests`,
+          },
+        },
+        breadcrumb([
+          { name: "Home", path: "/" },
+          { name: "Packages", path: "/packages" },
+          { name: pkg.name, path: `/packages/${pkg.slug}` },
+        ]),
+      ],
+    });
 
     return () => {
       document.title = "GoVillage Alleppey - Best Shikara Boat Tours";
-      scriptEl?.remove();
+      removeJsonLd();
     };
   }, [pkg]);
 

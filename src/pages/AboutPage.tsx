@@ -6,9 +6,9 @@ import { Link } from "react-router-dom";
 import { ParallaxHero, ParallaxImage, FloatingElement } from "@/components/ui/parallax";
 import { BUSINESS_INFO } from "@/lib/businessInfo";
 // Use public images for reliable loading
-const tourShikara = "/images/tour-shikara.jpg";
-const tourBackwaters = "/images/tour-backwaters.jpg";
-const tourEaglePoint = "/images/tour-eagle-point.jpg";
+const tourShikara = "/images/tour-shikara.webp";
+const tourBackwaters = "/images/tour-backwaters.webp";
+const tourEaglePoint = "/images/tour-eagle-point.webp";
 
 const values = [
   {

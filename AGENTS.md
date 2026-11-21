@@ -8,3 +8,6 @@
 - Keep every Lovable AI prompt, provider call, and private key inside Lovable Cloud Edge Functions; the browser submits only validated feature inputs so provider credentials remain private.
 - Let recommendation functions return only an existing package slug and a short explanation; render names, duration, and prices from the app catalog so AI output cannot invent booking terms.
 - Treat a travel date as recommendation context, not proof of boat availability; availability is confirmed through the existing booking contact flow.- Each page sets its own canonical URL from the current route (RouteCanonical in Layout); a fixed homepage canonical made Google treat subpages as duplicates.
+- Route-level JSON-LD goes through `setJsonLd` in src/lib/schema.ts (one keyed script per page type) so navigation never leaves stale or duplicate schema.
+- Conversion events use one delegated click listener (src/lib/analytics.ts) on WhatsApp/phone/package links; never send names, phones or message text to analytics.
+- Generic WhatsApp enquiries use `packageEnquiryUrl` in src/lib/whatsapp.ts so every link is encoded and worded consistently.
