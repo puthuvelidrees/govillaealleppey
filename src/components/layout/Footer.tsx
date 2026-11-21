@@ -204,6 +204,11 @@ export function Footer() {
           <p className="text-sm" style={{ color: '#CCCCCC' }}>
             © {new Date().getFullYear()} GoVillage Alleppey Shikara Boat. All rights reserved.
           </p>
+          <nav aria-label="Policies" className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
+            <Link to="/privacy-policy" className="text-gold-light/70 hover:text-gold transition-colors">Privacy Policy</Link>
+            <Link to="/terms" className="text-gold-light/70 hover:text-gold transition-colors">Terms & Conditions</Link>
+            <Link to="/cancellation-policy" className="text-gold-light/70 hover:text-gold transition-colors">Cancellation & Refund</Link>
+          </nav>
         </div>
       </div>
     </footer>

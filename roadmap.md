@@ -22,6 +22,6 @@
 - [x] Phase 1 of automatic booking system: bookings saved with booking ID, live capacity check, auto boat assignment, /reserved reservations page (verified end-to-end)
 - [x] Phase 2: advance payment (₹500/hour) via UPI QR + UTR entry with admin confirmation (implemented; admin confirm flow tested)
 - [x] SEO: new title/meta description, four keyword landing pages (sunrise, sunset, canal village, shikara-vs-houseboat), LocalBusiness schema with 60+ reviews, sitemap + footer links
-- [ ] Policy pages (Privacy, Terms, Cancellation/Refund) — waiting on owner cancellation/refund rule
+- [x] Policy pages (Privacy, Terms, Cancellation/Refund)
 - [x] Phases 3–12 optimization: images, schema, hero, WhatsApp links, GA events, parking info
 - [x] Re-audit: crawler HTML per route, hours 6:00–6:30 PM, footer headings, tel links, booking chunk split

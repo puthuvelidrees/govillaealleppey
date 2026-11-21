@@ -19,6 +19,18 @@ export const routeMetadata: Record<string, { title: string; description: string 
     title: "Contact & Pallathuruthy Boarding Point | GoVillage Alleppey",
     description: "Contact GoVillage for private Shikara tours in Alleppey. Find our phone, WhatsApp and boarding location near Raja Tea Shop, Pallathuruthy.",
   },
+  "/privacy-policy": {
+    title: "Privacy Policy | GoVillage Alleppey",
+    description: "How GoVillage Alleppey uses your booking details, analytics and the Google Reviews widget, and how to ask us to update or delete your data.",
+  },
+  "/terms": {
+    title: "Terms & Conditions | GoVillage Alleppey Shikara Tours",
+    description: "Booking, safety, route and payment terms for private GoVillage Shikara boat rides in Alleppey, priced per boat for up to 7 guests.",
+  },
+  "/cancellation-policy": {
+    title: "Cancellation & Refund Policy | GoVillage Alleppey",
+    description: "Cancellation, date change and advance refund rules for GoVillage Alleppey Shikara bookings, including weather cancellations.",
+  },
   "/reserved": {
     title: "Shikara Slot Availability | GoVillage Alleppey",
     description: "Check upcoming Shikara slot availability in Alleppey before arranging your private GoVillage boat ride. Guest details remain private.",

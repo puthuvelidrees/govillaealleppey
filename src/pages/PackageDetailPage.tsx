@@ -205,7 +205,7 @@ export default function PackageDetailPage() {
                   />
 
                   <p className="text-center text-xs text-muted-foreground mt-4">
-                    Free cancellation • Instant confirmation
+                    Confirmed after advance verification
                   </p>
                 </Card>
 

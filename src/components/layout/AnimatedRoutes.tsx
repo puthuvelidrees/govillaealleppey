@@ -8,6 +8,9 @@ const PackagesPage = lazy(() => import("@/pages/PackagesPage"));
 const PackageDetailPage = lazy(() => import("@/pages/PackageDetailPage"));
 const AboutPage = lazy(() => import("@/pages/AboutPage"));
 const ContactPage = lazy(() => import("@/pages/ContactPage"));
+const PolicyPrivacy = lazy(() => import("@/pages/policies/PolicyPages").then((m) => ({ default: m.PrivacyPage })));
+const PolicyTerms = lazy(() => import("@/pages/policies/PolicyPages").then((m) => ({ default: m.TermsPage })));
+const PolicyCancellation = lazy(() => import("@/pages/policies/PolicyPages").then((m) => ({ default: m.CancellationPage })));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 const BlogPage = lazy(() => import("@/pages/BlogPage"));
 const BlogPostPage = lazy(() => import("@/pages/BlogPostPage"));
@@ -57,6 +60,9 @@ export function AnimatedRoutes() {
               </PageTransition>
             }
           />
+          <Route path="/privacy-policy" element={<PageTransition><PolicyPrivacy /></PageTransition>} />
+          <Route path="/terms" element={<PageTransition><PolicyTerms /></PageTransition>} />
+          <Route path="/cancellation-policy" element={<PageTransition><PolicyCancellation /></PageTransition>} />
           <Route
             path="/about"
             element={
