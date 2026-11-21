@@ -1,4 +1,5 @@
 ## Architecture
+- MCP exposes only an explicit allow-list of public catalog/contact fields without database access; keep browser tools in their owning screen and exclude booking/payment/admin actions to protect guest data.
 - Keep booking portal surfaces explicitly opaque and handle Escape at document capture while mounted; close nested menus and remove the dialog together to avoid orphaned overlays.
 - Use a static eager-loaded public WebP image for the contact header so readability never depends on parallax loading or opacity state.
 - Keep review trust counts in BUSINESS_INFO and preserve authentic Elfsight review content and provider attribution; replace only its presentation banner with site-owned copy.

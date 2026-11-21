@@ -10,12 +10,23 @@ import { packages } from "@/data/packages";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 import { ImageWithSkeleton } from "@/components/ui/image-skeleton";
 import { ParallaxHero } from "@/components/ui/parallax";
+import { useWebMCP } from "use-webmcp-tool";
+import { runWebMCPTool } from "@/lib/webmcp-telemetry";
 
 // Import actual tour images
 const tourBackwaters = "/images/tour-backwaters.webp";
 
 
 export default function PackagesPage() {
+  useWebMCP({
+    name: "list_visible_tours",
+    description: "Read the tour packages shown on the current Packages page, including prices, durations, guest limits and inclusions; does not check availability.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, untrustedContentHint: true },
+    execute: () => runWebMCPTool("list_visible_tours", () =>
+      packages.map((tour) => `${tour.slug}: ${tour.name}; ${tour.duration}; ${tour.price} per boat; ${tour.minGuests}–${tour.maxGuests} guests. Includes: ${tour.highlights.join(", ")}.`).join("\n")
+    ),
+  });
   return (
     <Layout>
       {/* Hero with Parallax */}
