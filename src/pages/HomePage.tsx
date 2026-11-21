@@ -1,5 +1,6 @@
 import { ladderSummary, MAX_PASSENGERS } from "@/data/packages";
 import { useEffect } from "react";
+import { LifeBuoy, ShieldCheck, Umbrella, Waves } from "lucide-react";
 import GoogleReviewsWidget from "@/components/home/GoogleReviewsWidget";
 import { useLocation } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
@@ -126,6 +127,11 @@ const faqData = [
     question: "How do international tourists book and pay?",
     answer: "Book online or on WhatsApp. Indian guests confirm with a small UPI advance (₹500 per hour). International guests without UPI can message us on WhatsApp and we will confirm the best way to pay before your ride.",
     icon: "Calendar"
+  },
+  {
+    question: "What is the best time for a Shikara ride in Alleppey?",
+    answer: "Early morning (6 AM sunrise ride) is calm, cool and best for birdwatching; late afternoon (4:00–6:00 or 4:30–6:30 PM) gives golden sunset light. We operate daily from 6:00 AM to 6:30 PM.",
+    icon: "Sun"
   },
   {
     question: "Is food included? Can we try Karimeen fry?",
@@ -522,10 +528,20 @@ export default function HomePage() {
           <div className="text-center max-w-2xl mx-auto mb-12">
             <p className="font-medium tracking-widest uppercase text-sm mb-4" style={{ color: '#C5A059' }}>Testimonials</p>
             <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-4 heading-premium">
-              What Our <span style={{ color: '#C5A059' }}>Guests Say</span>
+              Guest Experiences &amp; <span style={{ color: '#C5A059' }}>Google Reviews</span>
             </h2>
             <div className="divider-gold mt-6 mb-6" />
             
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto mb-10">
+            {testimonials.map((t) => (
+              <figure key={t.name} className="rounded-2xl bg-background p-6 shadow-lg">
+                <div className="flex gap-1 mb-3 text-gold" aria-label={`${t.rating} out of 5 stars`}>{"★".repeat(t.rating)}</div>
+                <blockquote className="text-foreground body-refined">“{t.text}”</blockquote>
+                <figcaption className="mt-4 font-semibold text-primary">— {t.name}, Google review</figcaption>
+              </figure>
+            ))}
           </div>
 
           <GoogleReviewsWidget />
@@ -542,6 +558,26 @@ export default function HomePage() {
               Review us on Google
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* Safety & Comfort Guarantee */}
+      <section aria-labelledby="safety-heading" className="cv-auto py-12 bg-secondary">
+        <div className="container mx-auto px-4">
+          <h2 id="safety-heading" className="text-center font-display text-2xl md:text-3xl font-bold text-primary mb-8">Safety &amp; Comfort Guarantee</h2>
+          <ul className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
+            {[
+              { icon: LifeBuoy, label: "Provided Life Jackets" },
+              { icon: ShieldCheck, label: "Licensed Local Captains" },
+              { icon: Umbrella, label: "Foldable Roof Boats for Rain/Sun Protection" },
+              { icon: Waves, label: "Access to Narrow Canals" },
+            ].map(({ icon: Icon, label }) => (
+              <li key={label} className="flex flex-col items-center text-center gap-3 rounded-2xl bg-background p-5 shadow-sm border border-gold/30">
+                <Icon className="text-gold" size={28} aria-hidden="true" />
+                <span className="text-sm font-semibold text-foreground">{label}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

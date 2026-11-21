@@ -4,7 +4,9 @@ type Gtag = (...args: unknown[]) => void;
 
 export function trackEvent(name: string, params: Record<string, string | number> = {}) {
   const gtag = (window as unknown as { gtag?: Gtag }).gtag;
-  if (typeof gtag === "function") gtag("event", name, { page_path: window.location.pathname, ...params });
+  const payload = { page_path: window.location.pathname, ...params };
+  if (typeof gtag === "function") gtag("event", name, payload);
+  if (import.meta.env.DEV) console.debug("[conversion]", name, payload);
 }
 
 export function classifyLink(href: string): { event: string; params: Record<string, string> } | null {

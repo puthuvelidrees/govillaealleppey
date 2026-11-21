@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
-import { MapPin, Phone, Mail, Instagram, Facebook, Shield, LifeBuoy, Ban, UserCheck, Star } from "lucide-react";
+import { MapPin, Phone, Mail, Instagram, Facebook, Shield, LifeBuoy, Ban, UserCheck, Star, MessageCircle } from "lucide-react";
 import logo from "@/assets/logo.jpeg";
 import { BUSINESS_INFO } from "@/lib/businessInfo";
+import { packageEnquiryUrl } from "@/lib/whatsapp";
 
 export function Footer() {
   return (
@@ -86,7 +87,7 @@ export function Footer() {
               <li className="flex items-start gap-3">
                 <MapPin size={18} className="text-gold mt-0.5 flex-shrink-0" />
                 <span className="text-gold-light/80 text-sm">
-                  {BUSINESS_INFO.address.street},<br />
+                  <strong className="text-gold">Boarding point:</strong> {BUSINESS_INFO.address.street},<br />
                   {BUSINESS_INFO.address.city}, {BUSINESS_INFO.address.state} {BUSINESS_INFO.address.pincode}
                 </span>
               </li>
@@ -97,6 +98,12 @@ export function Footer() {
                   className="text-gold-light/80 hover:text-gold transition-colors text-sm"
                 >
                   {BUSINESS_INFO.phoneFormatted}
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <MessageCircle size={18} className="text-gold flex-shrink-0" />
+                <a href={packageEnquiryUrl()} target="_blank" rel="noopener noreferrer" className="text-gold-light/80 hover:text-gold transition-colors text-sm">
+                  WhatsApp us
                 </a>
               </li>
               <li className="flex items-center gap-3">

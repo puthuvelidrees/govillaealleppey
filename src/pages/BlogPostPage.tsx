@@ -10,8 +10,21 @@ import { breadcrumb, setJsonLd } from "@/lib/schema";
 import { BookingModal } from "@/components/BookingModal";
 import { Button } from "@/components/ui/button";
 import { MessageCircle, Sailboat } from "lucide-react";
+import { packages } from "@/data/packages";
+import { packageEnquiryUrl } from "@/lib/whatsapp";
 
-function BlogBookingCta() {
+// Each post links to the tour it is most about; others fall back to the classic 2-hour ride.
+const RELATED_PACKAGE: Record<string, string> = {
+  "alleppey-sunset-cruise-guide": "sunset-boat-ride",
+  "kuttanadu-hidden-canals-guide": "kuttanadu-village-tour",
+  "places-to-visit-in-alleppey-one-day-itinerary": "kuttanadu-village-tour",
+  "best-time-to-visit-alleppey-backwaters": "sunrise-photography-tour",
+};
+export const relatedPackageFor = (postSlug: string) =>
+  packages.find((p) => p.slug === (RELATED_PACKAGE[postSlug] ?? "2-hour-shikara-ride")) ?? packages[0];
+
+function BlogBookingCta({ postSlug }: { postSlug: string }) {
+  const pkg = relatedPackageFor(postSlug);
   return (
     <aside className="my-12 rounded-2xl border border-gold/40 bg-secondary p-6 md:p-8 shadow-sm">
       <div className="flex items-center gap-2 text-gold text-xs font-semibold tracking-widest uppercase mb-3">
@@ -33,9 +46,12 @@ function BlogBookingCta() {
           }
         />
         <Button asChild size="lg" variant="outline" className="border-primary text-primary font-semibold">
-          <a href={`${BUSINESS_INFO.social.whatsapp}?text=${encodeURIComponent("Hi GoVillage, I'd like to know about your Shikara ride.")}`} target="_blank" rel="noopener noreferrer">
-            <MessageCircle size={18} /> Ask on WhatsApp
+          <a href={packageEnquiryUrl(pkg.name)} target="_blank" rel="noopener noreferrer">
+            <MessageCircle size={18} /> Enquire about this tour on WhatsApp
           </a>
+        </Button>
+        <Button asChild size="lg" variant="link" className="text-primary font-semibold">
+          <Link to={`/packages/${pkg.slug}`}>View {pkg.name} <ArrowRight size={16} /></Link>
         </Button>
       </div>
     </aside>
@@ -233,10 +249,10 @@ export default function BlogPostPage() {
                 {post.content.map((block, i) => (
                   <div key={i}>
                     {renderContent(block)}
-                    {i === Math.floor((post.content.length - 1) / 2) && <BlogBookingCta />}
+                    {i === Math.floor((post.content.length - 1) / 2) && <BlogBookingCta postSlug={post.slug} />}
                   </div>
                 ))}
-                <BlogBookingCta />
+                <BlogBookingCta postSlug={post.slug} />
               </div>
             </ScrollReveal>
 
