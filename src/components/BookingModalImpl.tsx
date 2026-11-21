@@ -53,6 +53,8 @@ interface BookingModalProps {
   preSelectedPackage?: string;
   preSelectedGuests?: number;
   preSelectedDate?: string;
+  /** Open immediately on mount (used when the trigger was clicked before this chunk loaded). */
+  initialOpen?: boolean;
 }
 
 const FOOD_STOP_OPTIONS = [
@@ -74,8 +76,8 @@ interface BookingConfirmation {
   utr: string;
 }
 
-export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, preSelectedDate }: BookingModalProps) {
-  const [open, setOpen] = useState(false);
+export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, preSelectedDate, initialOpen = false }: BookingModalProps) {
+  const [open, setOpen] = useState(initialOpen);
   const [date, setDate] = useState<Date>();
   const [departureTime, setDepartureTime] = useState("");
   const [selectedPackage, setSelectedPackage] = useState(preSelectedPackage || "");
