@@ -1,21 +1,24 @@
 import { useEffect, useRef } from "react";
+import happyGuests from "@/assets/videos/happy-guests-canal.mp4.asset.json";
+import lowBridge from "@/assets/videos/low-bridge-canal.mp4.asset.json";
+import openWater from "@/assets/videos/open-backwaters.mp4.asset.json";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 
 const clips = [
   {
-    src: "/videos/happy-guests-canal.mp4",
+    src: happyGuests.url,
     poster: "/images/happy-guests-canal-poster.webp",
     title: "Smiles in the Village Canals",
     caption: "Guests gliding under coconut palms in Kuttanadu",
   },
   {
-    src: "/videos/low-bridge-canal.mp4",
+    src: lowBridge.url,
     poster: "/images/low-bridge-canal-poster.webp",
     title: "Under the Low Bridges",
     caption: "Where houseboats can't go — only a shikara fits",
   },
   {
-    src: "/videos/open-backwaters.mp4",
+    src: openWater.url,
     poster: "/images/open-backwaters-poster.webp",
     title: "Out on the Open Lake",
     caption: "Calm, wide waters of the Alleppey backwaters",

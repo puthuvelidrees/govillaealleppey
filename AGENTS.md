@@ -13,3 +13,5 @@
 - Generic WhatsApp enquiries use `packageEnquiryUrl` in src/lib/whatsapp.ts so every link is encoded and worded consistently.
 - The Vite build writes dist/<route>/index.html per public route (scripts/prerender-head.ts) so non-JS crawlers get page-specific title/description/canonical/social tags; the root file stays canonical-free because it is also the SPA fallback.
 - BookingModal is a lazy wrapper around BookingModalImpl (separate chunk); a click before the chunk loads sets initialOpen so no booking click is lost.
+- Site videos are compressed MP4s served from Lovable asset pointers (src/assets/videos) with year-long immutable caching; the hero video attaches its source only after page load so the sunset poster stays the LCP element.
+- Below-the-fold homepage sections use the `cv-auto` (content-visibility) utility so the first render skips off-screen layout work.

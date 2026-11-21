@@ -1,3 +1,4 @@
+import lowBridge from "@/assets/videos/low-bridge-canal.mp4.asset.json";
 import { useEffect, useRef } from "react";
 
 export function LowBridgeVideo() {
@@ -29,12 +30,12 @@ export function LowBridgeVideo() {
       <video
         ref={videoRef}
         className="w-full aspect-[9/16] object-cover rounded-2xl border border-gold/30 shadow-lg"
-        src="/videos/low-bridge-canal.mp4"
+        src={lowBridge.url}
         poster="/images/low-bridge-canal-poster.webp"
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         aria-label="Boat with folded roof passing under a low bridge in Alleppey"
       />
       <p className="mt-3 text-xs text-muted-foreground text-center lg:text-center">

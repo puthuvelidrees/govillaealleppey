@@ -54,6 +54,7 @@ import { KeralaFood } from "@/components/home/KeralaFood";
 import { TransparentRates } from "@/components/home/TransparentRates";
 import { ExperienceGrid } from "@/components/home/ExperienceGrid";
 import { EditorialGallery } from "@/components/home/EditorialGallery";
+import { HeroVideo } from "@/components/home/HeroVideo";
 import { GuestMomentsVideos } from "@/components/home/GuestMomentsVideos";
 
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
@@ -202,24 +203,7 @@ export default function HomePage() {
       {/* Immersive, looping backwater video with a sunset poster. */}
       <section className="relative overflow-hidden -mt-4 bg-secondary">
         <div className="relative w-full min-h-[420px] md:min-h-[540px] mx-auto">
-          <video
-            autoPlay
-            muted
-            playsInline
-            loop
-            preload="metadata"
-            poster="/images/tour-sunset.webp"
-            // @ts-ignore
-            fetchpriority="high"
-            className="absolute inset-0 w-full h-full object-cover"
-            style={{
-              willChange: "transform",
-              backfaceVisibility: "hidden",
-              WebkitBackfaceVisibility: "hidden",
-            }}
-          >
-            <source src="/videos/sunset_cruise_Govillage_Alleppey_Shikara_boat.mp4" type="video/mp4" />
-          </video>
+          <HeroVideo />
 
           {/* Light gradient for smooth transition into next section */}
           <div className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-secondary to-transparent pointer-events-none" />
@@ -237,16 +221,16 @@ export default function HomePage() {
       </section>
 
       {/* What You Will See on the Route */}
-      <RouteHighlights />
+      <div className="cv-auto"><RouteHighlights /></div>
 
       {/* Curated Route Blueprints (Stop 01 → 07) */}
-      <StorySection />
-      <HouseboatHook />
-      <TravelerSeasons />
-      <RouteBlueprints />
+      <div className="cv-auto"><StorySection /></div>
+      <div className="cv-auto"><HouseboatHook /></div>
+      <div className="cv-auto"><TravelerSeasons /></div>
+      <div className="cv-auto"><RouteBlueprints /></div>
 
       {/* About Preview */}
-      <section className="relative pt-10 pb-24 bg-white">
+      <section className="cv-auto relative pt-10 pb-24 bg-white">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <ScrollReveal animation="slideLeft">
@@ -315,7 +299,7 @@ export default function HomePage() {
       </section>
 
       {/* Why Choose Us */}
-      <section className="py-24 bg-white">
+      <section className="cv-auto py-24 bg-white">
         <div className="container mx-auto px-4">
           <ScrollReveal>
             <div className="text-center max-w-2xl mx-auto mb-8">
@@ -370,7 +354,7 @@ export default function HomePage() {
       </section>
 
       {/* Featured Packages */}
-      <section className="relative py-24" style={{ backgroundColor: '#F8F9FA' }}>
+      <section className="cv-auto relative py-24" style={{ backgroundColor: '#F8F9FA' }}>
         <WaveDivider color="secondary" flip height="sm" />
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
@@ -438,19 +422,19 @@ export default function HomePage() {
       </section>
 
       {/* Curated Journeys with Vibe Pills */}
-      <CuratedJourneys />
+      <div className="cv-auto"><CuratedJourneys /></div>
 
       {/* Kerala Food Section */}
-      <KeralaFood />
+      <div className="cv-auto"><KeralaFood /></div>
 
       {/* Transparent Per-Boat Rates */}
-      <TransparentRates />
+      <div className="cv-auto"><TransparentRates /></div>
 
       {/* Complete Backwater Experience Grid */}
-      <ExperienceGrid />
+      <div className="cv-auto"><ExperienceGrid /></div>
 
       {/* Gallery Preview - Carousel */}
-      <section id="gallery" className="relative py-24 bg-white scroll-mt-24">
+      <section id="gallery" className="cv-auto relative py-24 bg-white scroll-mt-24">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">Gallery</p>
@@ -530,10 +514,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <GuestMomentsVideos />
+      <div className="cv-auto"><GuestMomentsVideos /></div>
 
       {/* Testimonials with Google Reviews Badge */}
-      <section id="reviews" className="relative py-24 scroll-mt-24" style={{ backgroundColor: '#1B4D3E' }}>
+      <section id="reviews" className="cv-auto relative py-24 scroll-mt-24" style={{ backgroundColor: '#1B4D3E' }}>
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <p className="font-medium tracking-widest uppercase text-sm mb-4" style={{ color: '#C5A059' }}>Testimonials</p>
@@ -562,7 +546,7 @@ export default function HomePage() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-24 bg-white">
+      <section className="cv-auto py-24 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <p className="text-gold font-medium tracking-widest uppercase text-sm mb-4">FAQ</p>
@@ -599,7 +583,7 @@ export default function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="relative py-24 bg-[#F8F9FA] overflow-hidden">
+      <section className="cv-auto relative py-24 bg-[#F8F9FA] overflow-hidden">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl md:text-4xl font-display font-bold mb-6" style={{ color: '#1B4D3E' }}>
             Ready to Explore Alleppey's Backwaters?
@@ -618,7 +602,7 @@ export default function HomePage() {
       </section>
 
       {/* Location */}
-      <section id="location" className="py-24 bg-white scroll-mt-24">
+      <section id="location" className="cv-auto py-24 bg-white scroll-mt-24">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>

@@ -1,9 +1,10 @@
 import { E, waUrl } from "@/lib/whatsapp";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { Calendar, Users, Sailboat, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Calendar as CalendarComponent } from "@/components/ui/calendar";
+// Calendar (react-day-picker) loads only when the date popover opens.
+const CalendarComponent = lazy(() => import("@/components/ui/calendar").then((m) => ({ default: m.Calendar })));
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
@@ -75,6 +76,7 @@ export function HeroBookingBar() {
               </Button>
             </PopoverTrigger>
             <PopoverContent className="w-auto p-0" align="start">
+              <Suspense fallback={<div className="h-[300px] w-[280px]" />}>
               <CalendarComponent
                 mode="single"
                 selected={date}
@@ -83,6 +85,7 @@ export function HeroBookingBar() {
                 disabled={(date) => date < new Date()}
                 className={cn("p-3 pointer-events-auto")}
               />
+              </Suspense>
             </PopoverContent>
           </Popover>
         </div>
