@@ -206,7 +206,7 @@ export function PackageAdvisor() {
               <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
                 <span className="inline-flex items-center gap-2"><Clock3 className="h-4 w-4 text-gold" />{selectedPackage.duration}</span>
                 <span className="font-semibold text-foreground">{selectedPackage.price} per boat</span>
-                <span>{selectedPackage.minGuests === 2 ? "Minimum 2 people" : `Up to ${selectedPackage.maxGuests} people`}</span>
+                <span>{`Up to ${selectedPackage.maxGuests} people`}</span>
               </div>
               <p className="body-refined mt-4 text-muted-foreground">{recommendation.reason}</p>
               <p className="mt-3 text-sm text-muted-foreground">

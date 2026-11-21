@@ -2,37 +2,35 @@ import { priceForHours } from "@/data/packages";
 import { LandingShell } from "@/components/seo/LandingShell";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { Link } from "react-router-dom";
-import { ArrowRight, Camera, Heart, MoonStar, Cookie, Users, Clock } from "lucide-react";
+import { ArrowRight, Camera, Heart, MoonStar, Users, Clock } from "lucide-react";
 
 const highlights = [
-  { icon: MoonStar, title: "Golden hour on the water", text: "Depart at 4:30 or 5:00 PM and watch the sky turn orange, pink and violet — perfectly mirrored on calm Kuttanadu waters." },
+  { icon: MoonStar, title: "Golden hour on the water", text: "Cruise 4:00–6:00 PM or 4:30–6:30 PM and watch the sky turn orange, pink and violet — perfectly mirrored on calm Kuttanadu waters." },
   { icon: Camera, title: "Sunset photography", text: "Silhouetted coconut palms, fishermen casting nets at dusk, and reflections that need no filter. Your guide knows the best vantage points." },
-  { icon: Heart, title: "Made for couples", text: "A private boat for just the two of you — the most romantic way to end a day in Alleppey. Minimum 2 guests." },
-  { icon: Cookie, title: "Light snacks included", text: "Evening snacks served on board while you drift past the village banks as the light fades." },
+  { icon: Heart, title: "Made for couples", text: "A private boat for just the two of you — the most romantic way to end a day in Alleppey. Solo travellers welcome too." },
   { icon: Users, title: "Perfect for families too", text: "Up to 7 guests on one private boat. Lifejackets for all ages and a calm, sheltered route." },
-  { icon: Clock, title: "Just 1.5 hours", text: "A short, sweet cruise that fits any itinerary — ₹1,500 per boat, or extend it for ₹1,000 per extra hour." },
+  { icon: Clock, title: "2 hours, ₹2,000 per boat", text: "4:00–6:00 PM or 4:30–6:30 PM. Same per-boat price for 1 to 7 guests." },
 ];
 
 const pricing = [
-  { duration: "1.5 Hours", price: priceForHours(1.5), note: "Classic golden-hour cruise with snacks" },
-  { duration: "2.5 Hours", price: priceForHours(2.5), note: "Sunset plus village canals before dusk" },
-  { duration: "3 Hours", price: priceForHours(3), note: "Full evening cruise ending at sunset" },
+  { duration: "2 Hours · 4:00–6:00 PM", price: priceForHours(2), note: "Golden-hour cruise, 1–7 guests" },
+  { duration: "2 Hours · 4:30–6:30 PM", price: priceForHours(2), note: "Later slot ending at dusk, 1–7 guests" },
 ];
 
 const faqs = [
-  { q: "What time should we start the sunset cruise?", a: "We recommend the 5:00 PM departure for the best sunset, or 4:30 PM if you'd like more time on the canals before golden hour." },
+  { q: "What time should we start the sunset cruise?", a: "Choose 4:00–6:00 PM or 4:30–6:30 PM. Both 2-hour slots cover golden hour on the canals." },
   { q: "What if it rains in the evening?", a: "Our foldable roof keeps you dry in light showers. For heavy rain we reschedule your cruise at no extra cost." },
-  { q: "How many guests can join?", a: "Up to 7 guests per boat at ₹1,500 for the 1.5-hour cruise — a minimum of 2 guests applies." },
+  { q: "How many guests can join?", a: "1 to 7 guests per boat at ₹2,000 for the 2-hour cruise — the price is per boat, even for a solo traveller." },
 ];
 
 export default function SunsetLandingPage() {
   return (
     <LandingShell
       metaTitle="Sunset Boat Ride in Alleppey | Golden Hour Kuttanadu Cruise – GoVillage"
-      metaDescription="Book a private sunset boat ride in Alleppey. Golden-hour cruise on Kuttanadu backwaters with light snacks on our foldable-roof Shikara. ₹1,500 per boat, up to 7 guests."
+      metaDescription="Book a private sunset boat ride in Alleppey. Golden-hour cruise on Kuttanadu backwaters on our foldable-roof Shikara. 2 hours, ₹2,000 per boat, 1–7 guests."
       eyebrow="Sunset Boat Cruise"
       h1={<>Sunset Boat Ride in Alleppey — <span style={{ color: "#C5A059" }}>Golden Hour</span> Kuttanadu Cruise</>}
-      intro="Watch the sun melt into the Kuttanadu backwaters from a private foldable-roof Shikara. A 1.5-hour golden-hour cruise with light snacks, glowing skies and mirrored canals — the most photogenic hour in Alleppey."
+      intro="Watch the sun melt into the Kuttanadu backwaters from a private foldable-roof Shikara. A 2-hour golden-hour cruise with glowing skies and mirrored canals — the most photogenic hour in Alleppey."
       heroImage="/images/tour-sunset.webp"
       heroImageAlt="Golden sunset over Alleppey backwaters from a private Shikara boat"
       preSelectedPackage="Sunset Boat Ride Alleppey"
@@ -72,7 +70,7 @@ export default function SunsetLandingPage() {
               Sunset Cruise <span className="text-gradient-gold">Prices</span>
             </h2>
             <div className="divider-gold mt-6 mb-4" />
-            <p className="text-muted-foreground body-refined">One private boat for your group. Departures at 4:30 PM and 5:00 PM.</p>
+            <p className="text-muted-foreground body-refined">One private boat for your group. Departures at 4:00 PM and 4:30 PM.</p>
           </div>
           <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
             {pricing.map((tier) => (

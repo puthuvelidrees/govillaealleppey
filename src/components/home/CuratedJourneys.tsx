@@ -34,9 +34,9 @@ const journeys = [
   },
   {
     title: "Golden Sunset Cruise",
-    badge: "4:30 PM / 5:00 PM · 1.5 HOURS · PRIVATE SHIKARA",
+    badge: "4:00 PM / 4:30 PM · 2 HOURS · PRIVATE SHIKARA",
     copy: "Watch the backwaters turn golden as the sun slowly dips below Kerala's palm-lined horizon — our best slot for family & couple photography.",
-    fomo: "Sunset departures run at 4:30 and 5:00 PM — check live availability for your date.",
+    fomo: "Sunset departures run 4:00–6:00 PM and 4:30–6:30 PM — check live availability for your date.",
     vibes: ["Golden Reflections", "Cool Breeze", "Open Roof View", "Sunset Photography"],
     image: sunsetImg,
     alt: "Golden sunset over Vembanad Lake on an Alappuzha shikkara sunset cruise",

@@ -96,7 +96,7 @@ export const parseDurationMinutes = (duration: string): number =>
 // Sunrise and Sunset tours only depart at their fixed times.
 export const fixedPackageTimes: Record<string, string[]> = {
   "Sunrise Photography Tour Alleppey": ["06:00"],
-  "Sunset Boat Ride Alleppey": ["16:30", "17:00"],
+  "Sunset Boat Ride Alleppey": ["16:00", "16:30"],
 };
 
 export function departureTimeOptionsFor(date?: Date, packageName?: string): string[] {
@@ -147,7 +147,7 @@ export const shortBookingId = (uuid: string, guestName?: string | null): string 
 // Recommended departure time per package (auto-selected in the booking form).
 export const packageDepartureTimes: Record<string, string> = {
   "Sunrise Photography Tour Alleppey": "06:00",
-  "Sunset Boat Ride Alleppey": "17:00",
+  "Sunset Boat Ride Alleppey": "16:30",
 };
 
 // How many boats are already taken for a given date + time window.

@@ -12,12 +12,12 @@ export const recommendationPackages = [
   {
     slug: "sunset-boat-ride",
     name: "Sunset Boat Ride Alleppey",
-    duration: "1.5 Hours",
-    durationMinutes: 90,
-    price: "₹1,500",
-    minGuests: 2,
+    duration: "2 Hours",
+    durationMinutes: 120,
+    price: "₹2,000",
+    minGuests: 1,
     maxGuests: 7,
-    highlights: ["Golden-hour views", "Sunset photography", "Evening canals", "Light snacks"],
+    highlights: ["Golden-hour views", "Sunset photography", "Evening canals", "4:00–6:00 PM or 4:30–6:30 PM"],
   },
   {
     slug: "2-hour-shikara-ride",
