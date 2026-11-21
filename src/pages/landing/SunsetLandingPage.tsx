@@ -1,3 +1,4 @@
+import { priceForHours } from "@/data/packages";
 import { LandingShell } from "@/components/seo/LandingShell";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { Link } from "react-router-dom";
@@ -13,9 +14,9 @@ const highlights = [
 ];
 
 const pricing = [
-  { duration: "1.5 Hours", price: "₹1,500", note: "Classic golden-hour cruise with snacks" },
-  { duration: "2.5 Hours", price: "₹2,500", note: "Sunset plus village canals before dusk" },
-  { duration: "3 Hours", price: "₹3,000", note: "Full evening cruise ending at sunset" },
+  { duration: "1.5 Hours", price: priceForHours(1.5), note: "Classic golden-hour cruise with snacks" },
+  { duration: "2.5 Hours", price: priceForHours(2.5), note: "Sunset plus village canals before dusk" },
+  { duration: "3 Hours", price: priceForHours(3), note: "Full evening cruise ending at sunset" },
 ];
 
 const faqs = [

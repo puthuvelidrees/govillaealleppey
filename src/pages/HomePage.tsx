@@ -1,3 +1,4 @@
+import { ladderSummary, MAX_PASSENGERS } from "@/data/packages";
 import { useEffect } from "react";
 import GoogleReviewsWidget from "@/components/home/GoogleReviewsWidget";
 import { useLocation } from "react-router-dom";
@@ -92,7 +93,7 @@ const galleryImages = [
 const faqData = [
   {
     question: "How much does Shikara (Shikkara) boating in Alleppey (Alappuzha) cost?",
-    answer: "Our private foldable-roof Shikara is charged per boat, never per person: 1 hour ₹1,000, 90 minutes ₹1,500, 2 hours ₹2,000, 2.5 hours ₹2,500 and 3 hours ₹3,000 — for up to 7 guests in one boat.",
+    answer: `Our private foldable-roof Shikara is charged per boat, never per person: ${ladderSummary()} — for up to ${MAX_PASSENGERS} guests in one boat.`,
     icon: "HelpCircle"
   },
   {

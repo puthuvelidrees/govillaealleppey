@@ -1,3 +1,4 @@
+import { PRICE_LADDER, formatINR } from "@/data/packages";
 import { LandingShell } from "@/components/seo/LandingShell";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { Link } from "react-router-dom";
@@ -13,13 +14,7 @@ const comparison = [
   { feature: "Best for", shikara: "Half-day exploring, couples, families, photographers", houseboat: "Full-day lounging and overnight stays" },
 ];
 
-const priceGuide = [
-  { duration: "1 Hour", price: "₹1,000" },
-  { duration: "1.5 Hours", price: "₹1,500" },
-  { duration: "2 Hours", price: "₹2,000" },
-  { duration: "2.5 Hours", price: "₹2,500" },
-  { duration: "3 Hours", price: "₹3,000" },
-];
+const priceGuide = PRICE_LADDER.map((t) => ({ duration: t.label, price: formatINR(t.amount) }));
 
 const shikaraWins = [
   "Glides through canals houseboats cannot enter",

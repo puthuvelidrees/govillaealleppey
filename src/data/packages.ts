@@ -5,6 +5,26 @@ const tourSunset = "/images/sunset-canal-guests.webp";
 const tourEaglePoint = "/images/tour-eagle-point.webp";
 const tourHappyGroup = "/images/tour-happy-group.webp";
 
+// Single source of truth for approved per-boat rates (owner-approved ladder, max 3 hours).
+export const CURRENCY = "INR";
+export const PRICE_BASIS = "per boat" as const;
+export const MAX_PASSENGERS = 7;
+export const PRICE_LADDER = [
+  { hours: 1, label: "1 Hour", amount: 1000 },
+  { hours: 1.5, label: "1.5 Hours", amount: 1500 },
+  { hours: 2, label: "2 Hours", amount: 2000 },
+  { hours: 2.5, label: "2.5 Hours", amount: 2500 },
+  { hours: 3, label: "3 Hours", amount: 3000 },
+] as const;
+export const formatINR = (amount: number) => `₹${amount.toLocaleString("en-IN")}`;
+export const priceForHours = (hours: number) => {
+  const tier = PRICE_LADDER.find((t) => t.hours === hours);
+  if (!tier) throw new Error(`No approved price for ${hours} hours`);
+  return formatINR(tier.amount);
+};
+export const ladderSummary = () =>
+  PRICE_LADDER.map((t) => `${t.label.toLowerCase()} ${formatINR(t.amount)}`).join(", ");
+
 export interface Package {
   id: number;
   slug: string;

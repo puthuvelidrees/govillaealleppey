@@ -1,3 +1,4 @@
+import { priceForHours } from "@/data/packages";
 import { LandingShell } from "@/components/seo/LandingShell";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { Link } from "react-router-dom";
@@ -13,10 +14,10 @@ const highlights = [
 ];
 
 const pricing = [
-  { duration: "1.5 Hours", price: "₹1,500", note: "Short village canal loop" },
-  { duration: "2 Hours", price: "₹2,000", note: "Village canals + Eagle Point" },
-  { duration: "2.5 Hours", price: "₹2,500", note: "Full village immersion at a relaxed pace" },
-  { duration: "3 Hours", price: "₹3,000", note: "Deepest into hidden canals" },
+  { duration: "1.5 Hours", price: priceForHours(1.5), note: "Short village canal loop" },
+  { duration: "2 Hours", price: priceForHours(2), note: "Village canals + Eagle Point" },
+  { duration: "2.5 Hours", price: priceForHours(2.5), note: "Full village immersion at a relaxed pace" },
+  { duration: "3 Hours", price: priceForHours(3), note: "Deepest into hidden canals" },
 ];
 
 const faqs = [
