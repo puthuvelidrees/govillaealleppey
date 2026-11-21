@@ -27,3 +27,6 @@
 - [x] Policy pages (Privacy, Terms, Cancellation/Refund)
 - [x] Phases 3–12 optimization: images, schema, hero, WhatsApp links, GA events, parking info
 - [x] Re-audit: crawler HTML per route, hours 6:00–6:30 PM, footer headings, tel links, booking chunk split
+
+- [ ] Connect Google Search Console in new workspace
+- [ ] Final sitewide pricing & SEO audit (fix price-guide maths)
