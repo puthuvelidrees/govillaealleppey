@@ -38,7 +38,7 @@ export function ImageWithSkeleton({
       {/* Error state */}
       {hasError && (
         <div className="absolute inset-0 bg-muted flex items-center justify-center">
-          <span className="text-muted-foreground text-sm">Failed to load</span>
+          <span className="sr-only">Image unavailable</span>
         </div>
       )}
 

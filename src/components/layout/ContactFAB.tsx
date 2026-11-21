@@ -17,7 +17,7 @@ export function ContactFAB() {
     {
       id: "phone",
       icon: <Phone size={20} className="text-white" />,
-      href: `tel:${BUSINESS_INFO.phone}`,
+      href: `tel:${BUSINESS_INFO.phone.replace(/\s/g, "")}`,
       label: "Call us",
       bgColor: "bg-[#25D366]",
       hoverColor: "hover:bg-[#20BD5A]",

@@ -39,7 +39,7 @@ export function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-gold font-display text-lg mb-6">Quick Links</h4>
+            <h2 className="text-gold font-display text-lg mb-6">Quick Links</h2>
             <ul className="space-y-3">
               {[
                 { name: "Home", path: "/" },
@@ -59,7 +59,7 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-            <h4 className="text-gold font-display text-lg mt-8 mb-4">Popular Tours</h4>
+            <h2 className="text-gold font-display text-lg mt-8 mb-4">Popular Tours</h2>
             <ul className="space-y-3">
               {[
                 { name: "Alleppey Sunrise Shikara Ride", path: "/alleppey-sunrise-shikara-ride" },
@@ -81,7 +81,7 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="text-gold font-display text-lg mb-6">Contact Us</h4>
+            <h2 className="text-gold font-display text-lg mb-6">Contact Us</h2>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <MapPin size={18} className="text-gold mt-0.5 flex-shrink-0" />
@@ -93,7 +93,7 @@ export function Footer() {
               <li className="flex items-center gap-3">
                 <Phone size={18} className="text-gold flex-shrink-0" />
                 <a
-                  href={`tel:${BUSINESS_INFO.phone}`}
+                  href={`tel:${BUSINESS_INFO.phone.replace(/\s/g, "")}`}
                   className="text-gold-light/80 hover:text-gold transition-colors text-sm"
                 >
                   {BUSINESS_INFO.phoneFormatted}
@@ -113,7 +113,7 @@ export function Footer() {
 
           {/* Social & Hours */}
           <div>
-            <h4 className="text-gold font-display text-lg mb-6">Follow Us</h4>
+            <h2 className="text-gold font-display text-lg mb-6">Follow Us</h2>
             <div className="flex flex-wrap gap-3 mb-8">
               <a
                 href={BUSINESS_INFO.social.instagram}
@@ -151,7 +151,7 @@ export function Footer() {
             >
               ⭐ Review us on Google
             </a>
-            <h4 className="text-gold font-display text-lg mb-4">Operating Hours</h4>
+            <h2 className="text-gold font-display text-lg mb-4">Operating Hours</h2>
             <p className="text-gold-light/80 text-sm">
               Daily: {BUSINESS_INFO.hours.daily}<br />
               Booking: {BUSINESS_INFO.hours.booking}
@@ -163,7 +163,7 @@ export function Footer() {
         <div className="mt-12 pt-8 border-t border-gold/20">
           <div className="flex items-center justify-center gap-2 mb-4">
             <Shield size={20} className="text-gold" />
-            <h4 className="text-gold font-display text-lg">Safety Policy</h4>
+            <h2 className="text-gold font-display text-lg">Safety Policy</h2>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-6 text-gold-light/80 text-sm">
             <span className="flex items-center gap-2">
@@ -183,7 +183,7 @@ export function Footer() {
 
         {/* SEO internal links */}
         <nav aria-label="Popular Alleppey Backwater Searches" className="mt-10 pt-8 border-t border-gold/20 text-center">
-          <h4 className="text-gold font-display text-base mb-4">Popular Alleppey Backwater Searches</h4>
+          <h2 className="text-gold font-display text-base mb-4">Popular Alleppey Backwater Searches</h2>
           <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
             {[
               { name: "Alleppey Shikara Boating Rates", to: "/#pricing" },

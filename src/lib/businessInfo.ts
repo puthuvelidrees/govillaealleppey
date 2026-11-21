@@ -38,7 +38,7 @@ export const BUSINESS_INFO = {
 
   // Operating hours
   hours: {
-    daily: "6:00 AM - 6:00 PM",
+    daily: "6:00 AM - 6:30 PM",
     booking: "24/7 Available",
   },
 
