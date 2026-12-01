@@ -253,6 +253,11 @@ export default function BlogPostPage() {
                   </div>
                 ))}
                 <BlogBookingCta postSlug={post.slug} />
+                {post.slug === "shikara-vs-houseboat-alleppey" && (
+                  <Link to="/shikara-vs-houseboat-alleppey-price-guide" className="text-primary underline">
+                    Compare current private-boat rates and booking options
+                  </Link>
+                )}
               </div>
             </ScrollReveal>
 
