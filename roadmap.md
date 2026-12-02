@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Improve the branded client-side 404 page and title; a true HTTP 404 is blocked by Lovable hosting’s SPA fallback.
+
 - [x] Optimize JPEG imagery and image loading/size hints across the site without changing page layouts; verify image sizes and desktop/mobile rendering.
 
 - [x] Optimize first-load JavaScript and simplify animation dependencies without changing route metadata or page structure.
