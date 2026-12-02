@@ -1,5 +1,13 @@
-import { motion, useInView, useReducedMotion, Variants } from "framer-motion";
-import { useRef, ReactNode } from "react";
+import {
+  Children,
+  cloneElement,
+  isValidElement,
+  ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import type { CSSProperties } from "react";
 
 type AnimationType = "fadeUp" | "fadeIn" | "slideLeft" | "slideRight" | "scale" | "stagger";
 
@@ -13,32 +21,30 @@ interface ScrollRevealProps {
   threshold?: number;
 }
 
-const animations: Record<AnimationType, Variants> = {
-  fadeUp: {
-    hidden: { opacity: 1, y: 40 },
-    visible: { opacity: 1, y: 0 },
-  },
-  fadeIn: {
-    hidden: { opacity: 1 },
-    visible: { opacity: 1 },
-  },
-  slideLeft: {
-    hidden: { opacity: 1, x: -60 },
-    visible: { opacity: 1, x: 0 },
-  },
-  slideRight: {
-    hidden: { opacity: 1, x: 60 },
-    visible: { opacity: 1, x: 0 },
-  },
-  scale: {
-    hidden: { opacity: 1, scale: 0.9 },
-    visible: { opacity: 1, scale: 1 },
-  },
-  stagger: {
-    hidden: { opacity: 1, y: 30 },
-    visible: { opacity: 1, y: 0 },
-  },
-};
+function useRevealVisibility(once: boolean, threshold: number) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry) return;
+      setIsVisible(entry.isIntersecting);
+      if (once && entry.isIntersecting) observer.disconnect();
+    }, { threshold });
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [once, threshold]);
+
+  return [ref, isVisible] as const;
+}
 
 export function ScrollReveal({
   children,
@@ -49,25 +55,22 @@ export function ScrollReveal({
   once = true,
   threshold = 0.2,
 }: ScrollRevealProps) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once, amount: threshold });
-  const reducedMotion = useReducedMotion();
+  const [ref, isVisible] = useRevealVisibility(once, threshold);
+  const revealStyle = {
+    "--reveal-duration": `${Math.max(0, Math.min(duration, 0.2))}s`,
+    "--reveal-delay": `${Math.max(0, delay)}s`,
+  } as CSSProperties;
 
   return (
-    <motion.div
+    <div
       ref={ref}
-      initial={reducedMotion ? "visible" : "hidden"}
-      animate={isInView ? "visible" : "hidden"}
-      variants={animations[animation]}
-      transition={{
-        duration: reducedMotion ? 0 : Math.min(duration, 0.2),
-        delay: 0,
-        ease: [0.25, 0.1, 0.25, 1],
-      }}
-      className={className}
+      data-animation={animation}
+      data-visible={isVisible}
+      className={`scroll-reveal ${className ?? ""}`}
+      style={revealStyle}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -85,26 +88,22 @@ export function StaggerContainer({
   staggerDelay = 0.1,
   once = true,
 }: StaggerContainerProps) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once, amount: 0.2 });
+  const [ref, isVisible] = useRevealVisibility(once, 0.2);
+  const staggeredChildren = Children.map(children, (child, index) => {
+    if (isValidElement<StaggerItemProps>(child) && child.type === StaggerItem) {
+      return cloneElement(child, { staggerIndex: index, staggerDelay });
+    }
+    return child;
+  });
 
   return (
-    <motion.div
+    <div
       ref={ref}
-      initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
-      variants={{
-        hidden: {},
-        visible: {
-          transition: {
-            staggerChildren: staggerDelay,
-          },
-        },
-      }}
+      data-visible={isVisible}
       className={className}
     >
-      {children}
-    </motion.div>
+      {staggeredChildren}
+    </div>
   );
 }
 
@@ -112,25 +111,23 @@ export function StaggerContainer({
 interface StaggerItemProps {
   children: ReactNode;
   className?: string;
+  staggerIndex?: number;
+  staggerDelay?: number;
 }
 
-export function StaggerItem({ children, className }: StaggerItemProps) {
+export function StaggerItem({
+  children,
+  className,
+  staggerIndex = 0,
+  staggerDelay = 0,
+}: StaggerItemProps) {
   return (
-    <motion.div
-      variants={{
-        hidden: { opacity: 1, y: 30 },
-        visible: { 
-          opacity: 1, 
-          y: 0,
-          transition: {
-            duration: 0.2,
-            ease: [0.25, 0.1, 0.25, 1],
-          }
-        },
-      }}
-      className={className}
+    <div
+      data-stagger-item="true"
+      className={`stagger-item ${className ?? ""}`}
+      style={{ transitionDelay: `${Math.max(0, staggerIndex * staggerDelay)}s` }}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

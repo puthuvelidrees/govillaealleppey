@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { MessageCircle, Phone, MapPin, X } from "lucide-react";
 import { BUSINESS_INFO } from "@/lib/businessInfo";
 
@@ -54,36 +53,16 @@ export function ContactFAB() {
 
   return (
     <div className="mobile-overlay-hide fixed bottom-[calc(6.5rem+env(safe-area-inset-bottom))] md:bottom-6 right-6 z-50 flex flex-col items-end gap-2">
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="flex flex-col items-end gap-2"
-          >
+      {isOpen && (
+          <div className="flex flex-col items-end gap-2 contact-menu-enter">
             {contactItems.map((item, index) => (
-              <motion.a
+              <a
                 key={item.id}
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 20, scale: 0.8 }}
-                animate={{ 
-                  opacity: 1, 
-                  y: 0, 
-                  scale: 1,
-                  transition: { delay: index * 0.05 }
-                }}
-                exit={{ 
-                  opacity: 0, 
-                  y: 20, 
-                  scale: 0.8,
-                  transition: { delay: (contactItems.length - index - 1) * 0.03 }
-                }}
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.95 }}
-                className={`group relative flex items-center justify-center w-12 h-12 ${item.bgColor} ${item.hoverColor} rounded-full shadow-lg transition-all duration-300`}
+                style={{ animationDelay: `${index * 50}ms` }}
+                className={`contact-item-enter group relative flex items-center justify-center w-12 h-12 ${item.bgColor} ${item.hoverColor} rounded-full shadow-lg transition-all duration-300 hover:scale-110 active:scale-95`}
                 aria-label={item.label}
               >
                 {/* Hover tooltip - appears on mouse over */}
@@ -91,35 +70,31 @@ export function ContactFAB() {
                   {item.label}
                 </span>
                 {item.icon}
-              </motion.a>
+              </a>
             ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
 
       {/* Main Toggle Button */}
-      <motion.button
+      <button
         onClick={toggleOpen}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        className="group relative flex items-center justify-center w-12 h-12 bg-[#8B7EC8] hover:bg-[#7A6DB7] rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
+        type="button"
+        aria-expanded={isOpen}
+        className="group relative flex items-center justify-center w-12 h-12 bg-[#8B7EC8] hover:bg-[#7A6DB7] rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95"
         aria-label={isOpen ? "Close contact menu" : "Open contact menu"}
       >
         {/* Hover tooltip */}
         <span className="absolute right-14 px-3 py-1.5 bg-white text-foreground text-sm font-medium rounded-lg shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap pointer-events-none">
           {isOpen ? "Close" : "Contact us"}
         </span>
-        <motion.div
-          animate={{ rotate: isOpen ? 90 : 0 }}
-          transition={{ duration: 0.2 }}
-        >
+        <span className={`contact-toggle-icon ${isOpen ? "is-open" : ""}`}>
           {isOpen ? (
             <X size={22} className="text-white" />
           ) : (
             <MessageCircle size={22} className="text-white" fill="white" />
           )}
-        </motion.div>
-      </motion.button>
+        </span>
+      </button>
     </div>
   );
 }

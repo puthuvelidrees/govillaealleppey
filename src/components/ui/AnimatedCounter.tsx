@@ -1,5 +1,4 @@
 import { forwardRef, useCallback, useEffect, useRef, useState } from "react";
-import { useInView } from "framer-motion";
 
 interface AnimatedCounterProps {
   end: number;
@@ -12,8 +11,8 @@ interface AnimatedCounterProps {
 export const AnimatedCounter = forwardRef<HTMLSpanElement, AnimatedCounterProps>(
   ({ end, duration = 2000, suffix = "", prefix = "", className = "" }, forwardedRef) => {
     const [count, setCount] = useState(0);
+    const [isInView, setIsInView] = useState(false);
     const internalRef = useRef<HTMLSpanElement>(null);
-    const isInView = useInView(internalRef, { once: true, margin: "-50px" });
     const hasAnimated = useRef(false);
 
     const mergedRef = useCallback(
@@ -29,16 +28,35 @@ export const AnimatedCounter = forwardRef<HTMLSpanElement, AnimatedCounterProps>
     );
 
     useEffect(() => {
+      const element = internalRef.current;
+      if (!element) return;
+      if (typeof IntersectionObserver === "undefined") {
+        setIsInView(true);
+        return;
+      }
+
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry?.isIntersecting) {
+          setIsInView(true);
+          observer.disconnect();
+        }
+      }, { rootMargin: "-50px" });
+      observer.observe(element);
+      return () => observer.disconnect();
+    }, []);
+
+    useEffect(() => {
       if (!isInView || hasAnimated.current) return;
       hasAnimated.current = true;
 
       const startTime = Date.now();
       const startValue = 0;
+      let frameId = 0;
 
       const animate = () => {
         const now = Date.now();
         const elapsed = now - startTime;
-        const progress = Math.min(elapsed / duration, 1);
+        const progress = duration > 0 ? Math.min(elapsed / duration, 1) : 1;
 
         // Ease out cubic for smooth deceleration
         const easeOut = 1 - Math.pow(1 - progress, 3);
@@ -47,13 +65,14 @@ export const AnimatedCounter = forwardRef<HTMLSpanElement, AnimatedCounterProps>
         setCount(currentValue);
 
         if (progress < 1) {
-          requestAnimationFrame(animate);
+          frameId = requestAnimationFrame(animate);
         } else {
           setCount(end);
         }
       };
 
-      requestAnimationFrame(animate);
+      frameId = requestAnimationFrame(animate);
+      return () => cancelAnimationFrame(frameId);
     }, [isInView, end, duration]);
 
     return (

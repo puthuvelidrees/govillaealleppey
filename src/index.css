@@ -475,3 +475,136 @@ body { top: 0 !important; }
     contain-intrinsic-size: auto 900px;
   }
 }
+
+/* Lightweight CSS replacements for small route and interface animations. */
+.page-transition-enter,
+.hero-content-enter {
+  animation: lightweight-content-enter 220ms ease-out both;
+}
+
+.hero-stats-enter {
+  animation: lightweight-stats-enter 320ms ease-out 80ms both;
+}
+
+.contact-menu-enter {
+  animation: lightweight-content-enter 160ms ease-out both;
+}
+
+.contact-item-enter {
+  animation: lightweight-contact-item 200ms ease-out backwards;
+}
+
+.contact-toggle-icon {
+  display: inline-flex;
+  transition: transform 200ms ease-out;
+}
+
+.contact-toggle-icon.is-open {
+  transform: rotate(90deg);
+}
+
+.scroll-reveal {
+  transition: transform var(--reveal-duration, 200ms) cubic-bezier(0.25, 0.1, 0.25, 1) var(--reveal-delay, 0ms);
+}
+
+.scroll-reveal[data-animation="fadeUp"][data-visible="false"],
+.scroll-reveal[data-animation="stagger"][data-visible="false"] {
+  transform: translate3d(0, 40px, 0);
+}
+
+.scroll-reveal[data-animation="slideLeft"][data-visible="false"] {
+  transform: translate3d(-60px, 0, 0);
+}
+
+.scroll-reveal[data-animation="slideRight"][data-visible="false"] {
+  transform: translate3d(60px, 0, 0);
+}
+
+.scroll-reveal[data-animation="scale"][data-visible="false"] {
+  transform: scale(0.9);
+}
+
+.stagger-item {
+  transition: transform 200ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+[data-visible="false"] > .stagger-item {
+  transform: translate3d(0, 30px, 0);
+}
+
+.preloader-stage {
+  animation: lightweight-fade-in 250ms ease-out both;
+}
+
+.preloader-logo-enter {
+  animation: preloader-logo-enter 800ms ease-out both;
+}
+
+.preloader-logo-glow {
+  animation: preloader-glow 2s ease-in-out infinite;
+}
+
+.preloader-title-enter {
+  animation: lightweight-content-enter 500ms ease-out 300ms both;
+}
+
+.preloader-text-enter {
+  animation: lightweight-fade-in 400ms ease-out 500ms both;
+}
+
+.preloader-bar-fill {
+  transition: width 100ms ease-out;
+}
+
+@keyframes lightweight-content-enter {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes lightweight-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lightweight-stats-enter {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes lightweight-contact-item {
+  from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes preloader-logo-enter {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes preloader-glow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition-enter,
+  .hero-content-enter,
+  .hero-stats-enter,
+  .contact-menu-enter,
+  .contact-item-enter,
+  .preloader-stage,
+  .preloader-logo-enter,
+  .preloader-logo-glow,
+  .preloader-title-enter,
+  .preloader-text-enter {
+    animation: none !important;
+  }
+
+  .scroll-reveal,
+  .stagger-item,
+  .contact-toggle-icon,
+  .preloader-bar-fill {
+    transition: none !important;
+    transform: none !important;
+  }
+}

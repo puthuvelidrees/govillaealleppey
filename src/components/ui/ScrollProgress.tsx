@@ -1,38 +1,37 @@
-import { useState, useEffect } from "react";
-import { motion, useSpring } from "framer-motion";
+import { useEffect, useRef } from "react";
 
 export function ScrollProgress() {
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const scaleX = useSpring(scrollProgress, { stiffness: 100, damping: 30 });
+  const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    let ticking = false;
-    const handleScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(() => {
-          const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-          const progress = totalHeight > 0 ? window.scrollY / totalHeight : 0;
-          setScrollProgress(progress);
-          ticking = false;
-        });
-      }
+    let frameId: number | null = null;
+    const updateProgress = () => {
+      if (frameId !== null) return;
+      frameId = window.requestAnimationFrame(() => {
+        frameId = null;
+        const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = totalHeight > 0 ? window.scrollY / totalHeight : 0;
+        progressRef.current?.style.setProperty("transform", `scaleX(${progress})`);
+      });
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress, { passive: true });
+    updateProgress();
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+      if (frameId !== null) window.cancelAnimationFrame(frameId);
+    };
   }, []);
 
-  useEffect(() => {
-    scaleX.set(scrollProgress);
-  }, [scrollProgress, scaleX]);
-
   return (
-    <motion.div
+    <div
+      ref={progressRef}
       className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-gold via-gold-light to-gold z-50 origin-left"
-      style={{ scaleX }}
+      style={{ transform: "scaleX(0)" }}
+      aria-hidden="true"
     />
   );
 }

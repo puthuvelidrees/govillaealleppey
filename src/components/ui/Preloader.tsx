@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import logo from "@/assets/logo.jpeg";
 
 interface PreloaderProps {
@@ -25,70 +24,35 @@ export function Preloader({ onComplete }: PreloaderProps) {
   }, [onComplete]);
 
   return (
-    <AnimatePresence>
-      <motion.div
-        className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-background"
-        initial={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.5, ease: "easeInOut" }}
-      >
+      <div className="preloader-stage fixed inset-0 z-[100] flex flex-col items-center justify-center bg-background">
         {/* Logo with animation */}
-        <motion.div
-          initial={{ scale: 0.8, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="relative mb-8"
-        >
+        <div className="preloader-logo-enter relative mb-8">
           {/* Pulse glow effect */}
-          <motion.div
-            className="absolute inset-0 rounded-full bg-gold/20 blur-xl"
-            animate={{
-              scale: [1, 1.2, 1],
-              opacity: [0.5, 0.8, 0.5],
-            }}
-            transition={{
-              duration: 2,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
+          <div className="preloader-logo-glow absolute inset-0 rounded-full bg-gold/20 blur-xl" />
           <img
             src={logo}
             alt="GoVillage"
             className="relative w-28 h-28 md:w-36 md:h-36 object-contain rounded-full shadow-lg"
           />
-        </motion.div>
+        </div>
 
         {/* Brand name */}
-        <motion.h1
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.5 }}
-          className="font-display text-2xl md:text-3xl font-bold text-foreground mb-8"
-        >
+        <h1 className="preloader-title-enter font-display text-2xl md:text-3xl font-bold text-foreground mb-8">
           Go<span className="text-gold">Village</span>
-        </motion.h1>
+        </h1>
 
         {/* Progress bar */}
         <div className="w-48 md:w-64 h-1 bg-muted rounded-full overflow-hidden">
-          <motion.div
-            className="h-full bg-gradient-to-r from-gold to-gold-light rounded-full"
-            initial={{ width: 0 }}
-            animate={{ width: `${progress}%` }}
-            transition={{ duration: 0.1 }}
+          <div
+            className="preloader-bar-fill h-full bg-gradient-to-r from-gold to-gold-light rounded-full"
+            style={{ width: `${progress}%` }}
           />
         </div>
 
         {/* Loading text */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-          className="mt-4 text-sm text-muted-foreground tracking-widest uppercase"
-        >
+        <p className="preloader-text-enter mt-4 text-sm text-muted-foreground tracking-widest uppercase">
           Loading Experience
-        </motion.p>
-      </motion.div>
-    </AnimatePresence>
+        </p>
+      </div>
   );
 }

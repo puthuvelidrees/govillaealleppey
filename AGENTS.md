@@ -17,3 +17,4 @@
 - BookingModal is a lazy wrapper around BookingModalImpl (separate chunk); a click before the chunk loads sets initialOpen so no booking click is lost.
 - Site videos are compressed MP4s served from Lovable asset pointers (src/assets/videos) with year-long immutable caching; the hero video attaches its source only after page load so the sunset poster stays the LCP element.
 - Below-the-fold homepage sections use the `cv-auto` (content-visibility) utility so the first render skips off-screen layout work.
+- Use CSS transitions and native browser observers for shared and homepage animations; avoid eager animation-library imports so the initial route stays lean.
