@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Optimize JPEG imagery and image loading/size hints across the site without changing page layouts.
+
 - [x] Optimize first-load JavaScript and simplify animation dependencies without changing route metadata or page structure.
 
 - [x] Add public read-only MCP tour/contact tools and browser package tools; catalog extraction and booking regression passed. Activation requires republishing; native browser tool registration unavailable in test browser.
