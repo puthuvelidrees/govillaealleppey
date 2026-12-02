@@ -5,7 +5,7 @@
 - Use a static eager-loaded public WebP image for the contact header so readability never depends on parallax loading or opacity state.
 - Keep review trust counts in BUSINESS_INFO and preserve authentic Elfsight review content and provider attribution; replace only its presentation banner with site-owned copy.
 - Use siteMetadata for homepage defaults and routes without dedicated head tags; RouteCanonical applies their metadata so navigation does not inherit another page's search listing.
-- Do not put a fixed canonical in index.html; RouteCanonical owns self-referencing public-route canonicals so the static fallback does not advertise the homepage for subpages.
+- Keep source index.html canonical-free; build-time prerendering injects a self-referencing canonical for each registered public route, including the homepage, while RouteCanonical handles client navigation.
 - Keep the shared business JSON-LD in index.html as a single-type LocalBusiness; attach ratings only to that business or package Products, never travel objects, to prevent invalid review parents.
 - Keep every Lovable AI prompt, provider call, and private key inside Lovable Cloud Edge Functions; the browser submits only validated feature inputs so provider credentials remain private.
 - Let recommendation functions return only an existing package slug and a short explanation; render names, duration, and prices from the app catalog so AI output cannot invent booking terms.
@@ -13,7 +13,7 @@
 - Route-level JSON-LD goes through `setJsonLd` in src/lib/schema.ts (one keyed script per page type) so navigation never leaves stale or duplicate schema.
 - Conversion events use one delegated click listener (src/lib/analytics.ts) on WhatsApp/phone/package links; never send names, phones or message text to analytics.
 - Generic WhatsApp enquiries use `packageEnquiryUrl` in src/lib/whatsapp.ts so every link is encoded and worded consistently.
-- The Vite build writes dist/<route>/index.html per public route (scripts/prerender-head.ts) so non-JS crawlers get page-specific title/description/canonical/social tags; the root file stays canonical-free because it is also the SPA fallback.
+- The Vite build writes dist/<route>/index.html per public route (scripts/prerender-head.ts) so non-JS crawlers get page-specific title/description/canonical/social tags; homepage offer schema comes from the approved package catalog, and unknown browser paths still need hosting support for an HTTP 404 status.
 - BookingModal is a lazy wrapper around BookingModalImpl (separate chunk); a click before the chunk loads sets initialOpen so no booking click is lost.
 - Site videos are compressed MP4s served from Lovable asset pointers (src/assets/videos) with year-long immutable caching; the hero video attaches its source only after page load so the sunset poster stays the LCP element.
 - Below-the-fold homepage sections use the `cv-auto` (content-visibility) utility so the first render skips off-screen layout work.

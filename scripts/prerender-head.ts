@@ -9,6 +9,12 @@ import { blogPosts } from "../src/data/blogPosts";
 
 export const SITE = "https://govillagealleppey.com";
 export type Head = { title: string; description: string };
+const HOME_OFFER_SLUGS = [
+  "1-hour-shikara-ride",
+  "2-hour-shikara-ride",
+  "kuttanadu-village-tour",
+  "sunrise-photography-tour",
+] as const;
 
 const LANDING_FILES: Record<string, string> = {
   "/alleppey-sunrise-shikara-ride": "SunriseLandingPage.tsx",
@@ -40,6 +46,47 @@ export function collectRouteHeads(root = process.cwd()): Record<string, Head> {
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
+function applyHomepageOffers(html: string) {
+  const scriptPattern = /(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/;
+  const match = html.match(scriptPattern);
+  if (!match) throw new Error("Homepage structured data script was not found");
+
+  const data = JSON.parse(match[2]);
+  const graph = data["@graph"];
+  if (!Array.isArray(graph)) throw new Error("Homepage structured data must contain an @graph array");
+
+  const business = graph.find((node: { "@type"?: string }) => node["@type"] === "LocalBusiness");
+  if (!business || typeof business["@id"] !== "string") {
+    throw new Error("Homepage LocalBusiness schema must have an @id");
+  }
+
+  const trips = HOME_OFFER_SLUGS.map((slug) => {
+    const tour = packages.find((item) => item.slug === slug);
+    if (!tour) throw new Error(`Homepage schema package is missing: ${slug}`);
+
+    const url = `${SITE}/packages/${tour.slug}`;
+    return {
+      "@type": "TouristTrip",
+      "@id": `${url}#trip`,
+      name: tour.name,
+      description: tour.description,
+      url,
+      provider: { "@id": business["@id"] },
+      offers: {
+        "@type": "Offer",
+        price: tour.price.replace(/\D/g, ""),
+        priceCurrency: "INR",
+        availability: "https://schema.org/InStock",
+        url,
+        description: `Price per private boat (up to ${tour.maxGuests} guests)`,
+      },
+    };
+  });
+
+  data["@graph"] = [...graph.filter((node: { "@type"?: string }) => node["@type"] !== "TouristTrip"), ...trips];
+  return html.replace(scriptPattern, `${match[1]}\n${JSON.stringify(data, null, 2)}\n${match[3]}`);
+}
+
 export function applyHead(html: string, route: string, h: Head): string {
   const url = `${SITE}${route === "/" ? "/" : route}`;
   const t = esc(h.title), d = esc(h.description);
@@ -53,8 +100,8 @@ export function applyHead(html: string, route: string, h: Head): string {
     .replace(/(<meta name="twitter:title" content=")[^"]*/, `$1${t}`)
     .replace(/(<meta name="twitter:description" content=")[^"]*/, `$1${d}`)
     .replace(/(<meta name="twitter:url" content=")[^"]*/, `$1${url}`);
-  // The root file is also the fallback for unknown routes, so it gets no fixed canonical.
-  if (route !== "/") out = out.replace("</head>", `    <link rel="canonical" href="${url}" data-prerendered="true" />\n  </head>`);
+  out = out.replace("</head>", `    <link rel="canonical" href="${url}" data-prerendered="true" />\n  </head>`);
+  if (route === "/") out = applyHomepageOffers(out);
   return out;
 }
 

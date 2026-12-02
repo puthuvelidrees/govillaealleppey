@@ -13,9 +13,33 @@ describe("crawler HTML heads", () => {
     const titles = sitemap.map((r) => heads[r].title);
     expect(new Set(titles).size).toBe(titles.length);
   });
-  it("self-canonicalises subpages and leaves the fallback root without one", () => {
+  it("self-canonicalises every registered route, including the homepage", () => {
     const html = fs.readFileSync("index.html", "utf8");
     expect(applyHead(html, "/packages", heads["/packages"])).toContain('<link rel="canonical" href="https://govillagealleppey.com/packages"');
-    expect(applyHead(html, "/", heads["/"])).not.toContain('rel="canonical"');
+    expect(applyHead(html, "/", heads["/"])).toContain('<link rel="canonical" href="https://govillagealleppey.com/" data-prerendered="true"');
+  });
+  it("prerenders the homepage metadata and existing LocalBusiness/tour schema", () => {
+    const html = applyHead(fs.readFileSync("index.html", "utf8"), "/", heads["/"]);
+    expect(html).toContain(`<title>${heads["/"].title}</title>`);
+    expect(html).toContain(`name="description" content="${heads["/"].description}"`);
+    expect(html).toContain('"@type": "LocalBusiness"');
+    expect(html).toContain('"ratingValue": "5.0"');
+    expect(html).toContain('"reviewCount": "60"');
+    expect([...html.matchAll(/"@type": "TouristTrip"/g)]).toHaveLength(4);
+    const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? "{}");
+    const tripPrices = schema["@graph"]
+      .filter((node: { "@type"?: string }) => node["@type"] === "TouristTrip")
+      .map((node: { offers: { price: string } }) => node.offers.price)
+      .sort();
+    expect(tripPrices).toEqual(["1000", "2000", "2500", "3000"]);
+  });
+  it("leaves non-homepage offer schema untouched", () => {
+    const html = applyHead(fs.readFileSync("index.html", "utf8"), "/packages", heads["/packages"]);
+    const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? "{}");
+    const tripPrices = schema["@graph"]
+      .filter((node: { "@type"?: string }) => node["@type"] === "TouristTrip")
+      .map((node: { offers: { price: string } }) => node.offers.price)
+      .sort();
+    expect(tripPrices).toEqual(["2000", "2000", "2500", "3000"]);
   });
 });
