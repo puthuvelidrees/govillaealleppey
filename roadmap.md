@@ -1,6 +1,7 @@
 # Roadmap
 
-- [ ] Improve the branded client-side 404 page and title; a true HTTP 404 is blocked by Lovable hosting’s SPA fallback.
+- [x] Add a branded client-side 404 page with Home/Packages links, title/noindex behavior, and a pre-rendered `/404` head.
+- [ ] Return a true HTTP 404 for arbitrary unknown paths (blocked by Lovable hosting’s SPA fallback; no supported project-level setting).
 
 - [x] Optimize JPEG imagery and image loading/size hints across the site without changing page layouts; verify image sizes and desktop/mobile rendering.
 

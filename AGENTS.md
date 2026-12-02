@@ -13,7 +13,7 @@
 - Route-level JSON-LD goes through `setJsonLd` in src/lib/schema.ts (one keyed script per page type) so navigation never leaves stale or duplicate schema.
 - Conversion events use one delegated click listener (src/lib/analytics.ts) on WhatsApp/phone/package links; never send names, phones or message text to analytics.
 - Generic WhatsApp enquiries use `packageEnquiryUrl` in src/lib/whatsapp.ts so every link is encoded and worded consistently.
-- The Vite build writes dist/<route>/index.html per public route (scripts/prerender-head.ts) so non-JS crawlers get page-specific title/description/canonical/social tags; homepage offer schema comes from the approved package catalog, and unknown browser paths still need hosting support for an HTTP 404 status.
+- The Vite build writes dist/<route>/index.html per public route (scripts/prerender-head.ts) so non-JS crawlers get page-specific title/description/canonical/social tags; homepage offer schema comes from the approved package catalog. Lovable hosting serves index.html with HTTP 200 for unknown browser paths, so the client catch-all is a soft 404 and unsupported host-config files cannot change the status.
 - BookingModal is a lazy wrapper around BookingModalImpl (separate chunk); a click before the chunk loads sets initialOpen so no booking click is lost.
 - Site videos are compressed MP4s served from Lovable asset pointers (src/assets/videos) with year-long immutable caching; the hero video attaches its source only after page load so the sunset poster stays the LCP element.
 - Below-the-fold homepage sections use the `cv-auto` (content-visibility) utility so the first render skips off-screen layout work.

@@ -1,6 +1,8 @@
 import { describe, it, expect } from "bun:test";
 import fs from "fs";
-import { collectRouteHeads, applyHead } from "../scripts/prerender-head";
+import os from "os";
+import path from "path";
+import { collectRouteHeads, applyHead, prerenderHeads } from "../scripts/prerender-head";
 
 const sitemap = [...fs.readFileSync("public/sitemap.xml", "utf8").matchAll(/<loc>https:\/\/govillagealleppey\.com([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
 const heads = collectRouteHeads();
@@ -17,6 +19,28 @@ describe("crawler HTML heads", () => {
     const html = fs.readFileSync("index.html", "utf8");
     expect(applyHead(html, "/packages", heads["/packages"])).toContain('<link rel="canonical" href="https://govillagealleppey.com/packages"');
     expect(applyHead(html, "/", heads["/"])).toContain('<link rel="canonical" href="https://govillagealleppey.com/" data-prerendered="true"');
+  });
+  it("pre-renders a noindex 404 head without a canonical or structured data", () => {
+    const html = applyHead(fs.readFileSync("index.html", "utf8"), "/404", heads["/404"]);
+    expect(html).toContain(`<title>${heads["/404"].title}</title>`);
+    expect(html).toContain('name="robots" content="noindex, follow"');
+    expect(html).not.toContain('rel="canonical"');
+    expect(html).not.toContain("application/ld+json");
+    expect(sitemap).not.toContain("/404");
+  });
+  it("writes the pre-rendered 404 document head to its own output path", () => {
+    const output = fs.mkdtempSync(path.join(os.tmpdir(), "govillage-404-head-"));
+    try {
+      fs.copyFileSync("index.html", path.join(output, "index.html"));
+      prerenderHeads(output);
+      const html = fs.readFileSync(path.join(output, "404", "index.html"), "utf8");
+      expect(html).toContain(`<title>${heads["/404"].title}</title>`);
+      expect(html).toContain('name="robots" content="noindex, follow"');
+      expect(html).not.toContain('rel="canonical"');
+      expect(html).not.toContain("application/ld+json");
+    } finally {
+      fs.rmSync(output, { recursive: true, force: true });
+    }
   });
   it("prerenders the homepage metadata and existing LocalBusiness/tour schema", () => {
     const html = applyHead(fs.readFileSync("index.html", "utf8"), "/", heads["/"]);

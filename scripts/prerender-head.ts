@@ -9,6 +9,10 @@ import { blogPosts } from "../src/data/blogPosts";
 
 export const SITE = "https://govillagealleppey.com";
 export type Head = { title: string; description: string };
+const NOT_FOUND_HEAD: Head = {
+  title: "Page Not Found | GoVillage Alleppey",
+  description: "The page you requested could not be found. Browse private Shikara boat packages in Alleppey.",
+};
 const HOME_OFFER_SLUGS = [
   "1-hour-shikara-ride",
   "2-hour-shikara-ride",
@@ -41,6 +45,7 @@ export function collectRouteHeads(root = process.cwd()): Record<string, Head> {
     const description = src.match(/metaDescription="([^"]+)"/)?.[1];
     if (title && description) heads[route] = { title, description };
   }
+  heads["/404"] = NOT_FOUND_HEAD;
   return heads;
 }
 
@@ -100,7 +105,13 @@ export function applyHead(html: string, route: string, h: Head): string {
     .replace(/(<meta name="twitter:title" content=")[^"]*/, `$1${t}`)
     .replace(/(<meta name="twitter:description" content=")[^"]*/, `$1${d}`)
     .replace(/(<meta name="twitter:url" content=")[^"]*/, `$1${url}`);
-  out = out.replace("</head>", `    <link rel="canonical" href="${url}" data-prerendered="true" />\n  </head>`);
+  if (route === "/404") {
+    out = out
+      .replace(/(<meta name="robots" content=")[^"]*"/, '$1noindex, follow"')
+      .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/, "");
+  } else {
+    out = out.replace("</head>", `    <link rel="canonical" href="${url}" data-prerendered="true" />\n  </head>`);
+  }
   if (route === "/") out = applyHomepageOffers(out);
   return out;
 }
