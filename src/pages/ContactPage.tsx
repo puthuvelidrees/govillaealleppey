@@ -50,7 +50,16 @@ Message: ${formData.message}`;
   return (
     <Layout>
       <section className="relative isolate overflow-hidden py-12 sm:py-16">
-        <img src={tourBackwaters} alt="Palm-lined Alleppey backwater canal near our Pallathuruthy boarding point" className="absolute inset-0 -z-20 h-full w-full object-cover" loading="eager" />
+        <img
+          src={tourBackwaters}
+          alt="Palm-lined Alleppey backwater canal near our Pallathuruthy boarding point"
+          width={1024}
+          height={1024}
+          className="absolute inset-0 -z-20 h-full w-full object-cover"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+        />
         <div className="contact-hero-overlay absolute inset-0 -z-10" />
         <div className="container mx-auto px-4 text-center relative media-text">
           <p className="font-medium uppercase text-sm mb-4">

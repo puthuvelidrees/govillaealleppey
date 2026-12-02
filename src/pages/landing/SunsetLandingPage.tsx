@@ -32,6 +32,7 @@ export default function SunsetLandingPage() {
       h1={<>Sunset Boat Ride in Alleppey — <span style={{ color: "#C5A059" }}>Golden Hour</span> Kuttanadu Cruise</>}
       intro="Watch the sun melt into the Kuttanadu backwaters from a private foldable-roof Shikara. A 2-hour golden-hour cruise with glowing skies and mirrored canals — the most photogenic hour in Alleppey."
       heroImage="/images/tour-sunset.webp"
+      heroImageFallback="/images/tour-sunset-fallback.jpg"
       heroImageAlt="Golden sunset over Alleppey backwaters from a private Shikara boat"
       preSelectedPackage="Sunset Boat Ride Alleppey"
     >

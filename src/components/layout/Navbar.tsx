@@ -52,6 +52,8 @@ export function Navbar() {
               alt="GoVillage Alleppey"
               width={56}
               height={56}
+              loading="eager"
+              decoding="async"
               className="h-12 w-12 object-contain rounded-lg"
             />
             <span className="font-display text-base xl:text-lg font-bold">Go Village</span>

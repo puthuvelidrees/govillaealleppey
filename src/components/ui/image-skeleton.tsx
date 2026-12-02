@@ -4,6 +4,8 @@ import { cn } from "@/lib/utils";
 interface ImageWithSkeletonProps {
   src: string;
   alt: string;
+  width?: number;
+  height?: number;
   className?: string;
   containerClassName?: string;
   skeletonClassName?: string;
@@ -13,6 +15,8 @@ interface ImageWithSkeletonProps {
 export function ImageWithSkeleton({
   src,
   alt,
+  width = 1200,
+  height = 750,
   className,
   containerClassName,
   skeletonClassName,
@@ -46,7 +50,10 @@ export function ImageWithSkeleton({
       <img
         src={src}
         alt={alt}
+        width={width}
+        height={height}
         loading="lazy"
+        decoding="async"
         onLoad={() => setIsLoaded(true)}
         onError={() => setHasError(true)}
         onClick={onClick}

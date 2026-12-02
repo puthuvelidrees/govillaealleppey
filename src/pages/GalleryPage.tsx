@@ -20,6 +20,8 @@ interface GalleryImage {
   src: string;
   alt: string;
   category: string;
+  width: number;
+  height: number;
 }
 
 const galleryImages: GalleryImage[] = [
@@ -27,61 +29,85 @@ const galleryImages: GalleryImage[] = [
     src: "/images/sunset-canal-guests.webp",
     alt: "Guests watching the sun set over a Kuttanadu canal from a private shikara boat, Alleppey",
     category: "Sunset",
+    width: 1200,
+    height: 1600,
   },
   {
     src: "/images/sunset-guests-closeup.webp",
     alt: "Couple enjoying a golden sunset shikara cruise on Alleppey backwaters",
     category: "Guests",
+    width: 1200,
+    height: 1600,
   },
   {
     src: tourFamilyBoat,
     alt: "Family on a foldable roof shikara boat ducking under a low bridge in a narrow Kuttanadu village canal, Alleppey",
     category: "Guests",
+    width: 864,
+    height: 1184,
   },
   {
     src: tourSunsetBaby,
     alt: "Family on a 90-minute golden sunset shikara boat ride, Alleppey (Alappuzha) backwaters",
     category: "Sunset",
+    width: 864,
+    height: 1184,
   },
   {
     src: tourFamilySunset,
     alt: "Family watching sunset over Vembanad Lake from a private shikkara cruise, Alleppey",
     category: "Guests",
+    width: 864,
+    height: 1184,
   },
   {
     src: tourBackwaters,
     alt: "Foldable roof shikara in a narrow Kuttanad canal where houseboats cannot enter, Alleppey",
     category: "Scenery",
+    width: 1024,
+    height: 1024,
   },
   {
     src: tourShikara,
     alt: "Scenic Kuttanadu backwaters panorama near Kainakary on an Alleppey shikara ride",
     category: "Scenery",
+    width: 864,
+    height: 1184,
   },
   {
     src: tourHappyGuest,
     alt: "Guest birdwatching from a shikara boat near Eagle Point, Alappuzha backwaters",
     category: "Guests",
+    width: 1184,
+    height: 864,
   },
   {
     src: tourSunset2,
     alt: "Cushioned front sun-deck on private Alappuzha shikkara cruise at golden sunset on Vembanad Lake",
     category: "Sunset",
+    width: 1184,
+    height: 864,
   },
   {
     src: tourEaglePoint,
     alt: "Brahminy kite swooping at Eagle Point during a Kuttanadu shikara boat tour from Pallathuruthy",
     category: "Eagle Point",
+    width: 864,
+    height: 1184,
   },
   {
     src: tourHappyGroup,
     alt: "Happy group on a private per-boat shikara tour through Kuttanadu village canals, Alleppey",
     category: "Guests",
+    width: 864,
+    height: 1184,
   },
   {
     src: tourSunset,
     alt: "Golden sunset with coconut palm silhouettes on the Pallathuruthy river, Alleppey",
     category: "Sunset",
+    width: 864,
+    height: 1184,
   },
 ];
 
@@ -184,7 +210,11 @@ export default function GalleryPage() {
                 <img
                   src={image.src}
                   alt={image.alt}
+                  width={image.width}
+                  height={image.height}
                   className="w-full aspect-[4/3] object-cover block transition-transform duration-500 ease-in-out group-hover:scale-110"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent">
                   <div className="absolute bottom-4 left-4 right-4">
@@ -231,6 +261,10 @@ export default function GalleryPage() {
           <img
             src={filteredImages[lightboxIndex].src}
             alt={filteredImages[lightboxIndex].alt}
+            width={filteredImages[lightboxIndex].width}
+            height={filteredImages[lightboxIndex].height}
+            loading="lazy"
+            decoding="async"
             className="max-w-full max-h-[85vh] object-contain rounded-lg"
             onClick={(e) => e.stopPropagation()}
           />

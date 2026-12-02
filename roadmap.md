@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Optimize JPEG imagery and image loading/size hints across the site without changing page layouts.
+- [x] Optimize JPEG imagery and image loading/size hints across the site without changing page layouts; verify image sizes and desktop/mobile rendering.
 
 - [x] Optimize first-load JavaScript and simplify animation dependencies without changing route metadata or page structure.
 

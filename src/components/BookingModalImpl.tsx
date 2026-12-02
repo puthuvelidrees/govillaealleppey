@@ -631,7 +631,15 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
 
             <div className="flex flex-col items-center gap-2">
               <div className="p-2 bg-white border border-border rounded-lg">
-                <img src={upiQrAsset.url} alt="Scan to pay GoVillage advance via UPI" width={220} className="w-[220px] h-auto" />
+                <img
+                  src={upiQrAsset.url}
+                  alt="Scan to pay GoVillage advance via UPI"
+                  width={220}
+                  height={220}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-[220px] h-auto"
+                />
               </div>
               <Button type="button" variant="outline" size="sm" className="h-8" onClick={downloadQr}>
                 <Download size={14} className="mr-1" /> Download / Save QR Code

@@ -71,6 +71,8 @@ export function CuratedJourneys() {
                   <img
                     src={j.image}
                     alt={j.alt}
+                    width={864}
+                    height={649}
                     loading="lazy"
                     decoding="async"
                     style={{ objectPosition: j.imgPosition }}

@@ -48,8 +48,12 @@ export function ParallaxHero({
           <img
             src={imageSrc}
             alt=""
+            width={1440}
+            height={900}
             className={`w-full h-full object-cover transition-opacity duration-500 ${imgLoaded ? 'opacity-100' : 'opacity-0'}`}
             loading="eager"
+            fetchPriority="high"
+            decoding="async"
             onLoad={() => setImgLoaded(true)}
             onError={() => {
               setImgError(true);
@@ -134,6 +138,8 @@ export const ParallaxImage = forwardRef<HTMLDivElement, ParallaxImageProps>(
         <img
           src={src}
           alt={alt}
+          width={1200}
+          height={900}
           className={imgClasses}
           loading="lazy"
           decoding="async"

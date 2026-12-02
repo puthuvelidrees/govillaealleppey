@@ -20,6 +20,7 @@ interface LandingShellProps {
   /** Intro paragraph under the H1 */
   intro: string;
   heroImage: string;
+  heroImageFallback?: string;
   heroImageAlt: string;
   children: ReactNode;
   /** Package preselected in the booking modal CTA */
@@ -33,6 +34,7 @@ export function LandingShell({
   h1,
   intro,
   heroImage,
+  heroImageFallback,
   heroImageAlt,
   children,
   preSelectedPackage,
@@ -91,15 +93,19 @@ export function LandingShell({
               </div>
             </div>
             <div className="rounded-2xl overflow-hidden shadow-luxury">
-              <img
-                src={heroImage}
-                alt={heroImageAlt}
-                width={864}
-                height={576}
-                loading="eager"
-                decoding="async"
-                className="w-full h-full object-cover aspect-[3/2]"
-              />
+              <picture className="block">
+                {heroImageFallback && <source srcSet={heroImage} type="image/webp" />}
+                <img
+                  src={heroImageFallback ?? heroImage}
+                  alt={heroImageAlt}
+                  width={864}
+                  height={576}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="w-full h-full object-cover aspect-[3/2]"
+                />
+              </picture>
             </div>
           </div>
         </div>

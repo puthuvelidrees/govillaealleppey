@@ -31,6 +31,8 @@ export function Footer() {
               alt="GoVillage Alleppey"
               width={64}
               height={64}
+              loading="lazy"
+              decoding="async"
               className="h-16 w-auto rounded-lg"
             />
             <p className="text-gold-light/80 text-sm leading-relaxed">

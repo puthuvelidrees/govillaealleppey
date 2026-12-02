@@ -32,6 +32,10 @@ export function Preloader({ onComplete }: PreloaderProps) {
           <img
             src={logo}
             alt="GoVillage"
+            width={1024}
+            height={1024}
+            loading="eager"
+            decoding="async"
             className="relative w-28 h-28 md:w-36 md:h-36 object-contain rounded-full shadow-lg"
           />
         </div>
