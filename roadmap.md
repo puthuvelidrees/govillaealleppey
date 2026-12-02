@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Optimize first-load JavaScript and simplify animation dependencies without changing route metadata or page structure.
+
 - [x] Add public read-only MCP tour/contact tools and browser package tools; catalog extraction and booking regression passed. Activation requires republishing; native browser tool registration unavailable in test browser.
 
 - [x] Verify opaque booking menus, one-key Escape dismissal, visible branding, loop labels, photo headers, and booking confidence badges on desktop and phone; details-to-payment flow checked without submitting a booking.
