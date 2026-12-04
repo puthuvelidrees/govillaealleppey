@@ -209,7 +209,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
   // Live boat availability for the chosen date + time window
   const refreshAvailability = async () => {
     try {
-      const rows = await fetchReservations();
+      const rows = await fetchReservations(false);
       setDayReservations(rows);
     } catch {
       setDayReservations([]);
@@ -222,7 +222,7 @@ export function BookingModal({ trigger, preSelectedPackage, preSelectedGuests, p
     setChecking(true);
     let fresh: BookingReservation[] = [];
     try {
-      fresh = await fetchReservations();
+      fresh = await fetchReservations(false);
     } catch {
       fresh = [];
     }

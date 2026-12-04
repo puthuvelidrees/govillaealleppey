@@ -96,12 +96,12 @@ export default function ReservedPage() {
   const load = useCallback(async () => {
     setLoadError("");
     try {
-      const rows = await fetchReservations();
+      const rows = await fetchReservations(isAdmin);
       setReservations(rows);
     } catch {
       setLoadError("Reservations could not be loaded. Please refresh the page.");
     }
-  }, []);
+  }, [isAdmin]);
 
   useEffect(() => {
     load();

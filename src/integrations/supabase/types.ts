@@ -20,6 +20,7 @@ export type Database = {
           email: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -48,6 +49,7 @@ export type Database = {
           start_time: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           boat_number?: number
           booking_date: string
@@ -86,6 +88,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -116,6 +119,7 @@ export type Database = {
           start_time: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           boat_number?: number | null
           booking_date?: string | null
@@ -152,11 +156,40 @@ export type Database = {
         Row: {
           boat_number: number | null
           booking_date: string | null
+          duration_minutes: number | null
+          source: string | null
+          start_time: string | null
+          status: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          boat_number?: number | null
+          booking_date?: string | null
+          duration_minutes?: number | null
+          source?: string | null
+          start_time?: string | null
+          status?: string | null
+        }
+        Update: {
+          boat_number?: number | null
+          booking_date?: string | null
+          duration_minutes?: number | null
+          source?: string | null
+          start_time?: string | null
+          status?: string | null
+        }
+        Relationships: []
+      }
+      booking_slots_legacy: {
+        Row: {
+          boat_number: number | null
+          booking_date: string | null
           booking_id: string | null
           duration_minutes: number | null
           start_time: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           boat_number?: number | null
           booking_date?: string | null
@@ -187,7 +220,7 @@ export type Database = {
           status: string
         }[]
       }
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       app_role: "admin"

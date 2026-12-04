@@ -38,4 +38,4 @@
 - [ ] Connect Google Search Console in new workspace
 - [ ] Final sitewide pricing & SEO audit (fix price-guide maths)
 - [x] Check the reported `src/main.tsx` `React.handleClose` error; file is clean and TypeScript passes.
-- [ ] Keep public reservation details useful without exposing guest names, phone numbers, or real booking IDs; show only date, time, duration, boat, status, and accurate source.
+- [x] Keep public reservation details useful without exposing guest names, phone numbers, or real booking IDs; show only date, time, duration, boat, status, and accurate source.

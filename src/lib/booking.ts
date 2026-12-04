@@ -1,6 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import { packages } from "@/data/packages";
 import { E } from "@/lib/whatsapp";
+import { mapPublicBookingSlot } from "@/lib/public-booking";
 
 // 4 boats owned, 3 bookable online at the same time (the rest stay as buffer).
 export const TOTAL_BOOKABLE_BOATS = 3;
@@ -168,39 +169,27 @@ export function countConflictingBoats(
   }).length;
 }
 
-export async function fetchReservations(): Promise<BookingReservation[]> {
-  // Only today onward is needed; run both queries in parallel so public
-  // visitors don't wait for the private query before the slot view.
+export async function fetchReservations(isAdmin: boolean): Promise<BookingReservation[]> {
   const since = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-  const [{ data, error }, { data: slots, error: slotError }] = await Promise.all([
-    supabase
+  if (isAdmin) {
+    const { data, error } = await supabase
       .from("booking_reservations")
       .select("*")
       .gte("booking_date", since)
       .order("booking_date", { ascending: true })
-      .order("start_time", { ascending: true }),
-    supabase.from("booking_slots").select("*").gte("booking_date", since),
-  ]);
-
-  if (!error && (data?.length ?? 0) > 0) {
-    return data as BookingReservation[];
+      .order("start_time", { ascending: true });
+    if (error) throw error;
+    return (data ?? []) as BookingReservation[];
   }
 
-  if (slotError) return (data ?? []) as BookingReservation[];
-
-  return ((slots ?? []) as Record<string, unknown>[]).map((s) => ({
-    booking_id: String(s.booking_id ?? ""),
-    booking_date: String(s.booking_date ?? ""),
-    start_time: String(s.start_time ?? "00:00:00").slice(0, 5),
-    duration_minutes: Number(s.duration_minutes ?? 0),
-    package_name: "",
-    guest_name: "",
-    guests_count: 0,
-    boat_number: Number(s.boat_number ?? 0),
-    status: String(s.status ?? ""),
-    source: "online",
-    created_at: "",
-  }));
+  const { data, error } = await supabase
+    .from("booking_slots")
+    .select("booking_date,start_time,duration_minutes,boat_number,status,source")
+    .gte("booking_date", since)
+    .order("booking_date", { ascending: true })
+    .order("start_time", { ascending: true });
+  if (error) throw error;
+  return (data ?? []).map(mapPublicBookingSlot);
 }
 
 export interface CreateBookingInput {
