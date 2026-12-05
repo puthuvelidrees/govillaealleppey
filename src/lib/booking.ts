@@ -228,6 +228,7 @@ export async function createBooking(input: CreateBookingInput): Promise<string> 
     }
     throw new Error("Booking could not be saved. Please try again.");
   }
+  notifyBookingWebhook(bookingId);
   return bookingId;
 }
 
@@ -257,6 +258,12 @@ export async function setBookingStatus(bookingId: string, status: "confirmed" | 
     .eq("id", bookingId)
     .select("id");
   if (error || !data?.length) throw new Error("Only admins can change booking status.");
+  if (status === "confirmed") notifyBookingWebhook(bookingId);
+}
+
+/** Sends the booking to the owner's sheet in the background; never blocks or fails the booking. */
+export function notifyBookingWebhook(bookingId: string): void {
+  supabase.functions.invoke("booking-webhook", { body: { booking_id: bookingId } }).catch(() => {});
 }
 
 export interface RescheduleInput {
